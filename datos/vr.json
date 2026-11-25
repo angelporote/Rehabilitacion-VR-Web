@@ -28,7 +28,8 @@
       ],
       "niveles": "Fácil y Difícil",
       "color": "#E8643C",
-      "icono": "olla"
+      "icono": "olla",
+      "sala": true
     },
     {
       "id": "memoria",

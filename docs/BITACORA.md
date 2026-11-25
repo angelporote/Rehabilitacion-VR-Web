@@ -4,6 +4,25 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 25/11/2026 · La sala de Cocina
+
+**Hecho**
+- La tarjeta de **Receta de Cocina** del Lobby entra en su sala (`vr/juego.html?id=cocina`): la placa con la olla hirviendo (burbujas y vapor), el paquete de pasta azul a la izquierda y la cuchara de madera a la derecha, en las mismas cotas que `CreateCountertopAndPot.cs` y `CreatePackageAndSpoon.cs`. Un tomate y un salero de adorno.
+- **Cinemática**: la receta «Macarrones con tomate» se levanta doblada de la mesa, se pone en un atril detrás de la olla y se despliega. Sus dos ingredientes se iluminan uno a uno y la cámara va a cada objeto, que da un saltito: «1 paquete de pasta → cómo se juega» y «1 cuchara de madera → cómo se guardan los datos». La preparación son los 3 pasos reales de `Recipe_Pasta.asset`.
+- El **paquete** abre cómo se juega (receta, niveles, los 3 pasos, errores de orden, modo difícil con pistas). La **cuchara** abre los datos, con un registro por paso (latencia y duración).
+- La vista de pasos (`vistas.js`) admite título, leyenda y duración que ya incluye la reacción (en Cocina la duración cuenta desde que se presenta el paso).
+- Al acercar un objeto a la cámara se mide por su lado más largo, para que la cuchara tumbada o el paquete de pie no se salgan de la pantalla.
+- Si una captura aún no está en la web, el panel dice «Captura pendiente» en vez de dejar el hueco vacío.
+
+**Pendiente**
+- Copiar las capturas de la cocina (`Builds/capturas/cocina_*`) a `img/vr/cocina/`: el PC de Ángel estaba desconectado.
+- Que Ángel revise los textos.
+
+**Decidido**
+- Ángel habló de «bote de pasta»; en Unity es un paquete (caja azul), así que se ha dibujado como en el juego.
+
+---
+
 ## 20/11/2026 · La sala de Memoria
 
 **Hecho**

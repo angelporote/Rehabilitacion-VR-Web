@@ -124,3 +124,7 @@
 @media (prefers-reduced-motion:reduce){
   .panel-visual .capa,.vista pre span,.barra i,.paso-f,.grafica path.linea{transition:none}
 }
+
+/* Captura que aún no está en la web: se avisa en vez de dejar el hueco vacío */
+.capa.sin-captura img{ display:none; }
+.capa.sin-captura::before{ content:'Captura pendiente'; display:block; padding:2.2rem 1rem; border:1px dashed rgba(255,255,255,.25); border-radius:12px; color:var(--dim); text-align:center; font-size:.85rem; margin-bottom:.8rem; }

@@ -6,9 +6,9 @@
    - "desplegar": como un papel que se abre (primero a lo ancho, luego a lo alto)
    - "acercar":   un círculo que se abre desde el centro (sale de la bola)
    ========================================================= */
-import { gsap, reduceMotion } from '../nucleo/util.js?v=202611201014';
-import { esc } from '../nucleo/datos.js?v=202611201014';
-import { VISTAS, animarVista } from './vistas.js?v=202611201014';
+import { gsap, reduceMotion } from '../nucleo/util.js?v=202611251915';
+import { esc } from '../nucleo/datos.js?v=202611251915';
+import { VISTAS, animarVista } from './vistas.js?v=202611251915';
 
 export function crearPanel(juego){
   const $ = id => document.getElementById(id);
@@ -24,7 +24,7 @@ export function crearPanel(juego){
         s.lista ? `<ul>${s.lista.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}${
         s.tabla ? `<table>${s.tabla.map((f, j) => `<tr>${f.map(c => j ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>` : ''}</article>`).join('');
     visual.innerHTML = p.secciones.map(s => `<div class="capa">${
-      s.imagen ? `<img src="${esc(s.imagen)}" alt="" loading="lazy" decoding="async"><figcaption>${esc(s.pie || '')}</figcaption>`
+      s.imagen ? `<img src="${esc(s.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('sin-captura')"><figcaption>${esc(s.pie || '')}</figcaption>`
       : VISTAS[s.vista] ? VISTAS[s.vista](ejemplo || {}) : ''}</div>`).join('');
     capas = [...visual.children]; articulos = [...texto.querySelectorAll('article')];
     activa = -1; texto.scrollTop = 0; activar(0);

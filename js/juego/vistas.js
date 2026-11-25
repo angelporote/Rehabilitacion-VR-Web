@@ -4,7 +4,7 @@
    nunca de pacientes) y devuelve HTML. Se animan con la clase .activa.
    Para añadir una vista: una función más en VISTAS con su nombre.
    ========================================================= */
-import { esc } from '../nucleo/datos.js?v=202611201014';
+import { esc } from '../nucleo/datos.js?v=202611251915';
 
 const num = v => typeof v === 'number' ? v.toLocaleString('es-ES') : esc(v);
 const etiquetaEjemplo = '<span class="ejemplo">Datos de ejemplo</span>';
@@ -51,17 +51,21 @@ export const VISTAS = {
       e.propias.map(([nom, v, u, que]) => `<tr><td>${esc(nom)}</td><td>${num(v)} ${esc(u)}</td><td>${esc(que)}</td></tr>`).join('')}</table></div>`;
   },
 
-  // Un registro por número: barras de tiempo de reacción y de transporte
+  // Un registro por paso: barras de tiempo de reacción y del resto del paso.
+  // Opcional en el ejemplo: pasosTitulo, pasosLeyenda [a, b] y pasosDuracionTotal
+  // (true si la duración ya incluye la reacción, como en Cocina).
   pasos(e){
-    const max = Math.max(...e.pasos.map(([, l, d]) => Math.max(0, l) + Math.max(0, d))) || 1;
+    const resto = (l, d) => e.pasosDuracionTotal ? Math.max(0, d - Math.max(0, l)) : Math.max(0, d);
+    const max = Math.max(...e.pasos.map(([, l, d]) => Math.max(0, l) + resto(l, d))) || 1;
+    const [leyA, leyB] = e.pasosLeyenda || ['Hasta cogerla (s)', 'Hasta la cesta (s)'];
     const fila = ([nom, lat, dur], i) => {
       const dentro = lat < 0
         ? '<span class="omitida">Se le pasó (omisión)</span>'
-        : `<i class="lat" data-w="${lat/max*100}" style="transition-delay:${i*90}ms"></i><i class="tra" data-w="${dur/max*100}" style="transition-delay:${i*90 + 200}ms"></i>`;
-      return `<div class="barra"><span>${esc(nom)}</span><div class="pista" title="${lat < 0 ? 'Omitida' : `Reacción ${num(lat)} s · transporte ${num(dur)} s`}">${dentro}</div></div>`;
+        : `<i class="lat" data-w="${lat/max*100}" style="transition-delay:${i*90}ms"></i><i class="tra" data-w="${resto(lat, dur)/max*100}" style="transition-delay:${i*90 + 200}ms"></i>`;
+      return `<div class="barra"><span>${esc(nom)}</span><div class="pista" title="${lat < 0 ? 'Omitida' : `Reacción ${num(lat)} s · ${e.pasosDuracionTotal ? 'paso completo' : 'transporte'} ${num(dur)} s`}">${dentro}</div></div>`;
     };
-    return `${etiquetaEjemplo}<div class="vista"><h4>Un registro por número del cartón</h4><div class="barras">${e.pasos.map(fila).join('')}</div>
-      <div class="leyenda"><span><i style="background:var(--bio)"></i>Hasta cogerla (s)</span><span><i style="background:var(--warm)"></i>Hasta la cesta (s)</span></div></div>`;
+    return `${etiquetaEjemplo}<div class="vista"><h4>${esc(e.pasosTitulo || 'Un registro por número del cartón')}</h4><div class="barras">${e.pasos.map(fila).join('')}</div>
+      <div class="leyenda"><span><i style="background:var(--bio)"></i>${esc(leyA)}</span><span><i style="background:var(--warm)"></i>${esc(leyB)}</span></div></div>`;
   },
 
   // Medidas derivadas y evolución de la precisión en varias sesiones

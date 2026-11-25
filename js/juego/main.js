@@ -10,13 +10,13 @@
    - "panel": un objeto se ha acercado y su panel está abierto
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202611201014';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202611201014';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202611201014';
-import { crearJugador } from '../nucleo/jugador.js?v=202611201014';
-import { crearPlano } from '../nucleo/plano.js?v=202611201014';
-import { SALAS } from '../juegos/index.js?v=202611201014';
-import { crearPanel } from './panel.js?v=202611201014';
+import { crearMotor } from '../nucleo/motor.js?v=202611251915';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202611251915';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202611251915';
+import { crearJugador } from '../nucleo/jugador.js?v=202611251915';
+import { crearPlano } from '../nucleo/plano.js?v=202611251915';
+import { SALAS } from '../juegos/index.js?v=202611251915';
+import { crearPanel } from './panel.js?v=202611251915';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene'), cuerpo = document.body, html = document.documentElement;
@@ -143,7 +143,9 @@ async function abrir(t){
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
   const vFov = THREE.MathUtils.degToRad(camera.fov), hFov = 2*Math.atan(Math.tan(vFov/2)*camera.aspect);
   const caja = new THREE.Box3().setFromObject(t.objeto), tam = caja.getSize(new THREE.Vector3());
-  const d = t.estilo === 'acercar' ? tam.y/(0.32*2*Math.tan(vFov/2)) : Math.max(tam.x, tam.z)/(0.5*2*Math.tan(hFov/2));
+  const tv = 2*Math.tan(vFov/2), th = 2*Math.tan(hFov/2);
+  const d = t.estilo === 'acercar' ? Math.max(tam.x, tam.y, tam.z)/(0.32*tv)                // lo más largo, un tercio del alto (la cuchara, tumbada, mide poco de alto)
+                                   : Math.max(Math.max(tam.x, tam.z)/(0.5*th), tam.y/(0.6*tv)); // sin salirse por arriba (el paquete de pasta, de pie)
   const destino = camera.position.clone().addScaledVector(dir, d);
   const q = camera.quaternion.clone();
   if(!reduceMotion){

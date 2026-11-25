@@ -1,0 +1,155 @@
+{
+  "_ayuda": "Contenido de la sala de Cocina (vr/juego.html?id=cocina). Igual que bingo.json y memoria.json: un panel por objeto que se toca (el paquete de pasta y la cuchara de js/juegos/cocina/escena.js). Textos sacados del código del juego en Unity (RecipeManager.cs, TutorialController.cs, KitchenSessionReport.cs, Recipe_Pasta.asset) y de la guía de medición; pendientes de revisar por Ángel.",
+  "id": "cocina",
+  "nombre": "Receta de Cocina",
+  "lema": "Cocina paso a paso",
+  "color": "#E8643C",
+  "cinematica": "La receta: el paquete de pasta y la cuchara",
+  "paneles": {
+    "paquete": {
+      "etiqueta": "Cómo se juega",
+      "titulo": "Cómo se juega a la Receta de Cocina",
+      "intro": "Una cocina con la olla al fuego, un paquete de pasta y una cuchara de madera. El paciente sigue una receta de verdad, con sus manos: echar la pasta, coger la cuchara y remover. El juego detecta cada acción y comprueba el orden.",
+      "secciones": [
+        {
+          "titulo": "1. Elige la receta",
+          "texto": "En el menú de recetas está «Pasta: macarrones con tomate». Las demás recetas aparecen como «Próximamente».",
+          "imagen": "../img/vr/cocina/01-menu-recetas.jpg",
+          "pie": "El menú de recetas."
+        },
+        {
+          "titulo": "2. Elige el nivel",
+          "texto": "Lo elige el paciente o el terapeuta en la pantalla de delante.",
+          "tabla": [
+            ["Nivel", "Cómo se ve la receta"],
+            ["Fácil", "La pantalla enseña un paso cada vez. El siguiente no sale hasta terminar el actual."],
+            ["Difícil", "Se enseñan todos los pasos, se apaga la pantalla y se cocina de memoria. Hay un botón «Pista»."]
+          ],
+          "imagen": "../img/vr/cocina/02-nivel.jpg",
+          "pie": "Fácil o Difícil."
+        },
+        {
+          "titulo": "3. ¡Empezar receta!",
+          "texto": "Tras pulsar «Mostrar receta» sale un cartel llamativo con cuenta atrás. La receta nunca empieza sin que el paciente la haya visto.",
+          "imagen": "../img/vr/cocina/03-empezar.jpg",
+          "pie": "«¡EMPEZAR RECETA!»"
+        },
+        {
+          "titulo": "Paso 1. Echa la pasta",
+          "texto": "«Coge el paquete de pasta con tu mano e inclínalo para echar la pasta dentro de la olla.» Los macarrones solo caen mientras se sujeta el paquete, y el paso se da por hecho cuando hay 10 dentro de la olla.",
+          "imagen": "../img/vr/cocina/04-echar-pasta.jpg",
+          "pie": "La pasta cae en la olla."
+        },
+        {
+          "titulo": "Paso 2. Coge la cuchara",
+          "texto": "«Agarra la cuchara de madera que tienes a tu derecha.» Basta con cogerla.",
+          "imagen": "../img/vr/cocina/05-cuchara.jpg",
+          "pie": "La cuchara, a la derecha de la olla."
+        },
+        {
+          "titulo": "Paso 3. Remueve la pasta",
+          "texto": "«Mete la cuchara en la olla y muévela en círculos durante unos segundos.» Hacen falta 3 segundos removiendo con la punta dentro.",
+          "imagen": "../img/vr/cocina/06-remover.jpg",
+          "pie": "Removiendo."
+        },
+        {
+          "titulo": "Si se cambia el orden",
+          "texto": "Hacer una acción de un paso que aún no toca es un error de secuencia; repetir una ya hecha, una perseveración. En Fácil la pantalla orienta con suavidad («Fíjate en el paso de la pantalla»); en Difícil no se revela nada. Lo hecho antes de tiempo se da por bueno al llegar su paso, para que la receta nunca se atasque.",
+          "imagen": "../img/vr/cocina/07-orden.jpg",
+          "pie": "Remover antes de echar la pasta."
+        },
+        {
+          "titulo": "Nivel Difícil: de memoria",
+          "texto": "Primero se ven los pasos uno a uno («Paso 1 de 3»…), luego «¡Ahora te toca a ti!» y la pantalla se apaga. Si se pierde, «Pista» enseña el paso actual unos segundos y cuenta como ayuda.",
+          "imagen": "../img/vr/cocina/08-pista.jpg",
+          "pie": "La pista del paso actual."
+        },
+        {
+          "titulo": "¡Receta completada!",
+          "texto": "«Has terminado de cocer la pasta. ¡Enhorabuena!» El botón de reiniciar vuelve a colocar el paquete, la cuchara y la olla para otra partida.",
+          "imagen": "../img/vr/cocina/09-completada.jpg",
+          "pie": "Fin de la receta."
+        }
+      ]
+    },
+    "cuchara": {
+      "etiqueta": "Cómo se guardan los datos",
+      "titulo": "Qué se guarda de cada receta",
+      "intro": "Cada receta deja un informe para el terapeuta, paso a paso. Los números de esta página son un ejemplo: nunca se muestran datos de pacientes reales.",
+      "secciones": [
+        {
+          "titulo": "Un archivo por receta",
+          "texto": "Al terminar la receta, las gafas guardan un archivo con el juego, el nivel (Fácil o Difícil), la duración y una frase de resumen. Si el paciente sale a medias, se guarda igual, marcado como abandonada.",
+          "vista": "json"
+        },
+        {
+          "titulo": "Las medidas comunes",
+          "texto": "Las mismas en todos los juegos, para poder compararlos. En la cocina, un acierto es un paso completado y un error es un error de secuencia o una perseveración. Las omisiones no se aplican (se guarda -1).",
+          "vista": "comunes"
+        },
+        {
+          "titulo": "Las medidas propias de la cocina",
+          "texto": "Se guardan aparte los errores de secuencia y las perseveraciones, cuántos pasos tiene la receta y cuántos se hicieron antes de tiempo.",
+          "vista": "propias"
+        },
+        {
+          "titulo": "Un registro por paso",
+          "texto": "De cada paso: la latencia (de que se presenta el paso a la primera interacción con él), la duración hasta completarlo, sus errores y sus pistas. Es lo que más dice de la planificación.",
+          "vista": "pasos"
+        },
+        {
+          "titulo": "Cómo se evalúa",
+          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro del mismo juego y nivel, y con al menos 3 sesiones. Se mide, no se castiga: el paciente nunca ve «errores».",
+          "vista": "evolucion"
+        },
+        {
+          "titulo": "Dónde quedan",
+          "texto": "Del PC del centro no sale nada. Los archivos se copian de las gafas a una carpeta del PC. Allí se rehacen dos tablas que se abren con Excel y un informe por paciente con gráficas, que funciona sin internet.",
+          "vista": "flujo"
+        },
+        {
+          "titulo": "Privacidad",
+          "texto": "Son datos de salud. Solo se guarda un código de paciente (de P-000 a P-999), que el terapeuta mete con un teclado numérico en el Lobby. Nunca el nombre, la fecha de nacimiento ni nada que lo identifique.",
+          "vista": "privacidad"
+        }
+      ],
+      "ejemplo": {
+        "formatVersion": 2,
+        "patient": "P-000",
+        "game": "Cocina",
+        "level": "Fácil",
+        "levelIndex": 0,
+        "durationSeconds": 19,
+        "completed": true,
+        "endReason": "completada",
+        "summary": "Pasta: 1 errores de secuencia, 0 perseveraciones, 0 pistas",
+        "comunes": [
+          ["aciertos", 3, "", "Pasos completados"],
+          ["errores", 1, "", "Errores de secuencia + perseveraciones"],
+          ["omisiones", -1, "", "No se aplica en la cocina"],
+          ["pistas", 0, "", "Veces que pidió ver el paso (Difícil)"],
+          ["tiempo_reaccion_medio", 1.73, "s", "Media de la latencia de los pasos"]
+        ],
+        "derivadas": [
+          ["precision", 75, "%", "aciertos / (aciertos + errores)"],
+          ["aciertos_por_minuto", 9.47, "/min", "aciertos / minutos de juego"]
+        ],
+        "propias": [
+          ["errores_secuencia", 1, "", "Acciones de un paso que aún no tocaba"],
+          ["perseveraciones", 0, "", "Acciones repetidas de un paso ya hecho"],
+          ["pasos", 3, "", "Pasos de la receta"],
+          ["pasos_adelantados", 0, "", "Pasos hechos antes de su turno"]
+        ],
+        "pasos": [
+          ["PourPasta · echar la pasta", 2.4, 9.8, 0],
+          ["GrabSpoon · coger la cuchara", 1.6, 2.1, 1],
+          ["Stir · remover", 1.2, 6.5, 0]
+        ],
+        "pasosTitulo": "Un registro por paso de la receta",
+        "pasosLeyenda": ["Hasta empezar el paso (s)", "Hasta terminarlo (s)"],
+        "pasosDuracionTotal": true,
+        "evolucion": [50, 60, 60, 75, 100]
+      }
+    }
+  }
+}
