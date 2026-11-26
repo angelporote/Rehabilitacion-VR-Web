@@ -56,7 +56,7 @@
           "titulo": "Si se cambia el orden",
           "texto": "Hacer una acción de un paso que aún no toca es un error de secuencia; repetir una ya hecha, una perseveración. En Fácil la pantalla orienta con suavidad («Fíjate en el paso de la pantalla»); en Difícil no se revela nada. Lo hecho antes de tiempo se da por bueno al llegar su paso, para que la receta nunca se atasque.",
           "imagen": "../img/vr/cocina/07-orden.jpg",
-          "pie": "Remover antes de echar la pasta."
+          "pie": "Difícil: remover antes de echar la pasta. La pantalla, apagada, no avisa."
         },
         {
           "titulo": "Nivel Difícil: de memoria",

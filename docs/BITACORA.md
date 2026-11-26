@@ -8,6 +8,7 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 **Hecho**
 - El paquete de pasta se hundía en la placa de la olla (la placa medía 44 cm y llegaba hasta el paquete). Ahora mide 30 cm, justa para la olla, y el paquete y la cuchara quedan en la madera.
+- Las 9 capturas del panel «Cómo se juega» ya están en `img/vr/cocina/`, sacadas de las partidas simuladas en Unity (`Builds/capturas`).
 - La receta: al estar doblada, su portada salía del revés y parpadeaba con la hoja de detrás. Ahora sale del derecho («Receta de cocina») y las dos mitades están separadas unos milímetros. La hoja se ve con más contraste.
 
 ---

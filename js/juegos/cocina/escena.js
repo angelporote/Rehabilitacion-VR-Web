@@ -12,8 +12,8 @@
    - la cuchara: cómo se guardan los datos
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202611260908';
-import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202611260908';
+import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202611260924';
+import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202611260924';
 
 const NARANJA = '#E8643C', AZUL = '#1F52A6';
 const OLLA = U(0, MESA_Y, 0.45), R_OLLA = 0.125, ALTO_OLLA = 0.16;
