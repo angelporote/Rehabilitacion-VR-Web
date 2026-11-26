@@ -6,5 +6,5 @@
    Para añadir un modelo: crea js/modelos/<nombre>.js y añádelo aquí.
    ========================================================= */
 export const MODELOS = {
-  gafas: () => import('./gafas.js?v=202611251915')
+  gafas: () => import('./gafas.js?v=202611260908')
 };

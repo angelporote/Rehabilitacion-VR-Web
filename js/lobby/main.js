@@ -7,13 +7,13 @@
    el modo, los controles y un plano con la posición.
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202611251915';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202611251915';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202611251915';
-import { crearSala, LIMITES, MESA } from './sala.js?v=202611251915';
-import { crearPantalla } from './pantalla.js?v=202611251915';
-import { crearJugador } from '../nucleo/jugador.js?v=202611251915';
-import { crearPlano } from '../nucleo/plano.js?v=202611251915';
+import { crearMotor } from '../nucleo/motor.js?v=202611260908';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202611260908';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202611260908';
+import { crearSala, LIMITES, MESA } from './sala.js?v=202611260908';
+import { crearPantalla } from './pantalla.js?v=202611260908';
+import { crearJugador } from '../nucleo/jugador.js?v=202611260908';
+import { crearPlano } from '../nucleo/plano.js?v=202611260908';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene');

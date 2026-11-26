@@ -12,12 +12,12 @@
    - la cuchara: cómo se guardan los datos
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202611251915';
-import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202611251915';
+import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202611260908';
+import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202611260908';
 
 const NARANJA = '#E8643C', AZUL = '#1F52A6';
 const OLLA = U(0, MESA_Y, 0.45), R_OLLA = 0.125, ALTO_OLLA = 0.16;
-const PAQUETE = U(-0.20, MESA_Y, 0.38), CUCHARA = U(0.20, MESA_Y + 0.012, 0.38);
+const PAQUETE = U(-0.20, MESA_Y, 0.38), CUCHARA = U(0.20, MESA_Y + 0.009, 0.38);
 const PAPEL = { w:0.26, h:0.36 };                                  // la receta (cuartilla)
 const RECETA = new THREE.Vector3(0, MESA_Y + 0.29, -0.74);         // centro de la receta en su atril, detrás de la olla
 
@@ -28,10 +28,10 @@ export function crear({ scene }){
 
   /* ---------- Placa y olla (CreateCountertopAndPot) ---------- */
   const placa = new THREE.Group(); placa.position.copy(OLLA); sala.add(placa);
-  mesh(new THREE.BoxGeometry(0.44, 0.012, 0.36), lit(0x15171B, 0.25, 0.2), 0, 0.006, 0, placa);
+  mesh(new THREE.BoxGeometry(0.30, 0.012, 0.30), lit(0x15171B, 0.25, 0.2), 0, 0.006, 0, placa);      // justa para la olla: el paquete y la cuchara quedan en la madera
   const fuegoM = basicGlow(0xFF4A1C, 0.9);
   const fuego = mesh(new THREE.RingGeometry(0.105, 0.125, 48), fuegoM, 0, 0.0125, 0, placa); fuego.rotation.x = -Math.PI/2;
-  mesh(new THREE.RingGeometry(0.035, 0.045, 32), basicGlow(0x5A2A20, 1), 0.165, 0.0125, 0.12, placa).rotation.x = -Math.PI/2;
+  mesh(new THREE.RingGeometry(0.018, 0.024, 24), basicGlow(0x5A2A20, 1), 0.115, 0.0125, 0.105, placa).rotation.x = -Math.PI/2;
 
   const olla = new THREE.Group(); olla.position.set(0, 0.012, 0); placa.add(olla);
   const acero = lit(0xD0D4DB, 0.22, 0.95);
@@ -73,7 +73,7 @@ export function crear({ scene }){
 
   /* ---------- La cuchara de madera (mango de 18 cm a lo largo, cazo ovalado) ---------- */
   // Dibujada a lo largo de su eje X: al acercarse a la cámara se ve de lado, entera
-  const cuchara = new THREE.Group(); cuchara.position.copy(CUCHARA); cuchara.rotation.y = Math.PI/2 + 0.35; sala.add(cuchara);
+  const cuchara = new THREE.Group(); cuchara.position.copy(CUCHARA); cuchara.rotation.y = Math.PI/2 - 0.35; sala.add(cuchara);
   const maderaC = new THREE.MeshStandardMaterial({ map:texMadera('#C3925F', '110,70,35', 256, 64), roughness:0.55, emissive:0xFFB060, emissiveIntensity:0 });
   mesh(new THREE.CylinderGeometry(0.0065, 0.0085, 0.19, 14), maderaC, -0.03, 0, 0, cuchara).rotation.z = Math.PI/2;
   const cazo = mesh(new THREE.SphereGeometry(1, 24, 14), maderaC, 0.09, 0, 0, cuchara); cazo.scale.set(0.03, 0.009, 0.023);
@@ -98,7 +98,7 @@ export function crear({ scene }){
     g.fillStyle = 'rgba(160,120,80,.05)'; for(let i = 0; i < 400; i++) g.fillRect(Math.random()*W, Math.random()*H, 2, 2);
     g.fillStyle = NARANJA; g.fillRect(0, 0, W, 18);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.fillStyle = NARANJA; g.font = '700 34px Sora, system-ui, sans-serif'; g.fillText('RECETA · NIVEL FÁCIL Y DIFÍCIL', 70, 100);
+    g.fillStyle = NARANJA; g.font = '700 34px Sora, system-ui, sans-serif'; g.fillText('RECETA · 3 PASOS', 70, 100);
     g.fillStyle = '#3A2318'; g.font = '800 76px Sora, system-ui, sans-serif'; g.fillText('Macarrones', 70, 190); g.fillText('con tomate', 70, 272);
     g.strokeStyle = '#E3CDB0'; g.lineWidth = 3; g.beginPath(); g.moveTo(70, 312); g.lineTo(W - 70, 312); g.stroke();
     g.fillStyle = '#3A2318'; g.font = '700 42px Sora, system-ui, sans-serif'; g.fillText('Ingredientes', 70, 380);
@@ -113,7 +113,7 @@ export function crear({ scene }){
       g.fillStyle = on ? '#FFFFFF' : '#FFF9EE'; g.beginPath(); g.arc(140, it.y + 62, 48, 0, 7); g.fill();
       it.icono(140, it.y + 62);
       g.fillStyle = on ? '#FFFFFF' : '#3A2318'; g.font = '700 44px Sora, system-ui, sans-serif'; g.fillText(it.t, 214, it.y + 56);
-      g.fillStyle = on ? '#FFF1E0' : '#A0522D'; g.font = '600 32px Sora, system-ui, sans-serif'; g.fillText('→ ' + it.s, 214, it.y + 102);
+      g.fillStyle = on ? '#FFF1E0' : '#9A3E1C'; g.font = '600 32px Sora, system-ui, sans-serif'; g.fillText('→ ' + it.s, 214, it.y + 102);
     });
     // Línea del doblez
     g.strokeStyle = 'rgba(120,90,60,.18)'; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(0, H/2); g.lineTo(W, H/2); g.stroke(); g.setLineDash([]);
@@ -124,7 +124,7 @@ export function crear({ scene }){
       g.fillStyle = '#FFFFFF'; g.font = '800 38px Sora, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 110, y + 32);
       g.textAlign = 'left'; g.fillStyle = '#3A2318'; g.font = '600 42px Sora, system-ui, sans-serif'; g.fillText(p, 170, y + 34);
     });
-    g.fillStyle = '#8A6A50'; g.font = 'italic 500 31px Sora, system-ui, sans-serif';
+    g.fillStyle = '#6E4E36'; g.font = 'italic 500 31px Sora, system-ui, sans-serif';
     g.fillText('Fácil: la pantalla enseña un paso cada vez.', 70, H - 160);
     g.fillText('Difícil: se ven todos y luego, de memoria.', 70, H - 112);
     g.fillStyle = NARANJA; g.fillRect(0, H - 18, W, 18);
@@ -139,7 +139,7 @@ export function crear({ scene }){
     for(let i = 0; i < 5; i++){ g.beginPath(); g.arc(w/2 - 100 + i*50, 265, 16, 0.3, 2.6); g.stroke(); }
   });
   const dorsoM = new THREE.MeshStandardMaterial({ color:0xEFE6D4, roughness:0.9 });
-  const papelM = (map) => new THREE.MeshStandardMaterial({ map, roughness:0.85, emissive:0xFFFFFF, emissiveMap:map, emissiveIntensity:0.18 });
+  const papelM = (map) => new THREE.MeshStandardMaterial({ map, roughness:0.85, emissive:0xFFFFFF, emissiveMap:map, emissiveIntensity:0.06 });
   const mitad = new THREE.PlaneGeometry(PAPEL.w, PAPEL.h/2);
 
   const atril = new THREE.Group(); atril.position.set(RECETA.x, MESA_Y, RECETA.z); sala.add(atril);
@@ -151,11 +151,11 @@ export function crear({ scene }){
   const receta = new THREE.Group(); receta.position.copy(RECETA); receta.rotation.x = -0.2; sala.add(receta);
   const hojaArriba = new THREE.Group(); hojaArriba.position.y = PAPEL.h/4; receta.add(hojaArriba);
   mesh(mitad, papelM(arriba), 0, 0, 0, hojaArriba);
-  mesh(mitad, dorsoM, 0, 0, -0.0005, hojaArriba).rotation.y = Math.PI;
+  mesh(mitad, dorsoM, 0, 0, -0.002, hojaArriba).rotation.y = Math.PI;
   const bisagra = new THREE.Group(); receta.add(bisagra);                  // el doblez, en el centro de la hoja
-  const hojaAbajo = new THREE.Group(); hojaAbajo.position.set(0, -PAPEL.h/4, -0.001); bisagra.add(hojaAbajo);
+  const hojaAbajo = new THREE.Group(); hojaAbajo.position.set(0, -PAPEL.h/4, -0.003); bisagra.add(hojaAbajo);   // separada unos mm: doblada, queda delante sin parpadear
   mesh(mitad, papelM(abajo), 0, 0, 0, hojaAbajo);
-  mesh(mitad, new THREE.MeshStandardMaterial({ map:portadaT, roughness:0.85 }), 0, 0, -0.0005, hojaAbajo).rotation.y = Math.PI;
+  mesh(mitad, new THREE.MeshStandardMaterial({ map:portadaT, roughness:0.85 }), 0, 0, -0.0015, hojaAbajo).rotation.x = Math.PI;   // del derecho cuando está doblada
   const DOBLADA = Math.PI - 0.02;       // la mitad de abajo, doblada hacia delante: se ve su portada
 
   /* ---------- Objetos que se tocan: el paquete y la cuchara ---------- */
@@ -177,7 +177,7 @@ export function crear({ scene }){
     resaltada = -1; pintarReceta();
     receta.position.set(RECETA.x, MESA_Y + 0.02, RECETA.z + 0.12); receta.rotation.set(-Math.PI/2 + 0.05, 0, 0.5); receta.scale.setScalar(0.6);
     bisagra.rotation.x = DOBLADA; paquete.position.copy(PAQUETE); paquete.rotation.set(0, 0, 0);
-    cuchara.position.copy(CUCHARA); cuchara.rotation.set(0, Math.PI/2 + 0.35, 0);
+    cuchara.position.copy(CUCHARA); cuchara.rotation.set(0, Math.PI/2 - 0.35, 0);
   }
   function cinematica(tl, cam){
     const centro = RECETA.clone(), ingr = RECETA.clone().add(new THREE.Vector3(0, 0.07, 0.015));

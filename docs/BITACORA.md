@@ -4,6 +4,14 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 26/11/2026 · Arreglos en la sala de Cocina
+
+**Hecho**
+- El paquete de pasta se hundía en la placa de la olla (la placa medía 44 cm y llegaba hasta el paquete). Ahora mide 30 cm, justa para la olla, y el paquete y la cuchara quedan en la madera.
+- La receta: al estar doblada, su portada salía del revés y parpadeaba con la hoja de detrás. Ahora sale del derecho («Receta de cocina») y las dos mitades están separadas unos milímetros. La hoja se ve con más contraste.
+
+---
+
 ## 25/11/2026 · La sala de Cocina
 
 **Hecho**
