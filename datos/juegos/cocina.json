@@ -14,7 +14,7 @@
         {
           "titulo": "1. Elige la receta",
           "texto": "En el menú de recetas está «Pasta: macarrones con tomate». Las demás recetas aparecen como «Próximamente».",
-          "imagen": "../img/vr/cocina/01-menu-recetas.jpg",
+          "imagen": "../img/vr/cocina/01-menu-recetas.jpg?v=202612052042",
           "pie": "El menú de recetas."
         },
         {
@@ -25,55 +25,55 @@
             ["Fácil", "La pantalla enseña un paso cada vez con un vídeo en bucle sin tapar la olla."],
             ["Difícil", "Se enseñan todos los pasos, se apaga la pantalla y se cocina de memoria. Hay un botón «Pista»."]
           ],
-          "imagen": "../img/vr/cocina/02-nivel.jpg",
+          "imagen": "../img/vr/cocina/02-nivel.jpg?v=202612052042",
           "pie": "Fácil o Difícil."
         },
         {
           "titulo": "3. ¡Empezar receta!",
           "texto": "Tras pulsar «Mostrar receta» sale un cartel llamativo con cuenta atrás. La receta nunca empieza sin que el paciente la haya visto.",
-          "imagen": "../img/vr/cocina/03-empezar.jpg",
+          "imagen": "../img/vr/cocina/03-empezar.jpg?v=202612052042",
           "pie": "«¡EMPEZAR RECETA!»"
         },
         {
           "titulo": "Paso 1. Echa la pasta",
           "texto": "«Coge el paquete de pasta con tu mano e inclínalo para echar la pasta dentro de la olla.» Los macarrones solo caen mientras se sujeta el paquete, y el paso se da por hecho cuando hay 10 dentro de la olla.",
-          "imagen": "../img/vr/cocina/04-echar-pasta.jpg",
+          "imagen": "../img/vr/cocina/04-echar-pasta.jpg?v=202612052042",
           "pie": "La pasta cae en la olla."
         },
         {
           "titulo": "Paso 2. Coge la cuchara",
           "texto": "«Agarra la cuchara de madera que tienes a tu derecha.» Basta con cogerla.",
-          "imagen": "../img/vr/cocina/05-cuchara.jpg",
+          "imagen": "../img/vr/cocina/05-cuchara.jpg?v=202612052042",
           "pie": "La cuchara, a la derecha de la olla."
         },
         {
           "titulo": "Paso 3. Remueve la pasta",
           "texto": "«Mete la cuchara en la olla y muévela en círculos durante unos segundos.» Hacen falta 3 segundos removiendo con la punta dentro.",
-          "imagen": "../img/vr/cocina/06-remover.jpg",
+          "imagen": "../img/vr/cocina/06-remover.jpg?v=202612052042",
           "pie": "Removiendo."
         },
         {
           "titulo": "Tutorial guiado en el paso actual",
           "texto": "Si toca «? Tutorial», dice «tutorial», «qué hago» o «no sé qué hacer» (o pasa un tiempo bloqueado), unas manos transparentes muestran el gesto del paso actual sin chocar con la olla.",
-          "imagen": "../img/vr/cocina/10-tutorial.jpg",
+          "imagen": "../img/vr/cocina/10-tutorial.jpg?v=202612052042",
           "pie": "Mano fantasma mostrando el paso de echar la pasta."
         },
         {
           "titulo": "Si se cambia el orden",
           "texto": "Hacer una acción de un paso que aún no toca es un error de secuencia; repetir una ya hecha, una perseveración. En Fácil la pantalla orienta con suavidad («Fíjate en el paso de la pantalla»); en Difícil no se revela nada.",
-          "imagen": "../img/vr/cocina/07-orden.jpg",
+          "imagen": "../img/vr/cocina/07-orden.jpg?v=202612052042",
           "pie": "Difícil: remover antes de echar la pasta. La pantalla, apagada, no avisa."
         },
         {
           "titulo": "Nivel Difícil: de memoria",
           "texto": "Primero se ven los pasos uno a uno («Paso 1 de 3»…), luego «¡Ahora te toca a ti!» y la pantalla se apaga. Si se pierde, «Pista» enseña el paso actual unos segundos y cuenta como ayuda.",
-          "imagen": "../img/vr/cocina/08-pista.jpg",
+          "imagen": "../img/vr/cocina/08-pista.jpg?v=202612052042",
           "pie": "La pista del paso actual."
         },
         {
           "titulo": "¡Receta completada!",
           "texto": "«Has terminado de cocer la pasta. ¡Enhorabuena!» El botón de reiniciar vuelve a colocar el paquete, la cuchara y la olla para otra partida.",
-          "imagen": "../img/vr/cocina/09-completada.jpg",
+          "imagen": "../img/vr/cocina/09-completada.jpg?v=202612052042",
           "pie": "Fin de la receta."
         }
       ]

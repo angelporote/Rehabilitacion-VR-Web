@@ -7,13 +7,13 @@
    el modo, los controles y un plano con la posición.
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202612052030';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612052030';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612052030';
-import { crearSala, LIMITES, MESA } from './sala.js?v=202612052030';
-import { crearPantalla } from './pantalla.js?v=202612052030';
-import { crearJugador } from '../nucleo/jugador.js?v=202612052030';
-import { crearPlano } from '../nucleo/plano.js?v=202612052030';
+import { crearMotor } from '../nucleo/motor.js?v=202612052042';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612052042';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612052042';
+import { crearSala, LIMITES, MESA } from './sala.js?v=202612052042';
+import { crearPantalla } from './pantalla.js?v=202612052042';
+import { crearJugador } from '../nucleo/jugador.js?v=202612052042';
+import { crearPlano } from '../nucleo/plano.js?v=202612052042';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene');
@@ -22,9 +22,9 @@ const motor = crearMotor(lienzo);
 /* ---------- Escena ---------- */
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xD9C6A6);
-scene.environment = motor.entorno; scene.environmentIntensity = 0.4;
-scene.add(new THREE.HemisphereLight(0xFFF3E0, 0x8A6A4A, 1.0));
-scene.add(new THREE.AmbientLight(0xFFE9D0, 0.25));
+scene.environment = motor.entorno; scene.environmentIntensity = 0.22;
+scene.add(new THREE.HemisphereLight(0xFFF3E0, 0x8A6A4A, 0.72));
+scene.add(new THREE.AmbientLight(0xFFE9D0, 0.15));
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.03, 50);
 
 const { obstaculos, silla } = crearSala(scene);
@@ -252,7 +252,7 @@ function bucle(){
   // En modo libre, la tarjeta que hay en el centro de la vista (donde apunta la mano) se resalta
   if(modo === 'libre') resaltar(tarjetaBajo(0, 0));
   pintarPlano(camera);
-  motor.dibujar(scene, camera, { fuerza:0.2, umbral:0.9 });
+  motor.dibujar(scene, camera, { fuerza:0 });
   motor.vigilarRendimiento(dt);
 }
 

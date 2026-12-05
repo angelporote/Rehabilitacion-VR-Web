@@ -6,7 +6,7 @@
    Medidas en metros, como en Unity, con el eje Z cambiado de signo (U()).
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612052030';
+import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612052042';
 
 export const U = (x, y, z) => new THREE.Vector3(x, y, -z);      // de Unity a la web
 export const MESA_Y = 0.74;
@@ -40,16 +40,16 @@ export function crearSalaComun(scene, cartel){
     g.strokeStyle = '#B8A488'; g.lineWidth = 4*T; for(let i = 0; i <= n; i++){ g.beginPath(); g.moveTo(i*l, 0); g.lineTo(i*l, h); g.moveTo(0, i*l); g.lineTo(w, i*l); g.stroke(); }
   });
   baldosa.repeat.set(anchoS/1.6, fondoS/1.6); baldosa.colorSpace = THREE.SRGBColorSpace;
-  mesh(new THREE.PlaneGeometry(anchoS, fondoS), new THREE.MeshStandardMaterial({ map:baldosa, roughness:0.5 }), cx, 0, cz, sala).rotation.x = -Math.PI/2;
+  mesh(new THREE.PlaneGeometry(anchoS, fondoS), new THREE.MeshStandardMaterial({ map:baldosa, roughness:0.75 }), cx, 0, cz, sala).rotation.x = -Math.PI/2;
   const paredM = new THREE.MeshStandardMaterial({ color:0xD9C3A2, roughness:0.95 });
   const pared = (w, x, z, ry) => { const m = mesh(new THREE.PlaneGeometry(w, alto), paredM, x, alto/2, z, sala); m.rotation.y = ry; };
   pared(anchoS, cx, z0, 0); pared(anchoS, cx, z1, Math.PI); pared(fondoS, x0, cz, Math.PI/2); pared(fondoS, x1, cz, -Math.PI/2);
   mesh(new THREE.PlaneGeometry(anchoS, fondoS), lit(0xF4EEE4, 1), cx, alto, cz, sala).rotation.x = Math.PI/2;
   const zocalo = lit(0x9A6A44, 0.6);
   [[anchoS,0.04,cx,z0+0.02],[anchoS,0.04,cx,z1-0.02],[0.04,fondoS,x0+0.02,cz],[0.04,fondoS,x1-0.02,cz]].forEach(([w,d,x,z]) => mesh(new THREE.BoxGeometry(w,0.12,d), zocalo, x, 0.06, z, sala));
-  mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 40), basicGlow(0xFFF1D8, 1.5), 0, alto - 0.03, -0.3, sala);
-  const luz = new THREE.PointLight(0xFFE8C8, 7, 10, 1.5); luz.position.set(0, alto - 0.4, -0.2); sala.add(luz);
-  const foco = new THREE.SpotLight(0xFFF2DE, 3, 6, 0.6, 0.6, 1.2); foco.position.set(0.3, 2.4, 0.4); foco.target.position.set(0, MESA_Y, -0.35); sala.add(foco, foco.target);
+  mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 40), basicGlow(0xFFF1D8, 1.05), 0, alto - 0.03, -0.3, sala);
+  const luz = new THREE.PointLight(0xFFE8C8, 3.8, 10, 1.5); luz.position.set(0, alto - 0.4, -0.2); sala.add(luz);
+  const foco = new THREE.SpotLight(0xFFF2DE, 1.2, 6, 0.6, 0.6, 1.2); foco.position.set(0.3, 2.4, 0.4); foco.target.position.set(0, MESA_Y, -0.35); sala.add(foco, foco.target);
 
   // Letrero con el nombre del juego en la pared del fondo (como GameRoomBuilder.AddSign)
   const letrero = texTexto(1024, 256, (g, w, h) => {
@@ -65,7 +65,7 @@ export function crearSalaComun(scene, cartel){
   mesh(new THREE.PlaneGeometry(1.4, 1.0), new THREE.MeshBasicMaterial({ map:cielo, toneMapped:false }), 0, 0, 0, ventana);
   const blanco = lit(0xF7F3EC, 0.6);
   [[1.55,0.08,0,0.54],[1.55,0.08,0,-0.54],[0.08,1.15,-0.74,0],[0.08,1.15,0.74,0],[0.05,1.0,0,0]].forEach(([w,h,x,y]) => mesh(new THREE.BoxGeometry(w,h,0.06), blanco, x, y, 0.03, ventana));
-  const sol = new THREE.DirectionalLight(0xFFF6E8, 0.9); sol.position.set(x0 - 2, 3, -0.6); sol.target.position.set(0.5, 0, -0.4); sala.add(sol, sol.target);
+  const sol = new THREE.DirectionalLight(0xFFF6E8, 0.45); sol.position.set(x0 - 2, 3, -0.6); sol.target.position.set(0.5, 0, -0.4); sala.add(sol, sol.target);
 
   // Planta en una esquina
   const maceta = new THREE.Group(); maceta.position.set(x1 - 0.45, 0, z0 + 0.45); sala.add(maceta);
@@ -75,7 +75,7 @@ export function crearSalaComun(scene, cartel){
   caja(x1 - 0.45, z0 + 0.45, 0.45, 0.45);
 
   /* ---------- Mesa de madera ---------- */
-  const maderaMesa = new THREE.MeshStandardMaterial({ map:texMadera('#C98A4E', '120,70,40'), roughness:0.5 });
+  const maderaMesa = new THREE.MeshStandardMaterial({ map:texMadera('#C98A4E', '120,70,40'), roughness:0.7 });
   mesh(new THREE.BoxGeometry(MESA.ancho, 0.04, MESA.fondo), maderaMesa, MESA.x, MESA_Y - 0.02, MESA.z, sala);
   mesh(new THREE.BoxGeometry(MESA.ancho - 0.08, MESA_Y - 0.04, MESA.fondo - 0.12), lit(0x7A7064, 0.9), MESA.x, (MESA_Y - 0.04)/2, MESA.z - 0.03, sala);
   caja(MESA.x, MESA.z, MESA.ancho, MESA.fondo);

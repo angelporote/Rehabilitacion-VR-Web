@@ -7,23 +7,23 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { gamaBaja } from './util.js?v=202612052030';
+import { gamaBaja } from './util.js?v=202612052042';
 
 export function crearMotor(lienzo){
   const renderer = new THREE.WebGLRenderer({ canvas:lienzo, antialias:!gamaBaja, alpha:false, powerPreference:'high-performance' });
   let pixelRatio = Math.min(devicePixelRatio, gamaBaja ? 1 : 1.5);
   renderer.setPixelRatio(pixelRatio);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;    // tonos más "cinematográficos"
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;    // tonos suaves y equilibrados
+  renderer.toneMappingExposure = 0.88;
 
-  // Entorno de "estudio fotográfico": reflejos realistas en metales y plásticos (se calcula una vez)
+  // Entorno de "estudio fotográfico": reflejos controlados sin deslumbramiento
   const entorno = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
-  // Bloom: lo más luminoso irradia un halo. Se desactiva en gama baja o si los FPS caen
+  // Bloom: desactivado por defecto en las salas (fuerza = 0) para evitar halos blancos al leer
   let usarBloom = !gamaBaja;
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.6, 0.85);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.14, 0.35, 0.94);
   composer.addPass(renderPass); composer.addPass(bloom); composer.addPass(new OutputPass());
 
   function redimensionar(w, h){ renderer.setSize(w, h, false); if(usarBloom) composer.setSize(w, h); }
@@ -41,8 +41,8 @@ export function crearMotor(lienzo){
     redimensionar(innerWidth, innerHeight);
   }
 
-  function dibujar(escena, camara, { fuerza=0.35, umbral=0.85, radio=0.6 }={}){
-    if(!usarBloom){ renderer.render(escena, camara); return; }
+  function dibujar(escena, camara, { fuerza=0, umbral=0.95, radio=0.28 }={}){
+    if(!usarBloom || fuerza <= 0.01){ renderer.render(escena, camara); return; }
     renderPass.scene = escena; renderPass.camera = camara;
     bloom.strength = fuerza; bloom.threshold = umbral; bloom.radius = radio;
     composer.render();

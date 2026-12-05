@@ -20,67 +20,67 @@
             ["Normal", "6", "1 a 30", "8 s", "Tapado"],
             ["Difícil", "8", "1 a 60", "7 s", "Tapado"]
           ],
-          "imagen": "../img/vr/bingo/01-niveles.jpg",
+          "imagen": "../img/vr/bingo/01-niveles.jpg?v=202612052042",
           "pie": "La pantalla de elegir nivel."
         },
         {
           "titulo": "2. Memoriza tu cartón",
           "texto": "El cartón está destapado el tiempo que haga falta, sin prisa. Cuando el paciente se los sabe, pulsa «¡Me los sé!» con la punta del dedo.",
-          "imagen": "../img/vr/bingo/02-memorizar.jpg",
+          "imagen": "../img/vr/bingo/02-memorizar.jpg?v=202612052042",
           "pie": "Fácil: 4 números que estarán a la vista toda la partida."
         },
         {
           "titulo": "3. Sale una bola",
           "texto": "El bombo gira y suelta las bolas de una en una. Cada bola baja por la rampa y espera quieta en la bandeja. Solo entonces se puede coger.",
-          "imagen": "../img/vr/bingo/03-bola-en-bandeja.jpg",
+          "imagen": "../img/vr/bingo/03-bola-en-bandeja.jpg?v=202612052042",
           "pie": "La bola espera en la bandeja, delante a la derecha."
         },
         {
           "titulo": "4. ¿Es mía? Cógela con pinza",
           "texto": "Si el número está en su cartón, el paciente alarga el brazo y la coge pellizcando. Solo se puede coger con la mano cerca (pinza a menos de 15 cm): no vale un rayo a distancia.",
-          "imagen": "../img/vr/bingo/04-bola-de-cerca.jpg",
+          "imagen": "../img/vr/bingo/04-bola-de-cerca.jpg?v=202612052042",
           "pie": "La bola mide 6,8 cm y su número siempre mira a los ojos."
         },
         {
           "titulo": "5. A la cesta",
           "texto": "Basta con soltarla encima de la cesta: se coloca sola en su hueco. Solo suena un clic neutro, sin decir si era suya. La decisión es del paciente hasta el final.",
-          "imagen": "../img/vr/bingo/05-bola-en-la-mano.jpg",
+          "imagen": "../img/vr/bingo/05-bola-en-la-mano.jpg?v=202612052042",
           "pie": "Con la bola en la mano, su tiempo se para."
         },
         {
           "titulo": "6. Si se cae, vuelve",
           "texto": "Si la suelta fuera de la cesta o de la mesa, la bola vuelve sola y despacio a la bandeja, y le quedan al menos 3 segundos. Nada obliga a agacharse.",
-          "imagen": "../img/vr/bingo/06-vuelve-a-la-bandeja.jpg",
+          "imagen": "../img/vr/bingo/06-vuelve-a-la-bandeja.jpg?v=202612052042",
           "pie": "Cuenta como una caída, sin castigo."
         },
         {
           "titulo": "7. Si no es tuya, tírala o déjala pasar",
           "texto": "Puede llevarla directamente a la papelera de descarte a la derecha de la bandeja para pasar rápido a la siguiente bola, o dejar que termine su tiempo. Si era suya, cuenta como omisión.",
-          "imagen": "../img/vr/bingo/10-descarte.jpg",
+          "imagen": "../img/vr/bingo/10-descarte.jpg?v=202612052042",
           "pie": "La zona/papelera de descarte, a la derecha de la bandeja."
         },
         {
           "titulo": "8. En Normal y Difícil, el cartón se tapa",
           "texto": "Hay que recordar 6 u 8 números mientras salen bolas que no son suyas. Tocando el cartón se destapa 3 segundos, midiendo tanto las veces como el tiempo total mirando el cartón.",
-          "imagen": "../img/vr/bingo/08-mirar-carton.jpg",
+          "imagen": "../img/vr/bingo/08-mirar-carton.jpg?v=202612052042",
           "pie": "La tapa con «?» se levanta al tocarla."
         },
         {
           "titulo": "9. Tutorial guiado en cualquier momento",
           "texto": "Al tocar «? Tutorial», decir «tutorial» / «qué hago» o quedar sin actuar ~28 s, unas manos transparentes muestran paso a paso si recoger la bola o descartarla.",
-          "imagen": "../img/vr/bingo/14-tutorial.jpg",
+          "imagen": "../img/vr/bingo/14-tutorial.jpg?v=202612052042",
           "pie": "Tutorial contextual durante la partida."
         },
         {
           "titulo": "10. Comprobamos la cesta",
           "texto": "La partida acaba cuando la cesta tiene tantas bolas como números el cartón, o cuando se vacía el bombo. Se repasa la cesta bola a bola: en verde las suyas, en gris las que no lo eran y en naranja las omitidas.",
-          "imagen": "../img/vr/bingo/13-final-cesta.jpg",
+          "imagen": "../img/vr/bingo/13-final-cesta.jpg?v=202612052042",
           "pie": "Verde: suya. Gris: no era suya. Naranja: se le pasó."
         },
         {
           "titulo": "11. ¡BINGO! o ¡Buen trabajo!",
           "texto": "«¡BINGO!» si todas las bolas de la cesta son suyas y no falta ninguna. Si no, «¡Buen trabajo!», con lo que faltó («Te faltó el 28»). Sin castigos: solo información.",
-          "imagen": "../img/vr/bingo/12-final.jpg",
+          "imagen": "../img/vr/bingo/12-final.jpg?v=202612052042",
           "pie": "Otra vez, otro nivel o volver a los juegos."
         },
         {
@@ -92,7 +92,7 @@
             "Alcance y transporte: unos 25 cm de la bandeja a la cesta, con el brazo sobre la mesa.",
             "Velocidad de procesamiento: el tiempo hasta coger cada bola y hasta dejarla en la cesta."
           ],
-          "imagen": "../img/vr/bingo/11-comprobando.jpg",
+          "imagen": "../img/vr/bingo/11-comprobando.jpg?v=202612052042",
           "pie": "Todo está a menos de 75 cm de los ojos, sobre la mesa."
         }
       ]

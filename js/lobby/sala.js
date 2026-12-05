@@ -6,7 +6,7 @@
    Medidas en metros, como en Unity: suelo en y = 0.
    ========================================================= */
 import * as THREE from 'three';
-import { gamaBaja, mesh, canvasTex, basicGlow } from '../nucleo/util.js?v=202612052030';
+import { gamaBaja, mesh, canvasTex, basicGlow } from '../nucleo/util.js?v=202612052042';
 
 export const LIMITES = { x0:-3, x1:3, z0:-3, z1:4, alto:2.9 };   // interior de las paredes
 export const MESA = { x:0, z:-1.75, ancho:1.7, fondo:0.8, alto:0.76 };
@@ -26,7 +26,7 @@ export function crearSala(scene){
     g.strokeStyle = '#A99377'; g.lineWidth = 4*T; for(let i=0;i<=n;i++){ g.beginPath(); g.moveTo(i*l,0); g.lineTo(i*l,h); g.moveTo(0,i*l); g.lineTo(w,i*l); g.stroke(); }
   });
   baldosa.repeat.set(anchoS/2, fondoS/2); baldosa.colorSpace = THREE.SRGBColorSpace;
-  mesh(new THREE.PlaneGeometry(anchoS, fondoS), new THREE.MeshStandardMaterial({ map:baldosa, roughness:0.5 }), cx, 0, cz, sala).rotation.x = -Math.PI/2;
+  mesh(new THREE.PlaneGeometry(anchoS, fondoS), new THREE.MeshStandardMaterial({ map:baldosa, roughness:0.75 }), cx, 0, cz, sala).rotation.x = -Math.PI/2;
 
   // ---- Paredes y techo ----
   const pintura = canvasTex(256*T, 256*T, (g,w,h)=>{ const gr = g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#E8D8BE'); gr.addColorStop(1,'#D6C09E'); g.fillStyle = gr; g.fillRect(0,0,w,h); });
@@ -40,8 +40,8 @@ export function crearSala(scene){
   [[anchoS,0.04,cx,z0+0.02],[anchoS,0.04,cx,z1-0.02],[0.04,fondoS,x0+0.02,cz],[0.04,fondoS,x1-0.02,cz]].forEach(([w,d,x,z]) => mesh(new THREE.BoxGeometry(w,0.12,d), zocaloM, x, 0.06, z, sala));
 
   // ---- Lámpara de techo ----
-  mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 40), basicGlow(0xFFF1D8, 1.6), 0, alto - 0.03, -0.5, sala);
-  const luzTecho = new THREE.PointLight(0xFFE8C8, 9, 12, 1.5); luzTecho.position.set(0, alto - 0.3, -0.5); sala.add(luzTecho);
+  mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 40), basicGlow(0xFFF1D8, 1.05), 0, alto - 0.03, -0.5, sala);
+  const luzTecho = new THREE.PointLight(0xFFE8C8, 5, 12, 1.5); luzTecho.position.set(0, alto - 0.3, -0.5); sala.add(luzTecho);
 
   // ---- Mesa de madera con la pantalla encima ----
   const madera = canvasTex(512*T, 256*T, (g,w,h)=>{
@@ -49,7 +49,7 @@ export function crearSala(scene){
     for(let i=0;i<160;i++){ g.fillStyle = `rgba(${Math.random()>.5?120:230},${Math.random()>.5?70:160},40,${Math.random()*.15})`; g.fillRect(0, Math.random()*h, w, 1 + Math.random()*3); }
   });
   madera.colorSpace = THREE.SRGBColorSpace;
-  const maderaM = new THREE.MeshStandardMaterial({ map:madera, roughness:0.55 });
+  const maderaM = new THREE.MeshStandardMaterial({ map:madera, roughness:0.72 });
   const pataM = new THREE.MeshStandardMaterial({ color:0x6B4A30, roughness:0.6 });
   const mesa = new THREE.Group(); mesa.position.set(MESA.x, 0, MESA.z); sala.add(mesa);
   mesh(new THREE.BoxGeometry(MESA.ancho, 0.05, MESA.fondo), maderaM, 0, MESA.alto - 0.025, 0, mesa);
@@ -72,7 +72,7 @@ export function crearSala(scene){
   mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map:cielo, toneMapped:false }), 0, 0, 0, ventana);
   const blanco = new THREE.MeshStandardMaterial({ color:0xF7F3EC, roughness:0.6 });
   [[1.75,0.08,0,0.59],[1.75,0.08,0,-0.59],[0.08,1.25,-0.84,0],[0.08,1.25,0.84,0],[0.05,1.1,0,0]].forEach(([w,h,x,y]) => mesh(new THREE.BoxGeometry(w,h,0.06), blanco, x, y, 0.03, ventana));
-  const sol = new THREE.DirectionalLight(0xFFF6E8, 1.1); sol.position.set(x0 - 2, 3, 0.6); sol.target.position.set(1, 0, 0); sala.add(sol, sol.target);
+  const sol = new THREE.DirectionalLight(0xFFF6E8, 0.55); sol.position.set(x0 - 2, 3, 0.6); sol.target.position.set(1, 0, 0); sala.add(sol, sol.target);
 
   // ---- Puerta en la pared del fondo (detrás del paciente) ----
   const puerta = new THREE.Group(); puerta.position.set(1.6, 0, z1 - 0.01); puerta.rotation.y = Math.PI; sala.add(puerta);

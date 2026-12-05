@@ -19,7 +19,7 @@
       "id": "cocina",
       "nombre": "Receta de Cocina",
       "lema": "Cocina paso a paso",
-      "imagen": "../img/vr/cocina.jpg",
+      "imagen": "../img/vr/cocina.jpg?v=202612052042",
       "texto": "El paciente sigue una receta real con vídeos en bucle y tutorial guiado paso a paso: coger el paquete, verter la pasta en la olla y remover.",
       "trabaja": [
         "Secuenciación y planificación",
@@ -35,7 +35,7 @@
       "id": "memoria",
       "nombre": "Memoria de cartas",
       "lema": "Encuentra las parejas",
-      "imagen": "../img/vr/memoria.jpg",
+      "imagen": "../img/vr/memoria.jpg?v=202612052042",
       "texto": "Un tablero inclinado de cartas boca abajo. Se dan la vuelta tocándolas y mide los errores reales de memoria frente a la exploración inevitable.",
       "trabaja": [
         "Memoria visual a corto plazo",
@@ -51,7 +51,7 @@
       "id": "bingo",
       "nombre": "Bingo",
       "lema": "Recuerda tu cartón y coge tus bolas",
-      "imagen": "../img/vr/bingo.jpg",
+      "imagen": "../img/vr/bingo.jpg?v=202612052042",
       "texto": "El paciente memoriza su cartón, decide qué bola recoger o tirar a la papelera de descarte, y registra cuántas veces y segundos mira el cartón.",
       "trabaja": [
         "Memoria de trabajo",
@@ -67,7 +67,7 @@
       "id": "quenecesito",
       "nombre": "¿Qué necesito?",
       "lema": "Nombra el objeto y úsalo",
-      "imagen": "../img/vr/quenecesito.jpg",
+      "imagen": "../img/vr/quenecesito.jpg?v=202612052042",
       "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la bandeja sobre la mesa y ejecuta su uso.",
       "trabaja": [
         "Evocación léxica y acceso al nombre",

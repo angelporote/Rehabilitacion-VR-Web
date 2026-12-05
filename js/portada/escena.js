@@ -2,8 +2,8 @@
    escena.js · Escena 3D de la portada: cámara, luces y el salón de casa
    ========================================================= */
 import * as THREE from 'three';
-import { gamaBaja } from '../nucleo/util.js?v=202612052030';
-import { crearSala } from './sala.js?v=202612052030';
+import { gamaBaja } from '../nucleo/util.js?v=202612052042';
+import { crearSala } from './sala.js?v=202612052042';
 
 export function crearEscena(entorno){
   const scene = new THREE.Scene();

@@ -20,43 +20,43 @@
             ["Normal", "3", "De escritorio (sello, lápiz)", "Sí («Empieza por Gra...»)"],
             ["Difícil", "4", "Parecidos en uso (tijeras, regla…)", "No (pasa de uso al nombre)"]
           ],
-          "imagen": "../img/vr/quenecesito/01-inicio.jpg",
+          "imagen": "../img/vr/quenecesito/01-inicio.jpg?v=202612052042",
           "pie": "Pantalla de inicio de ¿Qué necesito?: modo con/sin voz y dificultad."
         },
         {
           "titulo": "2. Escucha la consigna y pide el objeto",
           "texto": "La pantalla izquierda explica la tarea («Debe juntar estos papeles»). En modo con voz basta decir «grapadora» (o sinónimos como «grapa») gracias a Vosk, sin necesitar internet.",
-          "imagen": "../img/vr/quenecesito/02-grapadora.jpg",
+          "imagen": "../img/vr/quenecesito/02-grapadora.jpg?v=202612052042",
           "pie": "Al pedir la grapadora, sale de su vitrina y se posa junto a los papeles."
         },
         {
           "titulo": "3. Usa el objeto sobre los papeles",
           "texto": "El paciente coge el objeto con la mano. Para grapar los papeles acerca la grapadora a la esquina azul marcada y presiona el cabezal hasta colocar la grapa metálica.",
-          "imagen": "../img/vr/quenecesito/03-grapado.jpg",
+          "imagen": "../img/vr/quenecesito/03-grapado.jpg?v=202612052042",
           "pie": "Los papeles quedan unidos con la grapa y la tarea se completa."
         },
         {
           "titulo": "4. Si elige un objeto que no sirve",
           "texto": "Si pide el lápiz o el sello, salen igualmente a la mesa y funcionan de verdad (el lápiz escribe, el sello estampa), sin castigos. Tras unos segundos con las hojas aún sueltas, el panel recuerda la tarea.",
-          "imagen": "../img/vr/quenecesito/05-lapiz-sello.jpg",
+          "imagen": "../img/vr/quenecesito/05-lapiz-sello.jpg?v=202612052042",
           "pie": "El lápiz y el sello funcionan sobre el papel aunque no junten las hojas."
         },
         {
           "titulo": "5. Tres escalones de ayuda y «otro objeto»",
           "texto": "Al decir «ayuda» o pulsar el botón lateral, avanza por tres pistas: 1) para qué sirve, 2) por qué sílaba empieza y 3) cartel con el nombre sobre la vitrina.",
-          "imagen": "../img/vr/quenecesito/04-ayuda.jpg",
+          "imagen": "../img/vr/quenecesito/04-ayuda.jpg?v=202612052042",
           "pie": "Escalón 3: nombre mostrado encima de su cajita en la vitrina."
         },
         {
           "titulo": "6. Respaldo táctil automático si falla la voz",
           "texto": "Si en las gafas falla el micrófono o el reconocedor en medio de la sesión, el juego pasa automáticamente a mostrar los botones táctiles bajo la vitrina para no detener la terapia (anotando voz_fallo en el informe).",
-          "imagen": "../img/vr/quenecesito/06-sin-voz.jpg",
+          "imagen": "../img/vr/quenecesito/06-sin-voz.jpg?v=202612052042",
           "pie": "Modo sin voz con botones directos para elegir cada objeto."
         },
         {
           "titulo": "7. Tutorial guiado con manos transparentes",
           "texto": "Al pulsar «? Tutorial», decir «tutorial», «qué hago» o quedarse bloqueado, unas manos transparentes enseñan el movimiento exacto paso a paso sin bloquear los botones.",
-          "imagen": "../img/vr/quenecesito/07-tutorial.jpg",
+          "imagen": "../img/vr/quenecesito/07-tutorial.jpg?v=202612052042",
           "pie": "Tutorial paso a paso activable por botón, voz o inactividad."
         },
         {
@@ -67,7 +67,7 @@
             "Praxis y coordinación bimanual al coger, posicionar en la esquina y presionar la grapadora.",
             "Flexibilidad cognitiva para descartar objetos que no resuelven el problema («otro objeto»)."
           ],
-          "imagen": "../img/vr/quenecesito/03-grapado.jpg",
+          "imagen": "../img/vr/quenecesito/03-grapado.jpg?v=202612052042",
           "pie": "Evaluación conjunta de lenguaje/decisión y ejecución motora."
         }
       ]

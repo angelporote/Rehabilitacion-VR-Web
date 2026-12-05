@@ -35,7 +35,7 @@
 
 /* ---------- Panel grande (90 % de la pantalla) ---------- */
 .panel{position:fixed;left:5vw;top:5vh;width:90vw;height:90vh;z-index:20;display:flex;flex-direction:column;
-  background:rgba(251,246,234,.97);color:#2A2119;border-radius:22px;box-shadow:0 30px 90px -20px rgba(0,0,0,.6);overflow:hidden;
+  background:rgba(235,226,211,.98);color:#231B14;border-radius:22px;box-shadow:0 30px 90px -20px rgba(0,0,0,.6);overflow:hidden;
   --c:#E8A93A}
 .panel[hidden]{display:none}
 .panel-cabeza{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.6rem 1.05rem 2.2rem;border-bottom:1px solid rgba(42,33,25,.12);background:var(--c)}

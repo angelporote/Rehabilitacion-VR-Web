@@ -22,10 +22,14 @@ def poner(texto, patron):
 cambios = 0
 for f in list(RAIZ.glob('*.html')) + list(RAIZ.glob('vr/*.html')):
     t = f.read_text(encoding='utf-8')
-    n = poner(t, r'((?:href|src)="(?!https?:)[^"]+\.(?:css|js))(\?v=\w+)?(")')
+    n = poner(t, r'((?:href|src)="(?!https?:)[^"]+\.(?:css|js|jpg|png))(\?v=\w+)?(")')
     if n != t: f.write_text(n, encoding='utf-8'); cambios += 1
 for f in RAIZ.glob('js/**/*.js'):
     t = f.read_text(encoding='utf-8')
     n = poner(t, r"((?:from\s*|import\s*\(\s*)'\.{1,2}/[^']+\.js)(\?v=\w+)?(')")
+    if n != t: f.write_text(n, encoding='utf-8'); cambios += 1
+for f in RAIZ.glob('datos/**/*.json'):
+    t = f.read_text(encoding='utf-8')
+    n = poner(t, r'("(?!https?:)[^"]*img/[^"]+\.(?:jpg|png))(\?v=\w+)?(")')
     if n != t: f.write_text(n, encoding='utf-8'); cambios += 1
 print(f'Versión {V}: {cambios} archivos actualizados')

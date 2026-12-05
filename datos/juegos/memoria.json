@@ -20,49 +20,49 @@
             ["Normal", "4 × 3", "6"],
             ["Difícil", "6 × 3", "9"]
           ],
-          "imagen": "../img/vr/memoria/01-niveles.jpg",
+          "imagen": "../img/vr/memoria/01-niveles.jpg?v=202612052042",
           "pie": "«Da la vuelta a las cartas de dos en dos y encuentra todas las parejas»."
         },
         {
           "titulo": "2. Las cartas, boca abajo",
           "texto": "Las cartas se reparten al azar en cada partida. Arriba están el marcador (parejas e intentos) y los botones para cambiar de nivel o reiniciar.",
-          "imagen": "../img/vr/memoria/02-facil-inicio.jpg",
+          "imagen": "../img/vr/memoria/02-facil-inicio.jpg?v=202612052042",
           "pie": "Fácil: 6 cartas, 3 parejas."
         },
         {
           "titulo": "3. Toca una carta",
           "texto": "Se toca con la punta del índice, como un botón. La carta se levanta un poco y gira para enseñar su dibujo. El reloj empieza con la primera carta.",
-          "imagen": "../img/vr/memoria/05-normal-inicio.jpg",
+          "imagen": "../img/vr/memoria/05-normal-inicio.jpg?v=202612052042",
           "pie": "Normal: 12 cartas a la distancia del brazo."
         },
         {
           "titulo": "4. Si no son pareja",
           "texto": "Se quedan a la vista 1,4 segundos, el tiempo justo para memorizarlas, y vuelven a ponerse boca abajo. No hay castigo: además, el juego distingue si era exploración inevitable o un fallo real de memoria.",
-          "imagen": "../img/vr/memoria/03-no-son-pareja.jpg",
+          "imagen": "../img/vr/memoria/03-no-son-pareja.jpg?v=202612052042",
           "pie": "Una manzana y una estrella: se vuelven a tapar."
         },
         {
           "titulo": "5. Si son pareja",
           "texto": "Las dos se quedan boca arriba con el borde en verde y ya no se pueden tocar. El marcador suma una pareja.",
-          "imagen": "../img/vr/memoria/04-pareja.jpg",
+          "imagen": "../img/vr/memoria/04-pareja.jpg?v=202612052042",
           "pie": "Pareja de manzanas: borde verde."
         },
         {
           "titulo": "6. Tutorial guiado",
           "texto": "Si el paciente necesita ayuda, al tocar «? Tutorial», decir «tutorial» / «qué hago» o quedarse bloqueado, una mano transparente enseña cómo destapar dos cartas.",
-          "imagen": "../img/vr/memoria/10-tutorial.jpg",
+          "imagen": "../img/vr/memoria/10-tutorial.jpg?v=202612052042",
           "pie": "Tutorial guiado en el tablero."
         },
         {
           "titulo": "7. Más cartas, más memoria",
           "texto": "En Difícil hay 18 cartas: hay que recordar dónde estaba cada dibujo que ya ha salido.",
-          "imagen": "../img/vr/memoria/07-dificil-mitad.jpg",
+          "imagen": "../img/vr/memoria/07-dificil-mitad.jpg?v=202612052042",
           "pie": "Difícil a media partida: 5 de 9 parejas."
         },
         {
           "titulo": "8. ¡Tablero completado!",
           "texto": "Al encontrar la última pareja, todas las cartas se celebran y la pantalla dice «¡Has completado el tablero! ¡Enhorabuena!», con las parejas, los intentos y el tiempo.",
-          "imagen": "../img/vr/memoria/09-final.jpg",
+          "imagen": "../img/vr/memoria/09-final.jpg?v=202612052042",
           "pie": "9 parejas en 9 intentos, en 5 segundos (partida simulada)."
         },
         {
@@ -72,7 +72,7 @@
             "Atención: fijarse en cada carta que se destapa.",
             "Alcance y precisión del brazo: tocar cartas de 16 cm repartidas por un tablero de 90 cm."
           ],
-          "imagen": "../img/vr/memoria/08-completado.jpg",
+          "imagen": "../img/vr/memoria/08-completado.jpg?v=202612052042",
           "pie": "Fácil completado: las 3 parejas en verde."
         }
       ]
