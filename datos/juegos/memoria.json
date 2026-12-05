@@ -94,7 +94,7 @@
         },
         {
           "titulo": "Fallos reales frente a exploración",
-          "texto": "Cuando aún no hemos visto la pareja de la primera carta, fallar al abrir otra es exploración inevitable (fallos_exploracion). Si la pareja ya había salido antes o elegimos dos cartas ya conocidas que no casan, cuenta como error real de memoria (errores_memoria, olvidos_pareja, errores_carta_conocida y retencion_parejas).",
+          "texto": "Cuando aún no hemos visto la pareja de la primera carta, fallar al abrir otra es exploración inevitable (fallos_exploracion). Si la pareja ya había salido antes o elegimos dos cartas ya conocidas que no casan, cuenta como error real de memoria (errores_memoria y retencion_parejas).",
           "vista": "propias"
         },
         {
@@ -104,7 +104,7 @@
         },
         {
           "titulo": "En CSV para Excel",
-          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por partida con precisión y aciertos/min) y medidas.csv (todas las medidas propias como retencion_parejas o errores_memoria), con «;» y coma decimal.",
+          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por partida con precisión y aciertos/min) y medidas.csv (solo las medidas clínicas útiles: intentos, errores_memoria, fallos_exploracion y retencion_parejas), con «;» y coma decimal.",
           "vista": "csv"
         },
         {
@@ -143,19 +143,10 @@
           ["aciertos_por_minuto", 3.79, "/min", "aciertos / minutos de juego"]
         ],
         "propias": [
-          ["parejas", 6, "", "Parejas del tablero"],
           ["intentos", 10, "", "Veces que destapó dos cartas"],
-          ["fallos", 4, "", "Total de intentos sin pareja"],
-          ["errores_memoria", 1, "", "Fallos con al menos una carta/pareja ya conocida"],
+          ["errores_memoria", 1, "", "Fallos con al menos una carta o pareja ya conocida"],
           ["fallos_exploracion", 3, "", "Exploración inevitable de cartas nunca vistas"],
-          ["olvidos_pareja", 1, "", "Tenía la pareja ya vista y falló al buscarla"],
-          ["errores_carta_conocida", 0, "", "Abrió una 2.ª carta que ya había visto antes"],
-          ["reconsultas_innecesarias", 0, "", "Repitió exactamente la misma pareja fallida"],
-          ["oportunidades_memoria", 5, "", "Intentos donde su pareja ya estaba vista"],
-          ["aciertos_memoria", 4, "", "Parejas resueltas cuando ya conocía la carta"],
-          ["aciertos_azar", 2, "", "Parejas encontradas en exploración"],
-          ["retencion_parejas", 80, "%", "aciertos_memoria / oportunidades_memoria"],
-          ["distancia_olvido_media", 3, "turnos", "Turnos pasados hasta el olvido"]
+          ["retencion_parejas", 80, "%", "Parejas resueltas sobre oportunidades conocidas"]
         ],
         "pasos": [
           ["Intento 1 · explor.", 1.6, 4.2, 0],

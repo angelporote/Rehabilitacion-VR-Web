@@ -95,7 +95,7 @@
         },
         {
           "titulo": "Las medidas propias de la cocina",
-          "texto": "Se guardan aparte los errores de secuencia y las perseveraciones, cuántos pasos tiene la receta y cuántos se hicieron antes de tiempo.",
+          "texto": "Se guardan aparte únicamente los errores de secuencia y las perseveraciones, evitando datos redundantes.",
           "vista": "propias"
         },
         {
@@ -147,9 +147,7 @@
         ],
         "propias": [
           ["errores_secuencia", 1, "", "Acciones de un paso que aún no tocaba"],
-          ["perseveraciones", 0, "", "Acciones repetidas de un paso ya hecho"],
-          ["pasos", 3, "", "Pasos de la receta"],
-          ["pasos_adelantados", 0, "", "Pasos hechos antes de su turno"]
+          ["perseveraciones", 0, "", "Acciones repetidas de un paso ya hecho"]
         ],
         "pasos": [
           ["PourPasta · echar la pasta", 2.4, 9.8, 0],

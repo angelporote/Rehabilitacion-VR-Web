@@ -9,7 +9,7 @@
     "papel": {
       "etiqueta": "Cómo se juega",
       "titulo": "Cómo se juega a ¿Qué necesito?",
-      "intro": "Frente al paciente hay una tarea real de la vida diaria (juntar unos papeles) y una vitrina con varios objetos. Tiene que pedir en voz alta (o tocar) el objeto necesario y usarlo con sus manos sobre la mesa.",
+      "intro": "Frente al paciente hay una tarea real de la vida diaria (juntar unos papeles) y, apoyados sobre la mesa detrás de los papeles, los objetos en una bandeja baja. Tiene que pedir en voz alta (o tocar) el objeto necesario y usarlo con sus manos.",
       "secciones": [
         {
           "titulo": "1. Elige modo y nivel (o entra directo)",
@@ -141,7 +141,6 @@
         ],
         "propias": [
           ["aciertos_primera", 0, "", "Tareas resueltas sin pedir un objeto previo"],
-          ["intentos", 2, "", "Total de objetos sacados de la vitrina"],
           ["usos_objeto_erroneo", 1, "", "Veces que usó un objeto que no servía (p. ej. lápiz)"],
           ["nivel_ayuda_max", 1, "", "Escalón máximo de pista usado (0 a 3)"],
           ["modo_voz", 1, "", "1 = voz offline (Vosk) · 0 = botones táctiles"],

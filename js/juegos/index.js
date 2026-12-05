@@ -7,8 +7,8 @@
    "sala": true en su entrada de datos/vr.json.
    ========================================================= */
 export const SALAS = {
-  bingo: () => import('./bingo/escena.js?v=202612051609'),
-  memoria: () => import('./memoria/escena.js?v=202612051609'),
-  cocina: () => import('./cocina/escena.js?v=202612051609'),
-  quenecesito: () => import('./quenecesito/escena.js?v=202612051609'),
+  bingo: () => import('./bingo/escena.js?v=202612051656'),
+  memoria: () => import('./memoria/escena.js?v=202612051656'),
+  cocina: () => import('./cocina/escena.js?v=202612051656'),
+  quenecesito: () => import('./quenecesito/escena.js?v=202612051656'),
 };

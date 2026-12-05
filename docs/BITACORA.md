@@ -4,6 +4,16 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 05/12/2026 · Pulido visual 3D, métricas clínicas esenciales y bandeja en mesa
+
+**Hecho**
+- **Portada sin destellos de color reciclado**: sustituido el resto `#15103D` en `css/base.css` por `#2B1D14` y añadido fondo cálido opaco en `.loader` de `css/portada.css` para que la transición al salón sea limpia.
+- **Sin deslumbramiento en los papeles**: eliminada la emisión blanca de `papelM` en Cocina (`js/juegos/cocina/escena.js`) y ajustados los materiales de hoja mate en *¿Qué necesito?* para que el texto de la receta y del papel se lea sin halo delante.
+- **Bandeja sobre la mesa y acercamiento natural**: en `js/juegos/quenecesito/escena.js` los objetos (sello, lápiz dentro de su hueco y grapadora) pasan a una bandeja baja apoyada sobre la mesa detrás de los papeles (sin patas); y `js/juego/main.js` aplica `orientacionPanel` y `desplegarPapel` para que los papeles lleguen de frente y se abran antes del panel (y el paquete/cuchara de Cocina se encuadren de cara).
+- **Métricas clínicas esenciales y capturas al día**: depuradas las medidas de ejemplo de Memoria, Bingo, Cocina y *¿Qué necesito?* eliminando redundancias y dejando las útiles para el terapeuta (incluyendo el cociente de precisión en Memoria basado en errores reales de memoria), junto con capturas actualizadas de Unity (`img/vr/`).
+
+---
+
 ## 05/12/2026 · Sala 3D de «¿Qué necesito?», CSV y funcionalidades actuales
 
 **Hecho**

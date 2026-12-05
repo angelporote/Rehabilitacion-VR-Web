@@ -10,13 +10,13 @@
    - "panel": un objeto se ha acercado y su panel está abierto
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202612051609';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612051609';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051609';
-import { crearJugador } from '../nucleo/jugador.js?v=202612051609';
-import { crearPlano } from '../nucleo/plano.js?v=202612051609';
-import { SALAS } from '../juegos/index.js?v=202612051609';
-import { crearPanel } from './panel.js?v=202612051609';
+import { crearMotor } from '../nucleo/motor.js?v=202612051656';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612051656';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051656';
+import { crearJugador } from '../nucleo/jugador.js?v=202612051656';
+import { crearPlano } from '../nucleo/plano.js?v=202612051656';
+import { SALAS } from '../juegos/index.js?v=202612051656';
+import { crearPanel } from './panel.js?v=202612051656';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene'), cuerpo = document.body, html = document.documentElement;
@@ -143,18 +143,23 @@ async function abrir(t){
   // Delante de los ojos: el cartón ocupa medio ancho; la bola, un tercio del alto
   const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
   const vFov = THREE.MathUtils.degToRad(camera.fov), hFov = 2*Math.atan(Math.tan(vFov/2)*camera.aspect);
-  const caja = new THREE.Box3().setFromObject(t.objeto), tam = caja.getSize(new THREE.Vector3());
+  const caja = new THREE.Box3().setFromObject(t.objeto);
+  const tam = t.tamPanel || caja.getSize(new THREE.Vector3());
   const tv = 2*Math.tan(vFov/2), th = 2*Math.tan(hFov/2);
   const d = t.estilo === 'acercar' ? Math.max(tam.x, tam.y, tam.z)/(0.32*tv)                // lo más largo, un tercio del alto (la cuchara, tumbada, mide poco de alto)
                                    : Math.max(Math.max(tam.x, tam.z)/(0.5*th), tam.y/(0.6*tv)); // sin salirse por arriba (el paquete de pasta, de pie)
   const destino = camera.position.clone().addScaledVector(dir, d);
   const q = camera.quaternion.clone();
+  if(t.orientacionPanel) q.multiply(t.orientacionPanel);
   if(!reduceMotion){
     await new Promise(res => {
       const tl = gsap.timeline({ onComplete:res });
-      tl.to(t.objeto.position, { x:destino.x, y:destino.y, z:destino.z, duration:0.9, ease:'power2.inOut' }, 0);
+      tl.to(t.objeto.position, { x:destino.x, y:destino.y, z:destino.z, duration:0.85, ease:'power2.inOut' }, 0);
       const q0 = t.objeto.quaternion.clone(), k = { v:0 };
-      tl.to(k, { v:1, duration:0.9, ease:'power2.inOut', onUpdate:() => t.objeto.quaternion.slerpQuaternions(q0, q, k.v) }, 0);   // de cara a la cámara
+      tl.to(k, { v:1, duration:0.85, ease:'power2.inOut', onUpdate:() => t.objeto.quaternion.slerpQuaternions(q0, q, k.v) }, 0);   // de cara a la cámara
+      if(t.desplegarPapel){
+        tl.to(t.objeto.scale, { x:1.38, y:1.15, z:1.15, duration:0.32, ease:'power2.out' }, 0.72);
+      }
     });
   }
   await panel.abrir(p, p.ejemplo, t.estilo);
@@ -166,7 +171,7 @@ async function cerrar(){
   await panel.cerrar();
   const g = guardado;
   const fin = () => {
-    g.padre.add(t.objeto); t.objeto.position.copy(g.pos); t.objeto.quaternion.copy(g.quat); abiertoT = null;
+    g.padre.add(t.objeto); t.objeto.position.copy(g.pos); t.objeto.quaternion.copy(g.quat); t.objeto.scale.set(1, 1, 1); abiertoT = null;
     if(g.desde === 'libre'){ ponerModo('libre'); jugador.activar(true); pedirRaton(); }
     else { ponerModo('mesa'); (focoAntes && document.contains(focoAntes) ? focoAntes : botones[0])?.focus({ preventScroll:true }); }
   };
@@ -174,6 +179,7 @@ async function cerrar(){
   const q0 = t.objeto.quaternion.clone(), k = { v:0 };
   gsap.timeline({ onComplete:fin })
     .to(t.objeto.position, { x:g.posMundo.x, y:g.posMundo.y, z:g.posMundo.z, duration:0.8, ease:'power2.inOut' }, 0)
+    .to(t.objeto.scale, { x:1, y:1, z:1, duration:0.5, ease:'power2.inOut' }, 0)
     .to(k, { v:1, duration:0.8, ease:'power2.inOut', onUpdate:() => t.objeto.quaternion.slerpQuaternions(q0, g.quatMundo, k.v) }, 0);
 }
 $('panelCerrar').addEventListener('click', cerrar);

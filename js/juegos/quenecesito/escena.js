@@ -1,26 +1,27 @@
 /* =========================================================
    juegos/quenecesito/escena.js · La sala de ¿Qué necesito?
-   Sobre la mesa: papeles sueltos, panel de consigna a la izquierda y vitrina con
-   3 objetos (sello, lápiz y grapadora).
+   Sobre la mesa: papeles sueltos, panel de consigna a la izquierda y bandeja
+   baja apoyada directamente en la mesa detrás de los papeles con 3 objetos
+   (sello, lápiz y grapadora).
    Cinemática:
    1. Pide juntar los papeles ("Debe juntar estos papeles").
-   2. El paciente dice «Lápiz»: el lápiz sale de su vitrina, escribe sobre los
+   2. El paciente dice «Lápiz»: el lápiz sale de su bandeja, escribe sobre los
       papeles y suena una música de error porque siguen sueltos.
    3. El paciente dice «Grapadora»: la grapadora sale, alinea y grapa los papeles,
       y queda junto a ellos como puerta a cómo se guardan los datos en CSV.
    Tocables:
-   - papel     → Cómo se juega
+   - papel     → Cómo se juega (viene de frente y se despliega)
    - grapadora → Cómo se guardan los datos en CSV
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, gsap } from '../../nucleo/util.js?v=202612051609';
-import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202612051609';
+import { mesh } from '../../nucleo/util.js?v=202612051656';
+import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202612051656';
 
 const PAPELES_POS = U(0, MESA_Y, 0.27);
-const VITRINA_POS = U(0, 1.03, 0.44);
+const BANDEJA_POS = U(0, MESA_Y, 0.48);
 const READY_POS = U(0.21, MESA_Y + 0.002, 0.27);
-const PANEL_POS = U(-0.33, 1.01, 0.31);
-const CUBBY_X = [-0.125, 0, 0.125];          // 0 = sello, 1 = lápiz, 2 = grapadora
+const PANEL_POS = U(-0.34, 1.01, 0.32);
+const CUBBY_X = [-0.13, 0, 0.13];            // 0 = sello, 1 = lápiz, 2 = grapadora
 const HOJA = { w:0.21, d:0.15 };
 
 // ---- Audio Web sintetizado para la cinemática (no requiere archivos externos) ----
@@ -56,7 +57,6 @@ function crearAudio(){
       for(let i = 0; i < 6; i++) nota(950 + (i % 2)*180, i*0.13, 0.09, 'triangle', 0.025);
     },
     error(){
-      // Música corta de error descendente (Mi4 → Re#4 → Do4)
       nota(330, 0.00, 0.20, 'triangle', 0.10);
       nota(311, 0.22, 0.20, 'triangle', 0.10);
       nota(220, 0.44, 0.42, 'sawtooth', 0.06);
@@ -88,13 +88,13 @@ export function crear({ scene }){
   const maderaTapete = lit(0xD8BD80, 0.65);
   mesh(new THREE.BoxGeometry(HOJA.w + 0.02, 0.004, HOJA.d + 0.02), maderaTapete, -0.006, 0.002, 0.004, papel);
 
-  const hojaM = new THREE.MeshStandardMaterial({ color:0xFAF8F2, roughness:0.85, emissive:0x8B62E6, emissiveIntensity:0 });
+  const hojaM = new THREE.MeshStandardMaterial({ color:0xDAD4C6, roughness:0.98, metalness:0, emissive:0x8B62E6, emissiveIntensity:0 });
   const hojaInf = mesh(new THREE.BoxGeometry(HOJA.w, 0.0014, HOJA.d), hojaM, 0, 0.0048, 0, papel);
 
-  // Textura dinámica de la hoja superior: renglones suaves, marca azul de grapado y trazo de lápiz
+  // Textura mate de la hoja superior (sin bloom deslumbrante)
   const hojaCanvas = document.createElement('canvas'); hojaCanvas.width = 512; hojaCanvas.height = 384;
   const hojaTex = new THREE.CanvasTexture(hojaCanvas); hojaTex.colorSpace = THREE.SRGBColorSpace; hojaTex.anisotropy = 8;
-  const hojaSupMat = new THREE.MeshStandardMaterial({ map:hojaTex, roughness:0.82, emissive:0xA685FF, emissiveMap:hojaTex, emissiveIntensity:0.04 });
+  const hojaSupMat = new THREE.MeshStandardMaterial({ map:hojaTex, color:0xDAD4C6, roughness:0.98, metalness:0, emissive:0x8B62E6, emissiveMap:hojaTex, emissiveIntensity:0 });
 
   const TRAZO_PTS = [
     [130, 195], [160, 175], [188, 205], [218, 172], [250, 206], [282, 178], [312, 200], [344, 184],
@@ -105,14 +105,13 @@ export function crear({ scene }){
     if(p === ultimoProgreso) return;
     ultimoProgreso = p;
     const g = hojaCanvas.getContext('2d'), W = 512, H = 384;
-    g.fillStyle = '#FCFBF6'; g.fillRect(0, 0, W, H);
-    // Renglones sutiles de documento
-    g.fillStyle = '#E5E1D5';
+    g.fillStyle = '#F2EFE6'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#DBD6C8';
     g.fillRect(38, 46, 200, 10);
     for(let y = 96; y <= 310; y += 34) g.fillRect(38, y, W - 76, 3);
     // Marca azul en esquina superior derecha
     g.save(); g.translate(W - 44, 42); g.rotate(-Math.PI/4);
-    g.fillStyle = '#9BB8E3'; g.fillRect(-26, -26, 52, 52);
+    g.fillStyle = '#7FA4DB'; g.fillRect(-26, -26, 52, 52);
     g.restore();
     // Garabato de lápiz animado (de 0 a 1)
     if(p > 0.01){
@@ -138,46 +137,40 @@ export function crear({ scene }){
   grapa.rotation.y = Math.PI/4;
   grapa.visible = false;
 
-  /* ---------- Vitrina elevada con 3 cajitas (Sello, Lápiz, Grapadora) ---------- */
-  const vitrina = new THREE.Group(); vitrina.position.copy(VITRINA_POS); sala.add(vitrina);
-  const cristalM = new THREE.MeshStandardMaterial({ color:0xCEE8FF, roughness:0.12, transparent:true, opacity:0.24, depthWrite:false });
-  const marcoV = lit(0x88BCE6, 0.4, 0.2), soporteV = lit(0x4E5668, 0.6, 0.4);
-  mesh(new THREE.BoxGeometry(0.42, 0.012, 0.14), soporteV, 0, -0.006, 0, vitrina);
-  [[-0.17, 0.14], [0.17, 0.14]].forEach(([sx]) => mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.29, 12), soporteV, sx, -0.145, 0, vitrina));
-
-  const cw = 0.106, ch = 0.088, cd = 0.15;
+  /* ---------- Bandeja expositora baja directamente sobre la mesa, detrás de los papeles ---------- */
+  const vitrina = new THREE.Group(); vitrina.position.copy(BANDEJA_POS); sala.add(vitrina);
+  const maderaRail = lit(0xBD9F64, 0.65), bordeAzul = lit(0x7CB4E3, 0.45, 0.15);
+  const cw = 0.11, ch = 0.020, cd = 0.175;
   CUBBY_X.forEach(cx => {
     const c = new THREE.Group(); c.position.set(cx, 0, 0); vitrina.add(c);
     mesh(new THREE.BoxGeometry(cw, 0.006, cd), maderaTapete, 0, 0.003, 0, c);
-    mesh(new THREE.BoxGeometry(cw, ch, 0.004), cristalM, 0, ch/2, -cd/2 + 0.002, c);
-    mesh(new THREE.BoxGeometry(0.004, ch, cd), cristalM, -cw/2 + 0.002, ch/2, 0, c);
-    mesh(new THREE.BoxGeometry(0.004, ch, cd), cristalM, cw/2 - 0.002, ch/2, 0, c);
-    mesh(new THREE.BoxGeometry(cw, 0.004, cd), cristalM, 0, ch - 0.002, 0, c);
-    [[cw, 0.005, 0, 0.006], [cw, 0.005, 0, ch]].forEach(([w, h, x, y]) => mesh(new THREE.BoxGeometry(w, h, 0.006), marcoV, x, y, cd/2, c));
-    [[-cw/2], [cw/2]].forEach(([x]) => mesh(new THREE.BoxGeometry(0.005, ch, 0.006), marcoV, x, ch/2, cd/2, c));
+    mesh(new THREE.BoxGeometry(cw, ch, 0.006), bordeAzul, 0, ch*0.5, -cd*0.5 + 0.003, c);
+    mesh(new THREE.BoxGeometry(0.005, ch*0.75, cd), maderaRail, -cw*0.5 + 0.003, ch*0.38, 0, c);
+    mesh(new THREE.BoxGeometry(0.005, ch*0.75, cd), maderaRail, cw*0.5 - 0.003, ch*0.38, 0, c);
+    mesh(new THREE.BoxGeometry(cw, 0.008, 0.006), bordeAzul, 0, 0.006, cd*0.5 - 0.003, c);
   });
 
-  // 1) Sello (en cajita izquierda, decorativo)
+  // 1) Sello (compartimento izquierdo)
   const sello = new THREE.Group(); sello.position.set(CUBBY_X[0], 0.006, 0); vitrina.add(sello);
   mesh(new THREE.BoxGeometry(0.048, 0.003, 0.034), lit(0xCC222E, 0.5), 0, 0.0015, 0, sello);
   mesh(new THREE.BoxGeometry(0.052, 0.011, 0.038), lit(0x946138, 0.55), 0, 0.0085, 0, sello);
   mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.02, 14), lit(0xB8BCC4, 0.3, 0.8), 0, 0.024, 0, sello);
   mesh(new THREE.SphereGeometry(0.017, 16, 12), lit(0x946138, 0.5), 0, 0.046, 0, sello);
 
-  // 2) Lápiz amarillo (en cajita central; en la cinemática sale a escribir sobre el papel)
-  const LAPIZ_EN_VITRINA = new THREE.Vector3(CUBBY_X[1], 0.014, 0);
+  // 2) Lápiz amarillo bien centrado dentro de su compartimento (sin sobresalir por delante)
+  const LAPIZ_EN_VITRINA = new THREE.Vector3(CUBBY_X[1], 0.011, -0.072);
   const lapiz = new THREE.Group(); lapiz.position.copy(LAPIZ_EN_VITRINA); vitrina.add(lapiz);
   const lGoma = lit(0xDF5C66, 0.6), lMetal = lit(0xC0C4CC, 0.25, 0.85), lCuerpo = lit(0xF6C932, 0.4), lMad = lit(0xDEC384, 0.6), lMina = lit(0x2E3036, 0.4);
   mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.014, 12), lGoma, 0, 0.007, 0, lapiz);
   mesh(new THREE.CylinderGeometry(0.0050, 0.0050, 0.012, 12), lMetal, 0, 0.020, 0, lapiz);
-  mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.110, 6), lCuerpo, 0, 0.081, 0, lapiz);
-  mesh(new THREE.ConeGeometry(0.0048, 0.020, 12), lMad, 0, 0.146, 0, lapiz);
-  mesh(new THREE.ConeGeometry(0.0018, 0.008, 10), lMina, 0, 0.158, 0, lapiz);
-  lapiz.rotation.set(Math.PI/2, 0, 0.15);
+  mesh(new THREE.CylinderGeometry(0.0048, 0.0048, 0.102, 6), lCuerpo, 0, 0.077, 0, lapiz);
+  mesh(new THREE.ConeGeometry(0.0048, 0.018, 12), lMad, 0, 0.137, 0, lapiz);
+  mesh(new THREE.ConeGeometry(0.0018, 0.007, 10), lMina, 0, 0.148, 0, lapiz);
+  lapiz.rotation.set(Math.PI/2, 0, 0.12);
 
-  // 3) Grapadora roja (parte en cajita derecha, luego pasa a ReadySpot y es tocable)
+  // 3) Grapadora roja (compartimento derecho, luego pasa a ReadySpot y es tocable)
   const GRAPADORA_EN_VITRINA = new THREE.Vector3(
-    VITRINA_POS.x + CUBBY_X[2], VITRINA_POS.y + 0.006, VITRINA_POS.z,
+    BANDEJA_POS.x + CUBBY_X[2], BANDEJA_POS.y + 0.006, BANDEJA_POS.z,
   );
   const grapadora = new THREE.Group(); grapadora.position.copy(GRAPADORA_EN_VITRINA); sala.add(grapadora);
   const gRojo = new THREE.MeshStandardMaterial({ color:0xC72924, roughness:0.35, emissive:0xFF6A5A, emissiveIntensity:0 });
@@ -185,7 +178,6 @@ export function crear({ scene }){
   const gBase = lit(0x282B33, 0.7);
   mesh(new THREE.BoxGeometry(0.036, 0.008, 0.135), gBase, 0, 0.004, 0, grapadora);
   mesh(new THREE.BoxGeometry(0.022, 0.009, 0.125), gMetal, 0, 0.012, 0.002, grapadora);
-  // Bisagra trasera del cabezal (abierto ~22°)
   const cabezal = new THREE.Group(); cabezal.position.set(0, 0.018, -0.056); grapadora.add(cabezal);
   mesh(new THREE.BoxGeometry(0.028, 0.016, 0.128), gRojo, 0, 0.011, 0.062, cabezal);
   mesh(new THREE.BoxGeometry(0.022, 0.006, 0.095), gMetal, 0, 0.001, 0.052, cabezal);
@@ -237,13 +229,17 @@ export function crear({ scene }){
   const brillo = (mats, k) => (on, gsap) => mats.forEach(m => gsap.to(m, { emissiveIntensity:on ? k : 0, duration:0.25 }));
   const tocables = [
     { id:'papel', nombre:'Los papeles', ayuda:'Cómo se juega', objeto:papel, estilo:'desplegar',
-      ancla:() => papel.localToWorld(new THREE.Vector3(-0.02, 0.08, 0)), resaltar:brillo([hojaM, hojaSupMat], 0.35) },
+      orientacionPanel:new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2, 0, 0)),
+      tamPanel:new THREE.Vector3(HOJA.w, HOJA.d, 0.02),
+      desplegarPapel:true,
+      ancla:() => papel.localToWorld(new THREE.Vector3(-0.02, 0.08, 0)), resaltar:brillo([hojaM, hojaSupMat], 0.22) },
     { id:'grapadora', nombre:'La grapadora', ayuda:'Cómo se guardan los datos en CSV', objeto:grapadora, estilo:'acercar',
+      orientacionPanel:new THREE.Quaternion().setFromEuler(new THREE.Euler(0.14, Math.PI/2 - 0.15, 0)),
       ancla:() => grapadora.localToWorld(new THREE.Vector3(0, 0.08, 0)), resaltar:brillo([gRojo, gMetal], 0.38) },
   ];
 
   /* ---------- Vistas ---------- */
-  const SENTADO = new THREE.Vector3(0, 1.38, 0.34), MIRA_MESA = new THREE.Vector3(0, 0.89, -0.32);
+  const SENTADO = new THREE.Vector3(0, 1.38, 0.34), MIRA_MESA = new THREE.Vector3(0, 0.85, -0.34);
   const vistaMesa = () => ({ pos:SENTADO.clone(), mira:MIRA_MESA.clone() });
 
   /* ---------- Estado inicial y cinemática ---------- */
@@ -255,7 +251,7 @@ export function crear({ scene }){
     grapa.visible = false;
     hojaSup.rotation.set(0, 0.08, 0);
     hojaInf.rotation.set(0, -0.03, 0);
-    lapiz.position.copy(LAPIZ_EN_VITRINA); lapiz.rotation.set(Math.PI/2, 0, 0.15);
+    lapiz.position.copy(LAPIZ_EN_VITRINA); lapiz.rotation.set(Math.PI/2, 0, 0.12);
     grapadora.position.copy(GRAPADORA_EN_VITRINA); grapadora.rotation.set(0, 0, 0);
     cabezal.rotation.x = -0.38;
   }
@@ -269,14 +265,14 @@ export function crear({ scene }){
     tl.call(estadoInicial, null, 0)
       .call(sub('Consigna: Debe juntar estos papeles'), null, 0)
       .set(cam.pos, { x:SENTADO.x, y:SENTADO.y, z:SENTADO.z }, 0)
-      .set(cam.mira, { x:PANEL_POS.x + 0.12, y:0.96, z:-0.34 }, 0)
+      .set(cam.mira, { x:PANEL_POS.x + 0.12, y:0.93, z:-0.34 }, 0)
       .set(cam, { fov:44 }, 0)
       // 1. El paciente dice «Lápiz»
       .call(() => { pintarPanel('voz_lapiz'); audio.voz(); }, null, 1.3)
       .call(sub('Paciente: «Lápiz»'), null, 1.3)
-      .to(cam.mira, { x:0, y:0.94, z:-0.32, duration:0.9, ease:'sine.inOut' }, 1.5)
+      .to(cam.mira, { x:0, y:0.86, z:-0.34, duration:0.9, ease:'sine.inOut' }, 1.5)
       .to(cam, { fov:34, duration:0.9, ease:'sine.inOut' }, 1.5)
-      // El lápiz sale de la vitrina y escribe sobre el papel
+      // El lápiz sale de la bandeja y escribe sobre el papel
       .to(lapiz.position, { x:puntoPapel.x, y:puntoPapel.y, z:puntoPapel.z, duration:1.0, ease:'power2.inOut' }, 1.8)
       .to(lapiz.rotation, { x:Math.PI + 0.45, y:0, z:-0.25, duration:1.0, ease:'power2.inOut' }, 1.8)
       .call(() => audio.lapiz(), null, 2.9)
@@ -287,7 +283,7 @@ export function crear({ scene }){
       .call(sub('Música de error: el lápiz escribe, pero no junta los papeles'), null, 4.0)
       .to(hojaSup.rotation, { y:0.13, duration:0.10, yoyo:true, repeat:3, ease:'sine.inOut' }, 4.05)
       .to(lapiz.position, { x:LAPIZ_EN_VITRINA.x, y:LAPIZ_EN_VITRINA.y, z:LAPIZ_EN_VITRINA.z, duration:0.9, ease:'power2.inOut' }, 4.4)
-      .to(lapiz.rotation, { x:Math.PI/2, y:0, z:0.15, duration:0.9, ease:'power2.inOut' }, 4.4)
+      .to(lapiz.rotation, { x:Math.PI/2, y:0, z:0.12, duration:0.9, ease:'power2.inOut' }, 4.4)
       // 3. El paciente dice «Grapadora»
       .call(() => { pintarPanel('voz_grapadora'); audio.voz(); }, null, 5.7)
       .call(sub('Paciente: «Grapadora»'), null, 5.7)

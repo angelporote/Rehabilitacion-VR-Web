@@ -12,8 +12,8 @@
    - la cuchara: cómo se guardan los datos
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202612051609';
-import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612051609';
+import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202612051656';
+import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612051656';
 
 const NARANJA = '#E8643C', AZUL = '#1F52A6';
 const OLLA = U(0, MESA_Y, 0.45), R_OLLA = 0.125, ALTO_OLLA = 0.16;
@@ -138,8 +138,8 @@ export function crear({ scene }){
     g.strokeStyle = '#F4CD3E'; g.lineWidth = 10; g.lineCap = 'round';
     for(let i = 0; i < 5; i++){ g.beginPath(); g.arc(w/2 - 100 + i*50, 265, 16, 0.3, 2.6); g.stroke(); }
   });
-  const dorsoM = new THREE.MeshStandardMaterial({ color:0xEFE6D4, roughness:0.9 });
-  const papelM = (map) => new THREE.MeshStandardMaterial({ map, roughness:0.85, emissive:0xFFFFFF, emissiveMap:map, emissiveIntensity:0.06 });
+  const dorsoM = new THREE.MeshStandardMaterial({ color:0xE5DCC8, roughness:0.95 });
+  const papelM = (map) => new THREE.MeshStandardMaterial({ map, color:0xCFC4B0, roughness:0.98, metalness:0 });
   const mitad = new THREE.PlaneGeometry(PAPEL.w, PAPEL.h/2);
 
   const atril = new THREE.Group(); atril.position.set(RECETA.x, MESA_Y, RECETA.z); sala.add(atril);
@@ -162,8 +162,11 @@ export function crear({ scene }){
   const brillo = (mats, k) => (on, gsap) => mats.forEach(m => gsap.to(m, { emissiveIntensity:on ? k : 0, duration:0.25 }));
   const tocables = [
     { id:'paquete', nombre:'El paquete de pasta', ayuda:'Cómo se juega', objeto:paquete, estilo:'desplegar',
+      orientacionPanel:new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.18, 0)),
+      tamPanel:new THREE.Vector3(0.08, 0.14, 0.04),
       ancla:() => paquete.localToWorld(new THREE.Vector3(0, 0.175, 0)), resaltar:brillo([frenteM, ladoM], 0.35) },
     { id:'cuchara', nombre:'La cuchara', ayuda:'Cómo se guardan los datos', objeto:cuchara, estilo:'acercar',
+      orientacionPanel:new THREE.Quaternion().setFromEuler(new THREE.Euler(0.45, 0, -0.35)),
       ancla:() => cuchara.localToWorld(new THREE.Vector3(0.02, 0.06, 0)), resaltar:brillo([maderaC], 0.4) },
   ];
 

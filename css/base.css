@@ -19,7 +19,7 @@
 html,body{margin:0}
 body{
   font-family:var(--font); color:var(--text); background-color:var(--night);
-  background-image:radial-gradient(ellipse 80% 70% at 65% 40%, var(--plasma) 0%, #15103D 42%, var(--night) 100%);
+  background-image:radial-gradient(ellipse 80% 70% at 65% 40%, var(--plasma) 0%, #2B1D14 42%, var(--night) 100%);
   background-attachment:fixed;
   -webkit-font-smoothing:antialiased;
 }

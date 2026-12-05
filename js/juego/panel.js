@@ -6,9 +6,9 @@
    - "desplegar": como un papel que se abre (primero a lo ancho, luego a lo alto)
    - "acercar":   un círculo que se abre desde el centro (sale de la bola)
    ========================================================= */
-import { gsap, reduceMotion } from '../nucleo/util.js?v=202612051609';
-import { esc } from '../nucleo/datos.js?v=202612051609';
-import { VISTAS, animarVista } from './vistas.js?v=202612051609';
+import { gsap, reduceMotion } from '../nucleo/util.js?v=202612051656';
+import { esc } from '../nucleo/datos.js?v=202612051656';
+import { VISTAS, animarVista } from './vistas.js?v=202612051656';
 
 export function crearPanel(juego){
   const $ = id => document.getElementById(id);

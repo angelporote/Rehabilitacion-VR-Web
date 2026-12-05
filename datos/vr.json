@@ -68,7 +68,7 @@
       "nombre": "¿Qué necesito?",
       "lema": "Nombra el objeto y úsalo",
       "imagen": "../img/vr/quenecesito.jpg",
-      "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la vitrina y ejecuta su uso sobre la mesa.",
+      "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la bandeja sobre la mesa y ejecuta su uso.",
       "trabaja": [
         "Evocación léxica y acceso al nombre",
         "Uso funcional de objetos (praxis)",

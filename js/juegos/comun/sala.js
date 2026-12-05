@@ -6,7 +6,7 @@
    Medidas en metros, como en Unity, con el eje Z cambiado de signo (U()).
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612051609';
+import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612051656';
 
 export const U = (x, y, z) => new THREE.Vector3(x, y, -z);      // de Unity a la web
 export const MESA_Y = 0.74;
