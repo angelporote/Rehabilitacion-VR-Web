@@ -4,11 +4,11 @@
    y qué pasa al activar un objeto: entrar en él o abrir su ficha.
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202612051803';
-import { gsap, reduceMotion, D } from '../nucleo/util.js?v=202612051803';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051803';
-import { crearEscena } from './escena.js?v=202612051803';
-import { crearEscaparate } from './escaparate.js?v=202612051803';
+import { crearMotor } from '../nucleo/motor.js?v=202612052030';
+import { gsap, reduceMotion, D } from '../nucleo/util.js?v=202612052030';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612052030';
+import { crearEscena } from './escena.js?v=202612052030';
+import { crearEscaparate } from './escaparate.js?v=202612052030';
 
 const lienzo = document.getElementById('scene');
 const motor = crearMotor(lienzo);
