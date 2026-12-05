@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Contenido de la sala del Bingo (vr/juego.html?id=bingo). 'paneles' tiene un panel por objeto que se toca en la sala (su 'id' es el de js/juegos/bingo/escena.js). Cada sección se lee a la izquierda y, a la derecha, muestra su 'imagen' (captura de img/vr/bingo/) o su 'vista' (un dibujo de js/juego/vistas.js). Textos sacados de la README del Bingo y de la guía de medición del proyecto Unity; pendientes de revisar por Ángel.",
+  "_ayuda": "Contenido de la sala del Bingo (vr/juego.html?id=bingo). 'paneles' tiene un panel por objeto que se toca en la sala (su 'id' es el de js/juegos/bingo/escena.js).",
   "id": "bingo",
   "nombre": "Bingo",
   "lema": "Recuerda tu cartón y coge tus bolas",
@@ -9,40 +9,16 @@
     "carton": {
       "etiqueta": "Cómo se juega",
       "titulo": "Cómo se juega al Bingo",
-      "intro": "Un bingo de memoria y pinza, para jugar sentado y solo con las manos. Sobre la mesa hay una máquina de bingo, una bandeja, la cesta del paciente y su cartón.",
+      "intro": "Un bingo de memoria y pinza, para jugar sentado y solo con las manos. Sobre la mesa hay una máquina de bingo, una bandeja, la papelera de descarte, la cesta del paciente y su cartón.",
       "secciones": [
         {
-          "titulo": "1. Elige el nivel",
-          "texto": "Tres niveles. Cambian cuántos números tiene el cartón, de qué rango salen, cuántas bolas no son tuyas y cuánto espera cada bola en la bandeja.",
+          "titulo": "1. Elige el nivel (o entra directo)",
+          "texto": "Tres niveles. Se elige tocando el botón, diciendo el nivel por voz («fácil», «normal», «difícil») o entrando directo si el terapeuta lo asignó a ese código de paciente.",
           "tabla": [
-            [
-              "Nivel",
-              "Cartón",
-              "Números",
-              "Bola en la bandeja",
-              "Cartón"
-            ],
-            [
-              "Fácil",
-              "4",
-              "1 a 20",
-              "10 s",
-              "A la vista"
-            ],
-            [
-              "Normal",
-              "6",
-              "1 a 30",
-              "8 s",
-              "Tapado"
-            ],
-            [
-              "Difícil",
-              "8",
-              "1 a 60",
-              "7 s",
-              "Tapado"
-            ]
+            ["Nivel", "Cartón", "Números", "Bola en la bandeja", "Cartón"],
+            ["Fácil", "4", "1 a 20", "10 s", "A la vista"],
+            ["Normal", "6", "1 a 30", "8 s", "Tapado"],
+            ["Difícil", "8", "1 a 60", "7 s", "Tapado"]
           ],
           "imagen": "../img/vr/bingo/01-niveles.jpg",
           "pie": "La pantalla de elegir nivel."
@@ -61,7 +37,7 @@
         },
         {
           "titulo": "4. ¿Es mía? Cógela con pinza",
-          "texto": "Si el número está en su cartón, el paciente alarga el brazo y la coge pellizcando, como los objetos de la Cocina. Solo se puede coger con la punta del dedo a menos de 15 cm: no vale un rayo a distancia.",
+          "texto": "Si el número está en su cartón, el paciente alarga el brazo y la coge pellizcando. Solo se puede coger con la mano cerca (pinza a menos de 15 cm): no vale un rayo a distancia.",
           "imagen": "../img/vr/bingo/04-bola-de-cerca.jpg",
           "pie": "La bola mide 6,8 cm y su número siempre mira a los ojos."
         },
@@ -78,26 +54,32 @@
           "pie": "Cuenta como una caída, sin castigo."
         },
         {
-          "titulo": "7. Si no es tuya, déjala pasar",
-          "texto": "Pasado su tiempo, la bola se va sola rodando al agujero de descarte. Si era suya, queda omitida y no vuelve a salir.",
+          "titulo": "7. Si no es tuya, tírala o déjala pasar",
+          "texto": "Puede llevarla directamente a la papelera de descarte a la derecha de la bandeja para pasar rápido a la siguiente bola, o dejar que termine su tiempo. Si era suya, cuenta como omisión.",
           "imagen": "../img/vr/bingo/10-descarte.jpg",
-          "pie": "El agujero negro, a la derecha de la bandeja."
+          "pie": "La zona/papelera de descarte, a la derecha de la bandeja."
         },
         {
           "titulo": "8. En Normal y Difícil, el cartón se tapa",
-          "texto": "Hay que recordar 6 u 8 números mientras salen bolas que no son suyas. Tocando el cartón con el índice se destapa 3 segundos, todas las veces que quiera. Cuenta como una ayuda.",
+          "texto": "Hay que recordar 6 u 8 números mientras salen bolas que no son suyas. Tocando el cartón se destapa 3 segundos, midiendo tanto las veces como el tiempo total mirando el cartón.",
           "imagen": "../img/vr/bingo/08-mirar-carton.jpg",
           "pie": "La tapa con «?» se levanta al tocarla."
         },
         {
-          "titulo": "9. Comprobamos la cesta",
-          "texto": "La partida acaba cuando la cesta tiene tantas bolas como números el cartón, o cuando se vacía el bombo. Se destapa el cartón y se repasa la cesta bola a bola: en verde las suyas, en gris las que no lo eran y en naranja las casillas de los números que dejó pasar.",
+          "titulo": "9. Tutorial guiado en cualquier momento",
+          "texto": "Al tocar «? Tutorial», decir «tutorial» / «qué hago» o quedar sin actuar ~28 s, unas manos transparentes muestran paso a paso si recoger la bola o descartarla.",
+          "imagen": "../img/vr/bingo/14-tutorial.jpg",
+          "pie": "Tutorial contextual durante la partida."
+        },
+        {
+          "titulo": "10. Comprobamos la cesta",
+          "texto": "La partida acaba cuando la cesta tiene tantas bolas como números el cartón, o cuando se vacía el bombo. Se repasa la cesta bola a bola: en verde las suyas, en gris las que no lo eran y en naranja las omitidas.",
           "imagen": "../img/vr/bingo/13-final-cesta.jpg",
           "pie": "Verde: suya. Gris: no era suya. Naranja: se le pasó."
         },
         {
-          "titulo": "10. ¡BINGO! o ¡Buen trabajo!",
-          "texto": "«¡BINGO!» si todas las bolas de la cesta son suyas y no falta ninguna. Si no, «¡Buen trabajo!», con lo que faltó («Te faltó el 28»). Sin castigos: solo información, y siempre se puede volver a jugar.",
+          "titulo": "11. ¡BINGO! o ¡Buen trabajo!",
+          "texto": "«¡BINGO!» si todas las bolas de la cesta son suyas y no falta ninguna. Si no, «¡Buen trabajo!», con lo que faltó («Te faltó el 28»). Sin castigos: solo información.",
           "imagen": "../img/vr/bingo/12-final.jpg",
           "pie": "Otra vez, otro nivel o volver a los juegos."
         },
@@ -105,7 +87,7 @@
           "titulo": "Qué trabaja",
           "lista": [
             "Memoria de trabajo: recordar el cartón tapado mientras salen bolas que no son suyas.",
-            "Atención selectiva e inhibición: decidir con cada bola «¿es mía?» y dejar pasar las demás.",
+            "Atención selectiva e inhibición: decidir si llevar la bola a la cesta o descartarla.",
             "Pinza fina: coger una bola de 6,8 cm pellizcando.",
             "Alcance y transporte: unos 25 cm de la bandeja a la cesta, con el brazo sobre la mesa.",
             "Velocidad de procesamiento: el tiempo hasta coger cada bola y hasta dejarla en la cesta."
@@ -118,21 +100,21 @@
     "bola": {
       "etiqueta": "Cómo se guardan los datos",
       "titulo": "Qué se guarda de cada partida",
-      "intro": "Cada partida de Bingo deja un informe para el terapeuta. Los números de esta página son un ejemplo: nunca se muestran datos de pacientes reales.",
+      "intro": "Cada partida de Bingo deja un informe detallado para el terapeuta y alimenta las tablas CSV. Los números de esta página son un ejemplo.",
       "secciones": [
         {
           "titulo": "Un archivo por partida",
-          "texto": "Al terminar (o al volver al Lobby a media partida), las gafas guardan un archivo con el juego, el nivel, la duración, una frase de resumen, las medidas y un registro por cada número del cartón.",
+          "texto": "Al terminar (o al volver al Lobby a media partida), las gafas guardan un JSON con el nivel, la duración, una frase de resumen, todas las medidas y un registro por cada número del cartón.",
           "vista": "json"
         },
         {
           "titulo": "Las medidas comunes",
-          "texto": "Las mismas en todos los juegos, para poder compararlos. En el Bingo, un acierto es una bola suya en la cesta, un error es meter una que no era suya, una omisión es dejar pasar una suya y una pista es destapar el cartón.",
+          "texto": "Las mismas en todos los juegos, para poder compararlos. En el Bingo, un acierto es una bola suya en la cesta, un error es una falsa alarma, una omisión es dejar pasar una suya y una pista es destapar el cartón.",
           "vista": "comunes"
         },
         {
           "titulo": "Las medidas propias del Bingo",
-          "texto": "Además, el Bingo guarda lo que es suyo: caídas, tiempo de transporte, cuánto tardó en memorizar y cómo era el nivel, para comparar sesiones aunque se ajuste.",
+          "texto": "Además registra falsas alarmas, caídas, tiempo de transporte, cuánto tardó en memorizar el cartón y cuántos segundos exactos estuvo mirando el cartón (tiempo_mirar_carton).",
           "vista": "propias"
         },
         {
@@ -141,18 +123,23 @@
           "vista": "pasos"
         },
         {
+          "titulo": "En CSV para Excel",
+          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por partida) y medidas.csv (formato largo con todas las medidas propias y comunes), con «;» y coma decimal.",
+          "vista": "csv"
+        },
+        {
           "titulo": "Cómo se evalúa",
-          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro del mismo juego y nivel, y con al menos 3 sesiones. Se mide, no se castiga: el paciente nunca ve «errores».",
+          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro del mismo juego y nivel, con al menos 3 sesiones. Se mide, no se castiga.",
           "vista": "evolucion"
         },
         {
           "titulo": "Dónde quedan",
-          "texto": "Del PC del centro no sale nada. Los archivos se copian de las gafas a una carpeta del PC. Allí se rehacen dos tablas que se abren con Excel y un informe por paciente con gráficas, que funciona sin internet.",
+          "texto": "Del PC del centro no sale nada. Los JSON se copian al almacén Datos_Pacientes (vaciando las gafas tras verificar la copia) y regeneran las tablas CSV y el informe HTML sin internet.",
           "vista": "flujo"
         },
         {
           "titulo": "Privacidad",
-          "texto": "Son datos de salud. Solo se guarda un código de paciente (de P-000 a P-999), que el terapeuta mete con un teclado numérico en el Lobby. Nunca el nombre, la fecha de nacimiento ni nada que lo identifique.",
+          "texto": "Solo se guarda un código de paciente (de P-000 a P-999), activo únicamente en la sesión actual. Al abrir la app empieza en SinPaciente y los niveles asignados se guardan offline por código.",
           "vista": "privacidad"
         }
       ],
@@ -167,146 +154,38 @@
         "endReason": "completada",
         "summary": "5 de 6 números en la cesta. 1 bola no era suya. Te faltó el 28.",
         "comunes": [
-          [
-            "aciertos",
-            5,
-            "",
-            "Bolas suyas en la cesta"
-          ],
-          [
-            "errores",
-            1,
-            "",
-            "Bolas en la cesta que no eran suyas"
-          ],
-          [
-            "omisiones",
-            1,
-            "",
-            "Bolas suyas que dejó pasar"
-          ],
-          [
-            "pistas",
-            2,
-            "",
-            "Veces que destapó el cartón"
-          ],
-          [
-            "tiempo_reaccion_medio",
-            2.4,
-            "s",
-            "De bola en la bandeja a cogerla"
-          ]
+          ["aciertos", 5, "", "Bolas suyas en la cesta"],
+          ["errores", 1, "", "Bolas en la cesta que no eran suyas"],
+          ["omisiones", 1, "", "Bolas suyas que dejó pasar"],
+          ["pistas", 2, "", "Veces que destapó el cartón"],
+          ["tiempo_reaccion_medio", 2.4, "s", "De bola en la bandeja a cogerla"]
         ],
         "derivadas": [
-          [
-            "precision",
-            71.4,
-            "%",
-            "aciertos / (aciertos + errores + omisiones)"
-          ],
-          [
-            "aciertos_por_minuto",
-            1.15,
-            "/min",
-            "aciertos / minutos de juego"
-          ]
+          ["precision", 71.4, "%", "aciertos / (aciertos + errores + omisiones)"],
+          ["aciertos_por_minuto", 1.15, "/min", "aciertos / minutos de juego"]
         ],
         "propias": [
-          [
-            "bingo",
-            0,
-            "",
-            "1 si todo lo de la cesta era suyo y no faltó ninguna"
-          ],
-          [
-            "numeros_carton",
-            6,
-            "",
-            "Números del cartón"
-          ],
-          [
-            "bolas",
-            14,
-            "",
-            "Bolas que salieron"
-          ],
-          [
-            "caidas",
-            1,
-            "",
-            "Veces que la soltó fuera de la cesta"
-          ],
-          [
-            "tiempo_transporte_medio",
-            1.3,
-            "s",
-            "De cogerla a dejarla en la cesta"
-          ],
-          [
-            "tiempo_memorizar",
-            18.5,
-            "s",
-            "Hasta pulsar «¡Me los sé!»"
-          ],
-          [
-            "carton_visible",
-            0,
-            "",
-            "0 = tapado"
-          ],
-          [
-            "numero_maximo",
-            30,
-            "",
-            "Números del 1 al 30"
-          ]
+          ["bingo", 0, "", "1 si todo lo de la cesta era suyo y no faltó ninguna"],
+          ["numeros_carton", 6, "", "Números del cartón"],
+          ["falsas_alarmas", 1, "", "Bolas en la cesta que no eran suyas"],
+          ["veces_mirar_carton", 2, "", "Veces que destapó el cartón"],
+          ["tiempo_mirar_carton", 7.2, "s", "Tiempo total con el cartón destapado"],
+          ["bolas", 14, "", "Bolas que salieron"],
+          ["caidas", 1, "", "Veces que la soltó fuera de la cesta"],
+          ["tiempo_transporte_medio", 1.3, "s", "De cogerla a dejarla en la cesta"],
+          ["tiempo_memorizar", 18.5, "s", "Hasta pulsar «¡Me los sé!»"],
+          ["carton_visible", 0, "", "0 = tapado"],
+          ["numero_maximo", 30, "", "Números del 1 al 30"]
         ],
         "pasos": [
-          [
-            "Número 5",
-            1.9,
-            1.1,
-            0
-          ],
-          [
-            "Número 8",
-            2.6,
-            1.4,
-            0
-          ],
-          [
-            "Número 17",
-            3.1,
-            1.2,
-            0
-          ],
-          [
-            "Número 20",
-            2.2,
-            1.6,
-            0
-          ],
-          [
-            "Número 25",
-            2.0,
-            1.2,
-            0
-          ],
-          [
-            "Número 28",
-            -1,
-            -1,
-            1
-          ]
+          ["Número 5", 1.9, 1.1, 0],
+          ["Número 8", 2.6, 1.4, 0],
+          ["Número 17", 3.1, 1.2, 0],
+          ["Número 20", 2.2, 1.6, 0],
+          ["Número 25", 2.0, 1.2, 0],
+          ["Número 28", -1, -1, 1]
         ],
-        "evolucion": [
-          58,
-          63,
-          67,
-          64,
-          71
-        ]
+        "evolucion": [58, 63, 67, 64, 71]
       }
     }
   }

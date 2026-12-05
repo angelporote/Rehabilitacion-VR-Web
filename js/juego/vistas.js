@@ -4,7 +4,7 @@
    nunca de pacientes) y devuelve HTML. Se animan con la clase .activa.
    Para añadir una vista: una función más en VISTAS con su nombre.
    ========================================================= */
-import { esc } from '../nucleo/datos.js?v=202611260924';
+import { esc } from '../nucleo/datos.js?v=202612051609';
 
 const num = v => typeof v === 'number' ? v.toLocaleString('es-ES') : esc(v);
 const etiquetaEjemplo = '<span class="ejemplo">Datos de ejemplo</span>';
@@ -82,21 +82,46 @@ export const VISTAS = {
       </svg></div><p style="color:var(--dim);font-size:.76rem;margin:.6rem 0 0">Precisión de un paciente de ejemplo en ${esc(e.game)} · ${esc(e.level)}, sesión a sesión.</p></div>`;
   },
 
+  // Las tablas CSV que se generan para Excel en español (separador ; y coma decimal)
+  csv(e){
+    const csvNum = v => typeof v === 'number' ? String(v).replace('.', ',') : esc(String(v ?? ''));
+    const buscar = k => [...(e.comunes || []), ...(e.derivadas || []), ...(e.propias || [])].find(([nom]) => nom === k)?.[1];
+    const optNum = k => { const v = buscar(k); return (typeof v !== 'number' || v < 0) ? '' : csvNum(v); };
+    const idSes = `${(e.game || 'juego').toLowerCase().replace(/[^a-z0-9]/g, '')}_20261205_103000`;
+    const cabS = 'sesion;paciente;juego;nivel;duracion_s;completada;aciertos;errores;pistas;tiempo_reaccion_medio;precision';
+    const filaS = [
+      idSes, e.patient || 'P-000', e.game, e.level, e.durationSeconds, e.completed ? 1 : 0,
+      optNum('aciertos'), optNum('errores'), optNum('pistas'), optNum('tiempo_reaccion_medio'), optNum('precision'),
+    ].map(c => esc(String(c))).join(';');
+    const filasM = [
+      ...(e.comunes || []).filter(([, v]) => typeof v === 'number' && v >= 0).slice(0, 2).map(([nom, v, u]) =>
+        `${idSes};${esc(e.patient || 'P-000')};${esc(e.game)};${esc(e.level)};${esc(nom)};comun;${csvNum(v)};${esc(u || '')}`),
+      ...(e.propias || []).filter(([, v]) => typeof v === 'number').slice(0, 3).map(([nom, v, u]) =>
+        `${idSes};${esc(e.patient || 'P-000')};${esc(e.game)};${esc(e.level)};${esc(nom)};juego;${csvNum(v)};${esc(u || '')}`),
+    ];
+    const pintarCsv = (titulo, lineas, inicio) => `<div class="csv-bloque"><span class="csv-tag">${titulo}</span><pre>${lineas.map((l, i) => `<span style="transition-delay:${(inicio + i)*45}ms">${l}</span>`).join('')}</pre></div>`;
+    return `${etiquetaEjemplo}<div class="vista"><h4>Tablas CSV para Excel (separador «;» y coma decimal)</h4>
+      ${pintarCsv('sesiones.csv · 1 fila por partida', [`<b class="j-k">${cabS}</b>`, `<b class="j-n">${filaS}</b>`], 0)}
+      ${pintarCsv('medidas.csv · formato largo (comunes y propias)', [`<b class="j-k">sesion;paciente;juego;nivel;medida;tipo;valor;unidad</b>`, ...filasM.map(f => `<b class="j-s">${f}</b>`)], 2)}
+    </div>`;
+  },
+
   // De las gafas al PC
   flujo(){
     const p = (ico, t, s, i) => `<div class="paso-f" style="transition-delay:${i*150}ms">${ICONO[ico]}<div><b>${t}</b><span>${s}</span></div></div>`;
     const f = '<div class="flecha-f">↓</div>';
     return `<div class="vista"><h4>De las gafas al PC del centro</h4><div class="flujo">
-      ${p('gafas', 'Gafas', 'Un archivo por partida. En las gafas no se borra nada.', 0)}${f}
-      ${p('pc', 'Carpeta del PC', 'RehabilitacionVR_Datos: los originales, sin tocar. Importar dos veces no duplica.', 1)}${f}
-      ${p('tabla', 'Tablas para Excel', 'sesiones.csv (una fila por partida) y medidas.csv (todas las medidas).', 2)}${f}
-      ${p('informe', 'Informe del paciente', 'Evolución por juego con gráficas. Se abre sin internet.', 3)}
+      ${p('gafas', 'Gafas', 'Un archivo JSON por partida. Al importar al PC sin errores, las gafas se vacían solas.', 0)}${f}
+      ${p('pc', 'Carpeta del PC (Datos_Pacientes)', 'sesiones\\&lt;paciente&gt;\\&lt;AAAA-MM&gt;\\: originales sin tocar. Importar dos veces no duplica.', 1)}${f}
+      ${p('tabla', 'Tablas CSV para Excel', 'sesiones.csv (una fila por partida) y medidas.csv (formato largo), con «;» y coma decimal.', 2)}${f}
+      ${p('informe', 'Informe del paciente', 'informes\\&lt;paciente&gt;.html: evolución por juego y nivel con gráficas, sin internet.', 3)}
     </div></div>`;
   },
 
   privacidad(e){
     return `<div class="vista privado"><h4>Lo único que identifica la partida</h4><div class="codigo">${esc(e.patient)}</div>
-      <ul><li>Nombre</li><li>Apellidos</li><li>Fecha de nacimiento</li><li>DNI</li><li>Fotos</li></ul></div>`;
+      <ul><li>Nombre</li><li>Apellidos</li><li>Fecha de nacimiento</li><li>DNI</li><li>Fotos</li></ul>
+      <p class="nota">Al abrir la app empieza en «SinPaciente» (solo en memoria). Los niveles asignados por el terapeuta se guardan offline por código en perfiles_pacientes.json.</p></div>`;
   },
 };
 

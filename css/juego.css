@@ -110,6 +110,10 @@
 .privado .codigo{display:inline-block;font-family:ui-monospace,monospace;font-size:clamp(2.2rem,6vw,4rem);font-weight:700;color:var(--bio);background:#140E0A;border:1px solid var(--edge);border-radius:18px;padding:.6rem 1.6rem;margin-bottom:1.2rem}
 .privado ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
 .privado li{font-size:.8rem;color:var(--dim);border:1px solid var(--edge);border-radius:99px;padding:.3rem .8rem;text-decoration:line-through;text-decoration-color:#F29A6B}
+.privado .nota{margin:1rem auto 0;max-width:440px;font-size:.78rem;line-height:1.5;color:var(--dim)}
+.csv-bloque+.csv-bloque{margin-top:.85rem}
+.csv-tag{display:inline-block;margin:0 0 .35rem;font-size:.74rem;font-weight:600;color:var(--bio)}
+.csv-bloque pre{font-size:clamp(.62rem,.98vw,.75rem);line-height:1.55;overflow-x:auto;white-space:pre}
 
 @media (max-width:760px){
   .panel{left:0;top:0;width:100vw;height:100dvh;border-radius:0}

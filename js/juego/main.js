@@ -10,13 +10,13 @@
    - "panel": un objeto se ha acercado y su panel está abierto
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202611260924';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202611260924';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202611260924';
-import { crearJugador } from '../nucleo/jugador.js?v=202611260924';
-import { crearPlano } from '../nucleo/plano.js?v=202611260924';
-import { SALAS } from '../juegos/index.js?v=202611260924';
-import { crearPanel } from './panel.js?v=202611260924';
+import { crearMotor } from '../nucleo/motor.js?v=202612051609';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612051609';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051609';
+import { crearJugador } from '../nucleo/jugador.js?v=202612051609';
+import { crearPlano } from '../nucleo/plano.js?v=202612051609';
+import { SALAS } from '../juegos/index.js?v=202612051609';
+import { crearPanel } from './panel.js?v=202612051609';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene'), cuerpo = document.body, html = document.documentElement;
@@ -62,9 +62,10 @@ function ponerModo(m){
 let cine = null;
 function empezarCinematica(){
   ponerModo('cine'); guiada = true;
-  $('cineTitulo').textContent = juego.cinematica || juego.nombre;
+  const titulo = $('cineTitulo');
+  titulo.textContent = juego.cinematica || juego.nombre;
   if(reduceMotion){ terminarCinematica(); return; }
-  cine = sala.cinematica(gsap.timeline({ onComplete:terminarCinematica }), cam);
+  cine = sala.cinematica(gsap.timeline({ onComplete:terminarCinematica }), cam, { setTitulo: t => { titulo.textContent = t; } });
   $('cineSaltar').focus({ preventScroll:true });
 }
 function saltarCinematica(){

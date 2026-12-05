@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Contenido de la sala de Cocina (vr/juego.html?id=cocina). Igual que bingo.json y memoria.json: un panel por objeto que se toca (el paquete de pasta y la cuchara de js/juegos/cocina/escena.js). Textos sacados del código del juego en Unity (RecipeManager.cs, TutorialController.cs, KitchenSessionReport.cs, Recipe_Pasta.asset) y de la guía de medición; pendientes de revisar por Ángel.",
+  "_ayuda": "Contenido de la sala de Cocina (vr/juego.html?id=cocina). Igual que bingo.json y memoria.json: un panel por objeto que se toca (el paquete de pasta y la cuchara de js/juegos/cocina/escena.js).",
   "id": "cocina",
   "nombre": "Receta de Cocina",
   "lema": "Cocina paso a paso",
@@ -9,7 +9,7 @@
     "paquete": {
       "etiqueta": "Cómo se juega",
       "titulo": "Cómo se juega a la Receta de Cocina",
-      "intro": "Una cocina con la olla al fuego, un paquete de pasta y una cuchara de madera. El paciente sigue una receta de verdad, con sus manos: echar la pasta, coger la cuchara y remover. El juego detecta cada acción y comprueba el orden.",
+      "intro": "Una cocina con la olla al fuego, un paquete de pasta y una cuchara de madera. El paciente sigue una receta real, con sus manos, vídeos en bucle de apoyo y tutorial contextual con manos transparentes.",
       "secciones": [
         {
           "titulo": "1. Elige la receta",
@@ -18,11 +18,11 @@
           "pie": "El menú de recetas."
         },
         {
-          "titulo": "2. Elige el nivel",
-          "texto": "Lo elige el paciente o el terapeuta en la pantalla de delante.",
+          "titulo": "2. Elige el nivel (o entra directo)",
+          "texto": "Se puede tocar el nivel en la pantalla, decirlo por voz («fácil» o «difícil») o entrar directamente si el terapeuta ya asignó nivel para ese código de paciente.",
           "tabla": [
             ["Nivel", "Cómo se ve la receta"],
-            ["Fácil", "La pantalla enseña un paso cada vez. El siguiente no sale hasta terminar el actual."],
+            ["Fácil", "La pantalla enseña un paso cada vez con un vídeo en bucle sin tapar la olla."],
             ["Difícil", "Se enseñan todos los pasos, se apaga la pantalla y se cocina de memoria. Hay un botón «Pista»."]
           ],
           "imagen": "../img/vr/cocina/02-nivel.jpg",
@@ -53,8 +53,14 @@
           "pie": "Removiendo."
         },
         {
+          "titulo": "Tutorial guiado en el paso actual",
+          "texto": "Si toca «? Tutorial», dice «tutorial», «qué hago» o «no sé qué hacer» (o pasa un tiempo bloqueado), unas manos transparentes muestran el gesto del paso actual sin chocar con la olla.",
+          "imagen": "../img/vr/cocina/10-tutorial.jpg",
+          "pie": "Mano fantasma mostrando el paso de echar la pasta."
+        },
+        {
           "titulo": "Si se cambia el orden",
-          "texto": "Hacer una acción de un paso que aún no toca es un error de secuencia; repetir una ya hecha, una perseveración. En Fácil la pantalla orienta con suavidad («Fíjate en el paso de la pantalla»); en Difícil no se revela nada. Lo hecho antes de tiempo se da por bueno al llegar su paso, para que la receta nunca se atasque.",
+          "texto": "Hacer una acción de un paso que aún no toca es un error de secuencia; repetir una ya hecha, una perseveración. En Fácil la pantalla orienta con suavidad («Fíjate en el paso de la pantalla»); en Difícil no se revela nada.",
           "imagen": "../img/vr/cocina/07-orden.jpg",
           "pie": "Difícil: remover antes de echar la pasta. La pantalla, apagada, no avisa."
         },
@@ -75,16 +81,16 @@
     "cuchara": {
       "etiqueta": "Cómo se guardan los datos",
       "titulo": "Qué se guarda de cada receta",
-      "intro": "Cada receta deja un informe para el terapeuta, paso a paso. Los números de esta página son un ejemplo: nunca se muestran datos de pacientes reales.",
+      "intro": "Cada receta deja un informe para el terapeuta, paso a paso, y pasa a las tablas CSV para Excel. Los números de esta página son un ejemplo.",
       "secciones": [
         {
           "titulo": "Un archivo por receta",
-          "texto": "Al terminar la receta, las gafas guardan un archivo con el juego, el nivel (Fácil o Difícil), la duración y una frase de resumen. Si el paciente sale a medias, se guarda igual, marcado como abandonada.",
+          "texto": "Al terminar la receta, las gafas guardan un JSON con el juego, el nivel (Fácil o Difícil), la duración y una frase de resumen. Si el paciente sale a medias, se guarda igual como abandonada.",
           "vista": "json"
         },
         {
           "titulo": "Las medidas comunes",
-          "texto": "Las mismas en todos los juegos, para poder compararlos. En la cocina, un acierto es un paso completado y un error es un error de secuencia o una perseveración. Las omisiones no se aplican (se guarda -1).",
+          "texto": "Las mismas en todos los juegos, para poder compararlos. En la cocina, un acierto es un paso completado y un error es un error de secuencia o una perseveración. Las omisiones no se aplican (-1).",
           "vista": "comunes"
         },
         {
@@ -94,22 +100,27 @@
         },
         {
           "titulo": "Un registro por paso",
-          "texto": "De cada paso: la latencia (de que se presenta el paso a la primera interacción con él), la duración hasta completarlo, sus errores y sus pistas. Es lo que más dice de la planificación.",
+          "texto": "De cada paso: la latencia (de que se presenta el paso a la primera interacción con él), la duración hasta completarlo, sus errores y sus pistas.",
           "vista": "pasos"
         },
         {
+          "titulo": "En CSV para Excel",
+          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por receta con todas las medidas comunes) y medidas.csv (una fila por medida y receta), con separador «;» y coma decimal.",
+          "vista": "csv"
+        },
+        {
           "titulo": "Cómo se evalúa",
-          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro del mismo juego y nivel, y con al menos 3 sesiones. Se mide, no se castiga: el paciente nunca ve «errores».",
+          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro del mismo juego y nivel, con al menos 3 sesiones. Se mide, no se castiga.",
           "vista": "evolucion"
         },
         {
           "titulo": "Dónde quedan",
-          "texto": "Del PC del centro no sale nada. Los archivos se copian de las gafas a una carpeta del PC. Allí se rehacen dos tablas que se abren con Excel y un informe por paciente con gráficas, que funciona sin internet.",
+          "texto": "Del PC del centro no sale nada. Los archivos se importan de las gafas al almacén Datos_Pacientes (vaciando las gafas al confirmar) y se actualiza el informe HTML sin internet.",
           "vista": "flujo"
         },
         {
           "titulo": "Privacidad",
-          "texto": "Son datos de salud. Solo se guarda un código de paciente (de P-000 a P-999), que el terapeuta mete con un teclado numérico en el Lobby. Nunca el nombre, la fecha de nacimiento ni nada que lo identifique.",
+          "texto": "Solo se guarda un código de paciente (de P-000 a P-999), activo únicamente en la sesión actual. Al abrir la app empieza en SinPaciente y los niveles asignados se guardan offline por código.",
           "vista": "privacidad"
         }
       ],

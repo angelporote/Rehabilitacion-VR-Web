@@ -4,6 +4,16 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 05/12/2026 · Sala 3D de «¿Qué necesito?», CSV y funcionalidades actuales
+
+**Hecho**
+- Nueva sala 3D para **¿Qué necesito?** (`vr/juego.html?id=quenecesito` y `js/juegos/quenecesito/escena.js`): vitrina con sello, lápiz y grapadora, panel lateral de consigna y papeles sueltos sobre la mesa. Su tarjeta ya aparece en la pantalla del Lobby (`icono: "grapadora"` en `js/lobby/pantalla.js`) y en `vr/info.html`.
+- **Cinemática de ¿Qué necesito?**: se pide juntar los papeles; el paciente dice «lápiz» (sale de su vitrina, escribe sobre la hoja y suena una música de error porque las hojas siguen sueltas); después dice «grapadora» (sale de la vitrina, alinea y grapa los papeles, y queda junto a ellos). Al pulsar **Los papeles** explica cómo se juega (con 7 capturas reales de Unity en `img/vr/quenecesito/`) y al pulsar **La grapadora** explica qué se mide y cómo pasan los datos a **CSV**.
+- Nueva vista **`csv`** en `js/juego/vistas.js` (`sesiones.csv` y `medidas.csv` con separador `;` y coma decimal para Excel) disponible en los cuatro juegos, además de actualizar las vistas `flujo` (`Datos_Pacientes` y vaciado automático de gafas) y `privacidad` (`SinPaciente` al inicio y niveles asignados por el terapeuta offline).
+- Puesta al día de **Memoria**, **Bingo**, **Cocina** y `datos/vr.json`: métricas reales de memoria frente a exploración en Memoria, papelera de descarte y `tiempo_mirar_carton` en Bingo, vídeos en bucle y tutorial guiado con manos transparentes activable por botón, voz («tutorial», «qué hago») o inactividad, selección de nivel por voz y asignación de niveles por código de paciente (`P-000`..`P-999`).
+
+---
+
 ## 26/11/2026 · Arreglos en la sala de Cocina
 
 **Hecho**

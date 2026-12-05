@@ -5,7 +5,7 @@
    "Próximamente" con candado, como en las gafas (6 tarjetas en filas de 3).
    ========================================================= */
 import * as THREE from 'three';
-import { rrect, mesh } from '../nucleo/util.js?v=202611260924';
+import { rrect, mesh } from '../nucleo/util.js?v=202612051609';
 
 const W = 1600, H = 900;                       // resolución del lienzo (16:9)
 
@@ -49,6 +49,19 @@ const ICONOS = {
       g.fillStyle = c; g.beginPath(); g.arc(bx, by, r, 0, 7); g.fill();
       g.fillStyle = '#FBF5E8'; g.beginPath(); g.arc(bx, by, r*0.55, 0, 7); g.fill();
     });
+  },
+  grapadora(g, x, y, w, h){
+    const gr = g.createLinearGradient(x, y, x+w, y+h); gr.addColorStop(0,'#8B62E6'); gr.addColorStop(1,'#4E2E96'); g.fillStyle = gr; g.fillRect(x,y,w,h);
+    const cx = x + w/2, cy = y + h*0.56;
+    g.save(); g.translate(cx - w*0.04, cy);
+    g.rotate(-0.08); g.fillStyle = '#EFE9DA'; g.fillRect(-w*0.22, -h*0.24, w*0.42, h*0.50);
+    g.rotate(0.14); g.fillStyle = '#FAF6EB'; g.fillRect(-w*0.21, -h*0.26, w*0.42, h*0.50);
+    g.fillStyle = '#8FB4E3'; g.beginPath(); g.moveTo(w*0.13, -h*0.26); g.lineTo(w*0.21, -h*0.26); g.lineTo(w*0.21, -h*0.13); g.closePath(); g.fill();
+    g.restore();
+    g.save(); g.translate(cx + w*0.08, cy + h*0.05); g.rotate(-0.22);
+    g.fillStyle = '#B8BEC8'; g.fillRect(-w*0.16, h*0.02, w*0.32, h*0.09);
+    g.fillStyle = '#D42E28'; g.fillRect(-w*0.15, -h*0.11, w*0.30, h*0.13);
+    g.restore();
   }
 };
 

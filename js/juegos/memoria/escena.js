@@ -11,8 +11,8 @@
    cómo se juega y el de la derecha cómo se guardan los datos.
    ========================================================= */
 import * as THREE from 'three';
-import { mesh } from '../../nucleo/util.js?v=202611260924';
-import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202611260924';
+import { mesh } from '../../nucleo/util.js?v=202612051609';
+import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202612051609';
 
 const CENTRO = U(0, 1.06, 0.38), INCLINACION = THREE.MathUtils.degToRad(25);
 const COLS = 4, FILAS = 3, CELDA = 0.16, PASO = 0.18, ZONA_Y = -0.05;

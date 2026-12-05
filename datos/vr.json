@@ -1,17 +1,17 @@
 {
-  "_ayuda": "Contenido del proyecto VR. 'juegos' alimenta las tarjetas de la pantalla del Lobby (vr/) y la versión en texto (vr/info.html). 'lobby.huecos' es cuántas tarjetas tiene la pantalla (como en las gafas: 6, en filas de 3); los huecos sin juego salen como 'Próximamente' con candado. 'icono' es un dibujo de js/lobby/pantalla.js (olla, cartas, bolas). Para añadir un juego, añade una entrada y su captura en img/vr/. 'sala': true = el juego tiene sala 3D propia (vr/juego.html?id=<id>, código en js/juegos/<id>/ y contenido en datos/juegos/<id>.json); los demás abren su ficha.",
+  "_ayuda": "Contenido del proyecto VR. 'juegos' alimenta las tarjetas de la pantalla del Lobby (vr/) y la versión en texto (vr/info.html). 'lobby.huecos' es cuántas tarjetas tiene la pantalla (como en las gafas: 6, en filas de 3); los huecos sin juego salen como 'Próximamente' con candado. 'icono' es un dibujo de js/lobby/pantalla.js (olla, cartas, bolas, grapadora). Para añadir un juego, añade una entrada y su captura en img/vr/. 'sala': true = el juego tiene sala 3D propia (vr/juego.html?id=<id>, código en js/juegos/<id>/ y contenido en datos/juegos/<id>.json); los demás abren su ficha.",
   "resumen": [
     {
       "titulo": "Paciente sentado",
       "texto": "Todo está a menos de 75 cm de los ojos y unos centímetros por debajo, para jugar sin levantarse."
     },
     {
-      "titulo": "Solo con las manos",
-      "texto": "Sin mandos: el seguimiento de manos de las gafas permite agarrar, verter y pulsar con la punta del índice."
+      "titulo": "Manos y voz sin internet",
+      "texto": "Sin mandos: seguimiento de manos para agarrar, verter o tocar, voz offline (Vosk) y tutorial guiado con manos transparentes."
     },
     {
-      "titulo": "Sin castigos",
-      "texto": "Los errores no restan: el juego informa, deja reintentar y siempre se puede terminar."
+      "titulo": "Sin castigos y adaptado",
+      "texto": "Los errores no restan: el juego informa y siempre deja terminar. El terapeuta puede asignar el nivel de cada paciente desde el Lobby o el PC."
     }
   ],
   "juegos": [
@@ -20,7 +20,7 @@
       "nombre": "Receta de Cocina",
       "lema": "Cocina paso a paso",
       "imagen": "../img/vr/cocina.jpg",
-      "texto": "El paciente sigue una receta real: coger el paquete, verter la pasta en la olla, remover… Cada acción se detecta con las manos y se comprueba el orden.",
+      "texto": "El paciente sigue una receta real con vídeos en bucle y tutorial guiado paso a paso: coger el paquete, verter la pasta en la olla y remover.",
       "trabaja": [
         "Secuenciación y planificación",
         "Movimientos funcionales de la vida diaria",
@@ -36,10 +36,10 @@
       "nombre": "Memoria de cartas",
       "lema": "Encuentra las parejas",
       "imagen": "../img/vr/memoria.jpg",
-      "texto": "Un tablero de cartas boca abajo. Se dan la vuelta tocándolas y hay que encontrar todas las parejas con el menor número de intentos.",
+      "texto": "Un tablero inclinado de cartas boca abajo. Se dan la vuelta tocándolas y mide los errores reales de memoria frente a la exploración inevitable.",
       "trabaja": [
         "Memoria visual a corto plazo",
-        "Atención",
+        "Atención y retención de parejas vistas",
         "Alcance y precisión del brazo"
       ],
       "niveles": "Fácil, Normal y Difícil",
@@ -52,27 +52,43 @@
       "nombre": "Bingo",
       "lema": "Recuerda tu cartón y coge tus bolas",
       "imagen": "../img/vr/bingo.jpg",
-      "texto": "El paciente memoriza un cartón de 4 números. Después salen bolas de una en una: si el número es suyo, la coge y la mete en su cesta.",
+      "texto": "El paciente memoriza su cartón, decide qué bola recoger o tirar a la papelera de descarte, y registra cuántas veces y segundos mira el cartón.",
       "trabaja": [
         "Memoria de trabajo",
-        "Atención e inhibición",
-        "Velocidad de reacción"
+        "Atención selectiva e inhibición",
+        "Pinza fina y velocidad de reacción"
       ],
       "niveles": "Fácil, Normal y Difícil",
       "color": "#E8A93A",
       "icono": "bolas",
       "sala": true
+    },
+    {
+      "id": "quenecesito",
+      "nombre": "¿Qué necesito?",
+      "lema": "Nombra el objeto y úsalo",
+      "imagen": "../img/vr/quenecesito.jpg",
+      "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la vitrina y ejecuta su uso sobre la mesa.",
+      "trabaja": [
+        "Evocación léxica y acceso al nombre",
+        "Uso funcional de objetos (praxis)",
+        "Resolución con 3 niveles de ayuda"
+      ],
+      "niveles": "Fácil, Normal y Difícil (con voz o sin voz)",
+      "color": "#8B62E6",
+      "icono": "grapadora",
+      "sala": true
     }
   ],
   "informe": {
-    "texto": "Al terminar cada partida, las gafas guardan un informe para el terapeuta: un archivo por sesión y una tabla resumen que se abre directamente con Excel.",
+    "texto": "Al terminar (o salir a medias), las gafas guardan un JSON por sesión. Al importar al PC sin errores, las gafas se vacían solas y se generan sesiones.csv, medidas.csv (listos para Excel con «;» y coma decimal) y un informe HTML por paciente sin internet.",
     "medidas": [
-      "Duración y nivel",
-      "Aciertos, omisiones y falsas alarmas",
-      "Errores de secuencia y perseveraciones",
-      "Tiempos de reacción por paso"
+      "Duración, nivel y motivo de fin",
+      "Aciertos, omisiones, falsas alarmas y tiempo de reacción",
+      "Cocina: errores de secuencia y perseveraciones · Bingo: tiempo mirando el cartón",
+      "Memoria: errores reales de memoria frente a exploración · ¿Qué necesito?: evocación y ayudas"
     ],
-    "privacidad": "Nunca se guarda el nombre del paciente, solo un código: son datos de salud."
+    "privacidad": "Nunca se guarda el nombre del paciente, solo un código (P-000..P-999) activo en la sesión actual; al abrir empieza en SinPaciente y los niveles asignados por el terapeuta se guardan offline por código."
   },
   "tecnologia": [
     "Pico 4 Ultra",
@@ -80,9 +96,11 @@
     "URP",
     "OpenXR + PICO SDK",
     "XR Interaction Toolkit 3.4",
-    "XR Hands"
+    "XR Hands",
+    "Vosk (voz offline)",
+    "Tutorial guiado con manos"
   ],
-  "estado": "Prototipo en desarrollo. Siguiente paso: un selector de paciente en el Lobby.",
+  "estado": "Cuatro juegos completos con selector de paciente (P-000..P-999), asignación offline de niveles por terapeuta, tutorial contextual con manos activable por voz y exportación a CSV para Excel.",
   "lobby": {
     "huecos": 6,
     "bloqueado": {

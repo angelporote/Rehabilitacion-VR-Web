@@ -1,0 +1,159 @@
+{
+  "_ayuda": "Contenido de la sala de ¿Qué necesito? (vr/juego.html?id=quenecesito). Dos paneles: 'papel' (cómo se juega) y 'grapadora' (cómo se guardan los datos en CSV).",
+  "id": "quenecesito",
+  "nombre": "¿Qué necesito?",
+  "lema": "Nombra el objeto y úsalo",
+  "color": "#8B62E6",
+  "cinematica": "Los papeles, el lápiz (error) y la grapadora",
+  "paneles": {
+    "papel": {
+      "etiqueta": "Cómo se juega",
+      "titulo": "Cómo se juega a ¿Qué necesito?",
+      "intro": "Frente al paciente hay una tarea real de la vida diaria (juntar unos papeles) y una vitrina con varios objetos. Tiene que pedir en voz alta (o tocar) el objeto necesario y usarlo con sus manos sobre la mesa.",
+      "secciones": [
+        {
+          "titulo": "1. Elige modo y nivel (o entra directo)",
+          "texto": "Se puede jugar con voz (reconocimiento offline en las gafas) o sin voz (botones debajo de la vitrina), en tres niveles. Si el terapeuta ya asignó nivel para ese código de paciente, entra directo en la partida.",
+          "tabla": [
+            ["Nivel", "Objetos en vitrina", "Distractores", "Pista 2 (fonológica)"],
+            ["Fácil", "3", "Muy distintos (cuchara, peine)", "Sí («Empieza por Gra...»)"],
+            ["Normal", "3", "De escritorio (sello, lápiz)", "Sí («Empieza por Gra...»)"],
+            ["Difícil", "4", "Parecidos en uso (tijeras, regla…)", "No (pasa de uso al nombre)"]
+          ],
+          "imagen": "../img/vr/quenecesito/01-inicio.jpg",
+          "pie": "Pantalla de inicio de ¿Qué necesito?: modo con/sin voz y dificultad."
+        },
+        {
+          "titulo": "2. Escucha la consigna y pide el objeto",
+          "texto": "La pantalla izquierda explica la tarea («Debe juntar estos papeles»). En modo con voz basta decir «grapadora» (o sinónimos como «grapa») gracias a Vosk, sin necesitar internet.",
+          "imagen": "../img/vr/quenecesito/02-grapadora.jpg",
+          "pie": "Al pedir la grapadora, sale de su vitrina y se posa junto a los papeles."
+        },
+        {
+          "titulo": "3. Usa el objeto sobre los papeles",
+          "texto": "El paciente coge el objeto con la mano. Para grapar los papeles acerca la grapadora a la esquina azul marcada y presiona el cabezal hasta colocar la grapa metálica.",
+          "imagen": "../img/vr/quenecesito/03-grapado.jpg",
+          "pie": "Los papeles quedan unidos con la grapa y la tarea se completa."
+        },
+        {
+          "titulo": "4. Si elige un objeto que no sirve",
+          "texto": "Si pide el lápiz o el sello, salen igualmente a la mesa y funcionan de verdad (el lápiz escribe, el sello estampa), sin castigos. Tras unos segundos con las hojas aún sueltas, el panel recuerda la tarea.",
+          "imagen": "../img/vr/quenecesito/05-lapiz-sello.jpg",
+          "pie": "El lápiz y el sello funcionan sobre el papel aunque no junten las hojas."
+        },
+        {
+          "titulo": "5. Tres escalones de ayuda y «otro objeto»",
+          "texto": "Al decir «ayuda» o pulsar el botón lateral, avanza por tres pistas: 1) para qué sirve, 2) por qué sílaba empieza y 3) cartel con el nombre sobre la vitrina.",
+          "imagen": "../img/vr/quenecesito/04-ayuda.jpg",
+          "pie": "Escalón 3: nombre mostrado encima de su cajita en la vitrina."
+        },
+        {
+          "titulo": "6. Respaldo táctil automático si falla la voz",
+          "texto": "Si en las gafas falla el micrófono o el reconocedor en medio de la sesión, el juego pasa automáticamente a mostrar los botones táctiles bajo la vitrina para no detener la terapia (anotando voz_fallo en el informe).",
+          "imagen": "../img/vr/quenecesito/06-sin-voz.jpg",
+          "pie": "Modo sin voz con botones directos para elegir cada objeto."
+        },
+        {
+          "titulo": "7. Tutorial guiado con manos transparentes",
+          "texto": "Al pulsar «? Tutorial», decir «tutorial», «qué hago» o quedarse bloqueado, unas manos transparentes enseñan el movimiento exacto paso a paso sin bloquear los botones.",
+          "imagen": "../img/vr/quenecesito/07-tutorial.jpg",
+          "pie": "Tutorial paso a paso activable por botón, voz o inactividad."
+        },
+        {
+          "titulo": "Qué trabaja",
+          "lista": [
+            "Evocación léxica y acceso al nombre a partir de una necesidad funcional.",
+            "Selección de herramientas y discriminación frente a distractores de escritorio.",
+            "Praxis y coordinación bimanual al coger, posicionar en la esquina y presionar la grapadora.",
+            "Flexibilidad cognitiva para descartar objetos que no resuelven el problema («otro objeto»)."
+          ],
+          "imagen": "../img/vr/quenecesito/03-grapado.jpg",
+          "pie": "Evaluación conjunta de lenguaje/decisión y ejecución motora."
+        }
+      ]
+    },
+    "grapadora": {
+      "etiqueta": "Cómo se guardan los datos en CSV",
+      "titulo": "Qué se guarda y cómo pasa a CSV",
+      "intro": "Cada sesión de ¿Qué necesito? se guarda en JSON en las gafas y, al importarse al PC del centro, alimenta automáticamente dos archivos CSV listos para Excel y un informe HTML por paciente.",
+      "secciones": [
+        {
+          "titulo": "Un archivo JSON por sesión",
+          "texto": "Registra el nivel, si se jugó con voz o con botones, si hubo fallo técnico del micrófono (voz_fallo, que no penaliza), las ayudas usadas y un desglose por tarea.",
+          "vista": "json"
+        },
+        {
+          "titulo": "Las medidas comunes",
+          "texto": "Permiten comparar los cuatro juegos: aciertos (tareas completadas), errores (objetos pedidos y usos que no servían), pistas totales y latencia media de reacción desde la consigna.",
+          "vista": "comunes"
+        },
+        {
+          "titulo": "Las medidas propias de ¿Qué necesito?",
+          "texto": "Mide aciertos a la primera, peticiones totales, usos erróneos sobre la mesa, el escalón máximo de ayuda necesitado (1 a 3) y si se usó voz offline.",
+          "vista": "propias"
+        },
+        {
+          "titulo": "Latencia y ejecución por tarea",
+          "texto": "Separa la latencia cognitiva/verbal (desde la consigna hasta pedir el objeto correcto) de la duración motora (desde que sale a la mesa hasta completar la acción).",
+          "vista": "pasos"
+        },
+        {
+          "titulo": "Así queda guardado en CSV para Excel",
+          "texto": "Los scripts del PC convierten todos los JSON a dos CSV en UTF-8 con separador «;» y coma decimal para abrir directo en Excel sin perder tildes ni decimales: sesiones.csv (1 fila por partida) y medidas.csv (formato largo para tablas dinámicas).",
+          "vista": "csv"
+        },
+        {
+          "titulo": "Cómo se evalúa",
+          "texto": "Al guardar se calculan precisión y aciertos por minuto. Nunca se castiga en pantalla al paciente; todas las métricas sirven para seguir la evolución clínica entre sesiones del mismo nivel.",
+          "vista": "evolucion"
+        },
+        {
+          "titulo": "De las gafas a Datos_Pacientes",
+          "texto": "Al ejecutar importar-sesiones.ps1 por USB se copian los JSON a Datos_Pacientes, se vacían las gafas tras confirmar cero errores, y actualizar-tablas.ps1 rehace sesiones.csv, medidas.csv y el HTML del paciente.",
+          "vista": "flujo"
+        },
+        {
+          "titulo": "Privacidad",
+          "texto": "Solo se guarda el código de paciente (P-000..P-999) activo en esa sesión. Al abrir la app siempre empieza en SinPaciente y los niveles asignados por el terapeuta viven offline en perfiles_pacientes.json.",
+          "vista": "privacidad"
+        }
+      ],
+      "ejemplo": {
+        "formatVersion": 2,
+        "patient": "P-000",
+        "game": "QueNecesito",
+        "level": "Normal",
+        "levelIndex": 1,
+        "durationSeconds": 42,
+        "completed": true,
+        "endReason": "completada",
+        "summary": "1/1 tareas, 2 objetos pedidos (1 que no servían), 1 ayudas, con voz",
+        "comunes": [
+          ["aciertos", 1, "", "Tareas completadas"],
+          ["errores", 2, "", "Objetos pedidos y usos que no servían"],
+          ["omisiones", -1, "", "No se aplica en ¿Qué necesito?"],
+          ["pistas", 1, "", "Escalones de ayuda solicitados"],
+          ["tiempo_reaccion_medio", 6.4, "s", "Hasta pedir el objeto correcto"]
+        ],
+        "derivadas": [
+          ["precision", 33.3, "%", "aciertos / (aciertos + errores)"],
+          ["aciertos_por_minuto", 1.43, "/min", "aciertos / minutos de juego"]
+        ],
+        "propias": [
+          ["aciertos_primera", 0, "", "Tareas resueltas sin pedir un objeto previo"],
+          ["intentos", 2, "", "Total de objetos sacados de la vitrina"],
+          ["usos_objeto_erroneo", 1, "", "Veces que usó un objeto que no servía (p. ej. lápiz)"],
+          ["nivel_ayuda_max", 1, "", "Escalón máximo de pista usado (0 a 3)"],
+          ["modo_voz", 1, "", "1 = voz offline (Vosk) · 0 = botones táctiles"],
+          ["voz_fallo", 0, "", "Informativo: 1 si cayó a modo táctil por fallo de voz"]
+        ],
+        "pasos": [
+          ["Juntar papeles", 6.4, 8.9, 1]
+        ],
+        "pasosTitulo": "Evocación frente a ejecución manual",
+        "pasosLeyenda": ["Hasta pedir la grapadora (s)", "Hasta grapar los papeles (s)"],
+        "evolucion": [50, 62, 75, 80, 100]
+      }
+    }
+  }
+}
