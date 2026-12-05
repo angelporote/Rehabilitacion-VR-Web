@@ -5,7 +5,7 @@
    Medidas en "metros de escena": suelo en y = SUELO, pared del fondo en z = FONDO.
    ========================================================= */
 import * as THREE from 'three';
-import { gamaBaja, rrect, mesh, canvasTex, basicGlow } from '../nucleo/util.js?v=202612051656';
+import { gamaBaja, rrect, mesh, canvasTex, basicGlow } from '../nucleo/util.js?v=202612051803';
 
 export const SUELO = -3.4, FONDO = -9;
 

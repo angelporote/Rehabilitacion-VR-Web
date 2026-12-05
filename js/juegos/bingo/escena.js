@@ -12,8 +12,8 @@
    la cinemática y la animación de cada fotograma.
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, rrect } from '../../nucleo/util.js?v=202612051656';
-import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612051656';
+import { mesh, rrect } from '../../nucleo/util.js?v=202612051803';
+import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612051803';
 
 const OJOS = U(0, 1.2, -0.1);
 const BOMBO = U(0.37, 0.95, 0.60), R_BOMBO = 0.095;

@@ -5,7 +5,7 @@
    "Próximamente" con candado, como en las gafas (6 tarjetas en filas de 3).
    ========================================================= */
 import * as THREE from 'three';
-import { rrect, mesh } from '../nucleo/util.js?v=202612051656';
+import { rrect, mesh } from '../nucleo/util.js?v=202612051803';
 
 const W = 1600, H = 900;                       // resolución del lienzo (16:9)
 
@@ -79,25 +79,41 @@ export function crearPantalla(juegos, { huecos = juegos.length, bloqueado = { no
   const altoT = Math.min(320, (H - y0 - 40 - hy*(filas - 1)) / filas);
   const x0 = (W - (anchoT*cols + hx*(cols - 1))) / 2;
   const tarjetas = lista.map((j, i) => ({ juego:j, x:x0 + (i % cols)*(anchoT + hx), y:y0 + Math.floor(i / cols)*(altoT + hy), w:anchoT, h:altoT }));
+  function rrectCanvas(x, y, w, h, r){
+    g.beginPath();
+    if(g.roundRect) g.roundRect(x, y, w, h, r);
+    else {
+      g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.quadraticCurveTo(x+w,y,x+w,y+r);
+      g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+      g.lineTo(x+r,y+h); g.quadraticCurveTo(x,y+h,x,y+h-r);
+      g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y);
+    }
+    g.closePath();
+  }
   function pintar(resaltada = -1){
-    g.fillStyle = '#15141F'; g.fillRect(0,0,W,H);
+    const bgGrad = g.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#1C2232'); bgGrad.addColorStop(1, '#121622');
+    g.fillStyle = bgGrad; g.fillRect(0,0,W,H);
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 4; g.strokeRect(18, 18, W - 36, H - 36);
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.fillStyle = '#FFFFFF'; g.font = '700 84px Sora, system-ui, sans-serif'; g.fillText('Elige un juego', W/2, 118);
-    g.fillStyle = '#B9C0DA'; g.font = '400 40px Sora, system-ui, sans-serif'; g.fillText('Toca la portada del juego al que quieras jugar', W/2, 182);
+    g.fillStyle = '#FFFFFF'; g.font = '700 80px Sora, system-ui, sans-serif'; g.fillText('Elige un juego', W/2, 114);
+    g.fillStyle = '#B9C0DA'; g.font = '400 38px Sora, system-ui, sans-serif'; g.fillText('Toca la portada del juego al que quieras jugar', W/2, 174);
     tarjetas.forEach((t, i) => {
       const j = t.juego || { ...bloqueado, color:'#727C99', icono:'candado' };
       const on = i === resaltada && t.juego;
       g.save(); g.translate(t.x + t.w/2, t.y + t.h/2); if(on) g.scale(1.04, 1.04); g.translate(-(t.x + t.w/2), -(t.y + t.h/2));
-      if(on){ g.shadowColor = 'rgba(95,242,210,.8)'; g.shadowBlur = 40; }
-      g.fillStyle = '#262C40'; g.fillRect(t.x, t.y, t.w, t.h);
+      if(on){ g.shadowColor = 'rgba(95,242,210,.7)'; g.shadowBlur = 32; }
+      rrectCanvas(t.x, t.y, t.w, t.h, 24);
+      g.fillStyle = '#222938'; g.fill();
       g.shadowBlur = 0;
-      g.fillStyle = j.color || '#5FF2D2'; g.fillRect(t.x, t.y, t.w, 10);
-      const portada = { x:t.x + 18, y:t.y + 26, w:t.w - 36, h:t.h*0.56 };
+      g.strokeStyle = on ? '#5FF2D2' : 'rgba(255,255,255,0.12)'; g.lineWidth = on ? 5 : 2.5; g.stroke();
+      rrectCanvas(t.x + 36, t.y + 12, t.w - 72, 7, 3.5);
+      g.fillStyle = j.color || '#5FF2D2'; g.fill();
+      const portada = { x:t.x + 22, y:t.y + 28, w:t.w - 44, h:t.h*0.54 };
       const dib = ICONOS[j.icono];
       if(dib) dib(g, portada.x, portada.y, portada.w, portada.h); else { g.fillStyle = '#4A5068'; g.fillRect(portada.x, portada.y, portada.w, portada.h); }
-      g.fillStyle = '#FFFFFF'; g.font = '700 40px Sora, system-ui, sans-serif'; g.fillText(j.nombre, t.x + t.w/2, t.y + t.h*0.56 + 82, t.w - 24);
-      g.fillStyle = '#C9CFE6'; g.font = '400 25px Sora, system-ui, sans-serif'; g.fillText(j.lema, t.x + t.w/2, t.y + t.h*0.56 + 122, t.w - 24);
-      if(on){ g.strokeStyle = '#5FF2D2'; g.lineWidth = 6; g.strokeRect(t.x - 3, t.y - 3, t.w + 6, t.h + 6); }
+      g.fillStyle = '#FFFFFF'; g.font = '700 38px Sora, system-ui, sans-serif'; g.fillText(j.nombre, t.x + t.w/2, t.y + t.h*0.54 + 78, t.w - 36);
+      g.fillStyle = '#C9CFE6'; g.font = '400 24px Sora, system-ui, sans-serif'; g.fillText(j.lema, t.x + t.w/2, t.y + t.h*0.54 + 116, t.w - 36);
       g.restore();
     });
     tex.needsUpdate = true;

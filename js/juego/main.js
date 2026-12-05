@@ -10,13 +10,13 @@
    - "panel": un objeto se ha acercado y su panel está abierto
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202612051656';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612051656';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051656';
-import { crearJugador } from '../nucleo/jugador.js?v=202612051656';
-import { crearPlano } from '../nucleo/plano.js?v=202612051656';
-import { SALAS } from '../juegos/index.js?v=202612051656';
-import { crearPanel } from './panel.js?v=202612051656';
+import { crearMotor } from '../nucleo/motor.js?v=202612051803';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612051803';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612051803';
+import { crearJugador } from '../nucleo/jugador.js?v=202612051803';
+import { crearPlano } from '../nucleo/plano.js?v=202612051803';
+import { SALAS } from '../juegos/index.js?v=202612051803';
+import { crearPanel } from './panel.js?v=202612051803';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene'), cuerpo = document.body, html = document.documentElement;

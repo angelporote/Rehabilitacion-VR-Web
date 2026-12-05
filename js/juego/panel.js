@@ -6,9 +6,9 @@
    - "desplegar": como un papel que se abre (primero a lo ancho, luego a lo alto)
    - "acercar":   un círculo que se abre desde el centro (sale de la bola)
    ========================================================= */
-import { gsap, reduceMotion } from '../nucleo/util.js?v=202612051656';
-import { esc } from '../nucleo/datos.js?v=202612051656';
-import { VISTAS, animarVista } from './vistas.js?v=202612051656';
+import { gsap, reduceMotion } from '../nucleo/util.js?v=202612051803';
+import { esc } from '../nucleo/datos.js?v=202612051803';
+import { VISTAS, animarVista } from './vistas.js?v=202612051803';
 
 export function crearPanel(juego){
   const $ = id => document.getElementById(id);
@@ -27,10 +27,19 @@ export function crearPanel(juego){
       s.imagen ? `<img src="${esc(s.imagen)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('sin-captura')"><figcaption>${esc(s.pie || '')}</figcaption>`
       : VISTAS[s.vista] ? VISTAS[s.vista](ejemplo || {}) : ''}</div>`).join('');
     capas = [...visual.children]; articulos = [...texto.querySelectorAll('article')];
+    articulos.forEach((a, j) => a.addEventListener('click', () => irA(j)));
     activa = -1; texto.scrollTop = 0; activar(0);
   }
 
-  // La sección activa es la última que ha pasado del primer cuarto de la altura del texto
+  function irA(i){
+    if(!articulos[i]) return;
+    const destino = Math.max(0, texto.scrollTop + articulos[i].getBoundingClientRect().top - texto.getBoundingClientRect().top - texto.clientHeight*0.08);
+    guiadoHasta = performance.now() + 900;
+    texto.scrollTo({ top:destino, behavior:reduceMotion ? 'auto' : 'smooth' });
+    activar(i);
+  }
+
+  // La sección activa es la última que ha pasado del primer tercio; al llegar abajo del todo se activa siempre la última
   function activar(i){
     if(i === activa || !capas[i]) return;
     capas[activa]?.classList.remove('activa'); articulos[activa]?.classList.remove('activa');
@@ -42,11 +51,15 @@ export function crearPanel(juego){
   texto.addEventListener('scrollend', () => { guiadoHasta = 0; });
   texto.addEventListener('scroll', () => {
     const max = texto.scrollHeight - texto.clientHeight;
-    barra.style.width = (max > 0 ? texto.scrollTop/max*100 : 100) + '%';
+    barra.style.width = (max > 0 ? Math.min(100, texto.scrollTop/max*100) : 100) + '%';
     if(performance.now() < guiadoHasta) return;
-    const tope = texto.getBoundingClientRect().top + texto.clientHeight*0.25;
+    if(max <= 4 || texto.scrollTop >= max - 12){
+      activar(articulos.length - 1);
+      return;
+    }
+    const tope = texto.getBoundingClientRect().top + texto.clientHeight*0.32;
     let i = 0;
-    articulos.forEach((a, j) => { if(a.getBoundingClientRect().top < tope) i = j; });
+    articulos.forEach((a, j) => { if(a.getBoundingClientRect().top <= tope) i = j; });
     activar(i);
   }, { passive:true });
 

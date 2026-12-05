@@ -14,8 +14,8 @@
    - grapadora → Cómo se guardan los datos en CSV
    ========================================================= */
 import * as THREE from 'three';
-import { mesh } from '../../nucleo/util.js?v=202612051656';
-import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202612051656';
+import { mesh } from '../../nucleo/util.js?v=202612051803';
+import { U, MESA_Y, LIMITES, lit, crearSalaComun } from '../comun/sala.js?v=202612051803';
 
 const PAPELES_POS = U(0, MESA_Y, 0.27);
 const BANDEJA_POS = U(0, MESA_Y, 0.48);
