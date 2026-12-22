@@ -4,6 +4,29 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 22/12/2026 · Recetas, Hamburguesería y Pizzería con sus clientes, y transiciones
+
+**Hecho**
+- **Recetas**: «Receta de Cocina» abre en la pantalla del Lobby «Elige tu receta» (Pasta, Hamburguesería y Pizzería), como en las gafas. Al volver de una receta se vuelve a esa pantalla.
+- **Dos salas nuevas** con su animación de entrada: llega un cliente, pide, se prepara su plato (plancha o horno de ladrillo) y da las gracias. Después se toca el **plato** (cómo se juega), los **ingredientes** (qué datos se guardan) y el **cliente** (cómo se hizo en Blender y cómo actúa).
+- **Los clientes son los de verdad**: los cuatro `.blend` se exportan a `modelos/clientes/` con `herramientas/exportar_clientes.py` (malla al 42 %, unos 650 KB cada uno). Sale uno distinto cada vez.
+- **Pasta al día**: cuatro pasos (se añade el tomate), capturas nuevas y el vídeo de tutorial.
+- **Versión en texto**: recetas, tutoriales en vídeo, panel del terapeuta, Pico y Meta, y créditos.
+- **Transiciones**: ver «Transiciones entre páginas» en `ESTRUCTURA.md`.
+- **Móvil**: las etiquetas ya no se salen de la pantalla ni se tapan entre ellas.
+
+**Decidido**
+- El panel del cliente es uno solo (`clientes.json`) para los dos restaurantes: son los mismos personajes.
+- Al cliente no se le trae a la cámara como a los demás objetos: se acerca la cámara.
+- La web no lleva las voces de los clientes: el pedido se lee en el bocadillo.
+
+**Pendiente**
+- Las capturas de los dos restaurantes son anteriores a los clientes nuevos y están recortadas para que no salga el antiguo. Cambiarlas cuando haya capturas nuevas de Unity.
+- Las versiones actuales para Pico y Meta aún no se han probado en las gafas; actualizar «Estado del proyecto» cuando se prueben.
+- Faltan los vídeos de tutorial de Hamburguesería y Pizzería en el juego.
+
+---
+
 ## 05/12/2026 · Pulido visual 3D, métricas clínicas esenciales y bandeja en mesa
 
 **Hecho**

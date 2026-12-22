@@ -9,7 +9,7 @@
   EL LOBBY (lo que se ve al entrar en las gafas)
   - js/lobby/main.js      → modos "pantalla" y "libre", indicador y ficha de cada juego
   - js/lobby/sala.js      → la habitación y sus obstáculos (colisiones)
-  - js/lobby/pantalla.js  → el monitor "Elige un juego" (sale de datos/vr.json)
+  - js/lobby/pantalla.js  → el monitor "Elige un juego" y "Elige tu receta" (sale de datos/vr.json)
   - js/nucleo/jugador.js  → caminar en primera persona con colisiones
   - info.html             → la misma información en texto, sin 3D
   - juego.html?id=<juego> → la sala 3D de un juego (si tiene "sala": true en datos/vr.json)
@@ -17,10 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/base.css?v=202612052042">
-<link rel="stylesheet" href="../css/lobby.css?v=202612052042">
-<!-- Si venimos de la cinemática de la portada, empezamos "dentro de las gafas" (pantalla negra) -->
-<script>try{ if(sessionStorage.getItem('rvr-cinematica')) document.documentElement.classList.add('cinematica'); }catch(e){}</script>
+<link rel="stylesheet" href="../css/base.css?v=202612221335">
+<link rel="stylesheet" href="../css/lobby.css?v=202612221335">
+<!-- Si venimos de la portada o de la sala de un juego, empezamos en negro: la página se abre cuando ya está lista -->
+<script>try{ if(sessionStorage.getItem('rvr-cinematica')) document.documentElement.classList.add('cinematica'); else if(sessionStorage.getItem('rvr-desde-juego') !== null) document.documentElement.classList.add('fundido'); }catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script type="importmap">
 { "imports": {
@@ -28,19 +28,34 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="../js/lobby/main.js?v=202612052042"></script>
+<!-- Todo se pide a la vez, en lugar de ir descubriendo cada archivo dentro del anterior -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="modulepreload" href="../js/nucleo/motor.js?v=202612221335">
+<link rel="modulepreload" href="../js/nucleo/util.js?v=202612221335">
+<link rel="modulepreload" href="../js/nucleo/datos.js?v=202612221335">
+<link rel="modulepreload" href="../js/nucleo/jugador.js?v=202612221335">
+<link rel="modulepreload" href="../js/nucleo/plano.js?v=202612221335">
+<link rel="modulepreload" href="../js/lobby/sala.js?v=202612221335">
+<link rel="modulepreload" href="../js/lobby/pantalla.js?v=202612221335">
+<link rel="modulepreload" href="../js/juegos/index.js?v=202612221335">
+<!-- Lo común a todas las salas se va bajando mientras se elige juego -->
+<link rel="prefetch" href="../js/juego/main.js?v=202612221335">
+<link rel="prefetch" href="../js/juego/panel.js?v=202612221335">
+<link rel="prefetch" href="../js/juego/vistas.js?v=202612221335">
+<link rel="prefetch" href="../css/juego.css?v=202612221335">
+<script type="module" src="../js/lobby/main.js?v=202612221335"></script>
 </head>
 <body class="lobby" data-modo="pantalla">
 
 <canvas id="scene" aria-label="El Lobby en 3D: una habitación con una mesa y la pantalla para elegir un juego"></canvas>
 <div class="loader" id="loader">Entrando en el Lobby…</div>
 <div class="visor" id="visor" aria-hidden="true"></div>
-<div class="fundido-negro" aria-hidden="true"></div>
+<div class="fundido-negro" data-texto="Volviendo al Lobby…" aria-hidden="true"></div>
 
 <div class="lobby-ui">
   <a class="ghost salir" id="salir" href="../">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
-    Quitarse las gafas <kbd>Esc</kbd>
+    <span id="salirTexto">Quitarse las gafas</span> <kbd>Esc</kbd>
   </a>
 
   <!-- Las tarjetas de la pantalla, como botones para usarlas con teclado (invisibles; resaltan la tarjeta) -->

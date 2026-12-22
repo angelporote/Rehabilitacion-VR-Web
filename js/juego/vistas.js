@@ -4,7 +4,7 @@
    nunca de pacientes) y devuelve HTML. Se animan con la clase .activa.
    Para añadir una vista: una función más en VISTAS con su nombre.
    ========================================================= */
-import { esc } from '../nucleo/datos.js?v=202612052042';
+import { esc } from '../nucleo/datos.js?v=202612221335';
 
 const num = v => typeof v === 'number' ? v.toLocaleString('es-ES') : esc(v);
 const etiquetaEjemplo = '<span class="ejemplo">Datos de ejemplo</span>';
@@ -116,6 +116,12 @@ export const VISTAS = {
       ${p('tabla', 'Tablas CSV para Excel', 'sesiones.csv (una fila por partida) y medidas.csv (formato largo), con «;» y coma decimal.', 2)}${f}
       ${p('informe', 'Informe del paciente', 'informes\\&lt;paciente&gt;.html: evolución por juego y nivel con gráficas, sin internet.', 3)}
     </div></div>`;
+  },
+
+  // Lo que hace el cliente, paso a paso, con la animación de cada momento
+  ciclo(e){
+    const filas = (e.ciclo || []).map(([t, s, clip], i) => `<div class="paso-f" style="transition-delay:${i*130}ms"><span class="num-f">${i + 1}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div><code>${esc(clip)}</code></div>`).join('');
+    return `<div class="vista"><h4>Qué hace el cliente y con qué animación</h4><div class="flujo">${filas}</div></div>`;
   },
 
   privacidad(e){

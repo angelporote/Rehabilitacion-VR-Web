@@ -1,6 +1,6 @@
 # Licencia del contenido
 
-Los textos, datos e imágenes de esta web (carpetas `datos/` e `img/`, y los textos de los archivos `.html`) se publican bajo la licencia **Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)**.
+Los textos, datos, imágenes y modelos 3D de esta web (carpetas `datos/`, `img/` y `modelos/`, y los textos de los archivos `.html`) se publican bajo la licencia **Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)**.
 
 Puedes compartir y adaptar este contenido siempre que:
 

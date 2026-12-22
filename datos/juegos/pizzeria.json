@@ -1,0 +1,268 @@
+{
+  "_ayuda": "Contenido de la sala de la Pizzería (vr/juego.html?id=pizzeria). Un panel por objeto que se toca. El del cliente es el mismo en la Hamburguesería: está en clientes.json. Los números son inventados.",
+  "id": "pizzeria",
+  "nombre": "Pizzería",
+  "lema": "Masa, ingredientes y horno",
+  "color": "#4E9E5F",
+  "cinematica": "Llega un cliente",
+  "paneles": {
+    "plato": {
+      "etiqueta": "Cómo se juega",
+      "titulo": "Cómo se juega en la Pizzería",
+      "intro": "El cliente pide una pizza y el paciente reparte los ingredientes sobre la masa, la hornea y la entrega. Son tres pizzas por partida.",
+      "secciones": [
+        {
+          "titulo": "1. Elige el nivel",
+          "texto": "Cuantos más ingredientes hay delante, más hay que buscar y descartar.",
+          "tabla": [
+            [
+              "Nivel",
+              "Ingredientes en la mesa",
+              "Cuántos pide"
+            ],
+            [
+              "Fácil",
+              "4",
+              "2 o 3"
+            ],
+            [
+              "Normal",
+              "6",
+              "3 o 4"
+            ],
+            [
+              "Difícil",
+              "8",
+              "4 o 5, y la comanda se oculta"
+            ]
+          ],
+          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221335",
+          "pie": "Fácil, Normal o Difícil."
+        },
+        {
+          "titulo": "2. El cliente pide",
+          "texto": "Nombra los ingredientes uno a uno y salen en el bocadillo. En Fácil y Normal quedan apuntados en la comanda. En Difícil hay que recordarlos, y «Repetir» los dice otra vez.",
+          "imagen": "../img/vr/pizzeria/04-comanda.jpg?v=202612221335",
+          "pie": "La comanda: pepperoni y champiñón."
+        },
+        {
+          "titulo": "3. Los ingredientes, sobre la masa",
+          "texto": "Se cogen de sus bandejas y se sueltan encima. En todos los niveles están queso, pepperoni, champiñón y aceitunas. En Normal se suman pimiento y jamón, y en Difícil, maíz y albahaca.",
+          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221335",
+          "pie": "La masa y las cuatro bandejas de Fácil."
+        },
+        {
+          "titulo": "4. Al horno",
+          "texto": "El botón naranja «Hornear» mete la pizza en el horno de ladrillo y a los pocos segundos sale dorada.",
+          "imagen": "../img/vr/pizzeria/02-horno.jpg?v=202612221335",
+          "pie": "La pizza, dentro del horno."
+        },
+        {
+          "titulo": "5. Entregar",
+          "texto": "Con «Entregar» llega al cliente. Si falta o sobra algo, o si no se ha horneado, la devuelve y se empieza otra: «Falta hornear», «Sobra maíz»…",
+          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221335",
+          "pie": "«Horneada»: ya se puede entregar."
+        },
+        {
+          "titulo": "Qué trabaja",
+          "lista": [
+            "Memoria de trabajo: recordar la lista de ingredientes",
+            "Atención selectiva: coger solo lo que se ha pedido",
+            "Orden de los pasos: primero montar, luego hornear",
+            "Pinza y alcance"
+          ],
+          "imagen": "../img/vr/recetas.jpg?v=202612221335",
+          "pie": "La Pizzería está en el menú de recetas, junto a la Pasta y la Hamburguesería."
+        }
+      ]
+    },
+    "ingredientes": {
+      "etiqueta": "Qué datos se guardan",
+      "titulo": "Qué se guarda de cada partida",
+      "intro": "Cada pizza deja su registro: cuánto se tardó en empezar, cuánto en entregarla y qué falló. Los números de esta página son un ejemplo inventado.",
+      "secciones": [
+        {
+          "titulo": "Un archivo por partida",
+          "texto": "Al terminar las tres pizzas, las gafas guardan un JSON con el nivel, la duración y una frase de resumen. Si el paciente sale a medias, se guarda como abandonada.",
+          "vista": "json"
+        },
+        {
+          "titulo": "Las medidas comunes",
+          "texto": "Las mismas en todos los juegos. Aquí un acierto es una pizza bien entregada y un error, una que el cliente devuelve.",
+          "vista": "comunes"
+        },
+        {
+          "titulo": "Las medidas propias de la Pizzería",
+          "texto": "Separan por qué se falló: equivocarse de ingrediente (memoria o atención) o saltarse el horno (orden de los pasos).",
+          "vista": "propias"
+        },
+        {
+          "titulo": "Un registro por pedido",
+          "texto": "De cada pizza: la latencia (hasta la primera acción), la duración, los errores y las pistas.",
+          "vista": "pasos"
+        },
+        {
+          "titulo": "En CSV para Excel",
+          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por partida) y medidas.csv (una fila por medida), con separador «;» y coma decimal.",
+          "vista": "csv"
+        },
+        {
+          "titulo": "Cómo se evalúa",
+          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro de la misma receta y del mismo nivel, con al menos 3 sesiones. Se mide, no se castiga.",
+          "vista": "evolucion"
+        },
+        {
+          "titulo": "Dónde quedan",
+          "texto": "Del PC del centro no sale nada. Las sesiones se importan desde las gafas y se ven en el panel del terapeuta, en el informe del paciente o en Excel.",
+          "vista": "flujo"
+        },
+        {
+          "titulo": "Privacidad",
+          "texto": "Solo se guarda un código de paciente (de P-000 a P-999), nunca el nombre. Al abrir la app empieza en SinPaciente.",
+          "vista": "privacidad"
+        }
+      ],
+      "ejemplo": {
+        "formatVersion": 2,
+        "patient": "P-000",
+        "game": "Cocina",
+        "level": "Normal",
+        "levelIndex": 1,
+        "durationSeconds": 171,
+        "completed": true,
+        "endReason": "completada",
+        "summary": "Pizzería (6 ing.): 3/3 pedidos, 1 errores, 0 pistas",
+        "comunes": [
+          [
+            "aciertos",
+            3,
+            "",
+            "Pedidos entregados bien"
+          ],
+          [
+            "errores",
+            1,
+            "",
+            "Entregas que el cliente devuelve"
+          ],
+          [
+            "omisiones",
+            -1,
+            "",
+            "No se aplica en la cocina"
+          ],
+          [
+            "pistas",
+            0,
+            "",
+            "Veces que pidió repetir el pedido"
+          ],
+          [
+            "tiempo_reaccion_medio",
+            7.43,
+            "s",
+            "De que llega el pedido a la primera acción"
+          ]
+        ],
+        "derivadas": [
+          [
+            "precision",
+            75,
+            "%",
+            "aciertos / (aciertos + errores)"
+          ],
+          [
+            "aciertos_por_minuto",
+            1.05,
+            "/min",
+            "aciertos / minutos de juego"
+          ]
+        ],
+        "propias": [
+          [
+            "pedidos_completados",
+            3,
+            "",
+            "Pedidos entregados bien, de los tres"
+          ],
+          [
+            "errores_ingredientes",
+            1,
+            "",
+            "Entregas con un ingrediente de más o de menos"
+          ],
+          [
+            "errores_entrega",
+            1,
+            "",
+            "Todas las entregas rechazadas"
+          ],
+          [
+            "descartes_basura",
+            0,
+            "",
+            "Veces que lo tiró para empezar de nuevo"
+          ],
+          [
+            "tiempo_ejecucion_total",
+            155.6,
+            "s",
+            "Suma de los tres pedidos"
+          ],
+          [
+            "tiempo_ejecucion_medio",
+            51.9,
+            "s",
+            "Media por pedido"
+          ],
+          [
+            "ingredientes_nivel",
+            6,
+            "",
+            "Ingredientes que había en la mesa"
+          ],
+          [
+            "errores_horneado",
+            0,
+            "",
+            "Entregas sin pasar por el horno"
+          ]
+        ],
+        "pasos": [
+          [
+            "Pedido_1",
+            7.4,
+            49.8,
+            0
+          ],
+          [
+            "Pedido_2",
+            8.8,
+            61.3,
+            1
+          ],
+          [
+            "Pedido_3",
+            6.1,
+            44.5,
+            0
+          ]
+        ],
+        "pasosTitulo": "Un registro por pedido",
+        "pasosLeyenda": [
+          "Hasta la primera acción (s)",
+          "Hasta entregarlo bien (s)"
+        ],
+        "pasosDuracionTotal": true,
+        "evolucion": [
+          60,
+          60,
+          75,
+          75,
+          75
+        ]
+      }
+    },
+    "cliente": "clientes"
+  }
+}

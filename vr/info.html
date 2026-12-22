@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RehabilitaciónVR · Información en texto</title>
-<meta name="description" content="RehabilitaciónVR: juegos de rehabilitación en realidad virtual para las gafas Pico 4 Ultra, con el paciente sentado y controlados solo con las manos.">
+<meta name="description" content="RehabilitaciónVR: juegos de rehabilitación en realidad virtual para Pico 4 Ultra y Meta Quest 3, con el paciente sentado y controlados solo con las manos.">
 <!-- Versión en texto del proyecto VR (sin 3D). El contenido de las secciones sale de datos/vr.json (lo pinta js/vr/main.js) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/base.css?v=202612052042">
-<link rel="stylesheet" href="../css/vr.css?v=202612052042">
-<script type="module" src="../js/vr/main.js?v=202612052042"></script>
+<link rel="stylesheet" href="../css/base.css?v=202612221335">
+<link rel="stylesheet" href="../css/vr.css?v=202612221335">
+<script type="module" src="../js/vr/main.js?v=202612221335"></script>
 </head>
 <body class="pagina">
 
@@ -28,11 +28,11 @@
     <div class="cabecera-texto">
       <small>Realidad virtual · Rehabilitación</small>
       <h1>RehabilitaciónVR <span>Rehabilitar jugando, solo con las manos.</span></h1>
-      <p>Juegos de rehabilitación en realidad virtual para las gafas <strong>Pico 4 Ultra</strong>. El paciente juega sentado y sin mandos: las gafas siguen sus manos y cada partida deja un informe para el terapeuta.</p>
+      <p>Juegos de rehabilitación en realidad virtual para las gafas <strong>Pico 4 Ultra</strong> y <strong>Meta Quest 3</strong>. El paciente juega sentado y sin mandos: las gafas siguen sus manos y cada partida deja un informe para el terapeuta.</p>
       <ul class="chips" id="tecnologia" aria-label="Tecnología"></ul>
     </div>
     <figure class="marco">
-      <img src="../img/vr/lobby.jpg?v=202612052042" alt="Lobby dentro de las gafas: un tablero para elegir el juego" width="960" height="540">
+      <img src="../img/vr/lobby.jpg?v=202612221335" alt="Lobby dentro de las gafas: un tablero para elegir el juego" width="960" height="540">
       <figcaption>El Lobby: se elige el juego tocando su portada con el dedo.</figcaption>
     </figure>
   </section>
@@ -57,9 +57,18 @@
     <ul class="lista" id="medidas"></ul>
   </section>
 
+  <section class="bloque informe" aria-labelledby="t-panel">
+    <div>
+      <h2 id="t-panel">Panel del terapeuta</h2>
+      <p id="panelTexto"></p>
+    </div>
+    <ul class="lista" id="panelPuntos"></ul>
+  </section>
+
   <section class="bloque estado" aria-labelledby="t-estado">
     <h2 id="t-estado">Estado del proyecto</h2>
     <p id="estado"></p>
+    <ul class="creditos" id="creditos" aria-label="Créditos"></ul>
   </section>
 </main>
 

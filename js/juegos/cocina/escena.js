@@ -12,8 +12,8 @@
    - la cuchara: cómo se guardan los datos
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202612052042';
-import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612052042';
+import { mesh, basicGlow, gsap } from '../../nucleo/util.js?v=202612221335';
+import { U, MESA_Y, LIMITES, lit, texMadera, texTexto, crearSalaComun } from '../comun/sala.js?v=202612221335';
 
 const NARANJA = '#E8643C', AZUL = '#1F52A6';
 const OLLA = U(0, MESA_Y, 0.45), R_OLLA = 0.125, ALTO_OLLA = 0.16;
@@ -21,7 +21,7 @@ const PAQUETE = U(-0.20, MESA_Y, 0.38), CUCHARA = U(0.20, MESA_Y + 0.009, 0.38);
 const PAPEL = { w:0.26, h:0.36 };                                  // la receta (cuartilla)
 const RECETA = new THREE.Vector3(0, MESA_Y + 0.29, -0.74);         // centro de la receta en su atril, detrás de la olla
 
-const PASOS = ['Echa la pasta en la olla', 'Coge la cuchara de madera', 'Remueve unos segundos'];
+const PASOS = ['Echa la pasta en la olla', 'Echa el tomate', 'Coge la cuchara de madera', 'Remueve en círculos'];
 
 export function crear({ scene }){
   const { sala, obstaculos, silla } = crearSalaComun(scene, { texto:'COCINA', fondo:'#8C3A1E', borde:'#F2B33C', color:'#FFF6E6' });
@@ -82,6 +82,12 @@ export function crear({ scene }){
   /* ---------- Adornos de la encimera (Aesthetics.cs: tomate, sal) ---------- */
   const tomate = mesh(new THREE.SphereGeometry(0.035, 20, 14), lit(0xD8281C, 0.35), -0.46, MESA_Y + 0.032, -0.62, sala); tomate.scale.y = 0.85;
   mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.012, 6), lit(0x3E8A3A, 0.6), -0.46, MESA_Y + 0.066, -0.62, sala);
+  // El bote de tomate frito (paso 2 de la receta), a la izquierda del paquete
+  const bote = new THREE.Group(); bote.position.set(-0.335, MESA_Y, -0.42); sala.add(bote);
+  mesh(new THREE.LatheGeometry([[0, 0], [0.030, 0], [0.032, 0.006], [0.032, 0.10], [0.014, 0.128], [0.012, 0.14], [0, 0.14]].map(([a, b]) => new THREE.Vector2(a, b)), 28), lit(0xC9261F, 0.35), 0, 0, 0, bote);
+  mesh(new THREE.CylinderGeometry(0.0326, 0.0326, 0.045, 28, 1, true), lit(0xF6EFE2, 0.6), 0, 0.055, 0, bote);
+  mesh(new THREE.SphereGeometry(0.013, 16, 12), lit(0xD8281C, 0.5), 0, 0.056, 0.0265, bote).scale.z = 0.5;
+  mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.018, 20), lit(0xF6EFE2, 0.5), 0, 0.146, 0, bote);
   const sal = new THREE.Group(); sal.position.set(0.47, MESA_Y, -0.64); sala.add(sal);
   mesh(new THREE.CylinderGeometry(0.022, 0.025, 0.08, 20), new THREE.MeshStandardMaterial({ color:0xF1F4F7, roughness:0.15, transparent:true, opacity:0.75 }), 0, 0.04, 0, sal);
   mesh(new THREE.CylinderGeometry(0.023, 0.023, 0.018, 20), lit(0xB8BCC4, 0.3, 0.8), 0, 0.089, 0, sal);
@@ -98,10 +104,11 @@ export function crear({ scene }){
     g.fillStyle = 'rgba(160,120,80,.05)'; for(let i = 0; i < 400; i++) g.fillRect(Math.random()*W, Math.random()*H, 2, 2);
     g.fillStyle = NARANJA; g.fillRect(0, 0, W, 18);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    g.fillStyle = NARANJA; g.font = '700 34px Sora, system-ui, sans-serif'; g.fillText('RECETA · 3 PASOS', 70, 100);
+    g.fillStyle = NARANJA; g.font = '700 34px Sora, system-ui, sans-serif'; g.fillText('RECETA · 4 PASOS', 70, 100);
     g.fillStyle = '#3A2318'; g.font = '800 76px Sora, system-ui, sans-serif'; g.fillText('Macarrones', 70, 190); g.fillText('con tomate', 70, 272);
     g.strokeStyle = '#E3CDB0'; g.lineWidth = 3; g.beginPath(); g.moveTo(70, 312); g.lineTo(W - 70, 312); g.stroke();
     g.fillStyle = '#3A2318'; g.font = '700 42px Sora, system-ui, sans-serif'; g.fillText('Ingredientes', 70, 380);
+    g.fillStyle = '#6E4E36'; g.font = '500 32px Sora, system-ui, sans-serif'; g.fillText('y un bote de tomate', 372, 379);
     // Los dos ingredientes son los dos objetos que se tocan
     const ingr = [
       { y:410, t:'1 paquete de pasta', s:'Tócalo: cómo se juega', icono:(x, y) => { g.fillStyle = AZUL; g.beginPath(); g.roundRect(x - 26, y - 44, 52, 88, 6); g.fill(); g.fillStyle = '#F4CD3E'; g.fillRect(x - 17, y - 22, 34, 26); g.fillStyle = '#F3F1EA'; g.fillRect(x - 17, y + 12, 34, 14); } },
@@ -119,8 +126,8 @@ export function crear({ scene }){
     g.strokeStyle = 'rgba(120,90,60,.18)'; g.setLineDash([14, 12]); g.beginPath(); g.moveTo(0, H/2); g.lineTo(W, H/2); g.stroke(); g.setLineDash([]);
     g.fillStyle = '#3A2318'; g.font = '700 42px Sora, system-ui, sans-serif'; g.fillText('Preparación', 70, H/2 + 90);
     PASOS.forEach((p, i) => {
-      const y = H/2 + 150 + i*120;
-      g.fillStyle = NARANJA; g.beginPath(); g.arc(110, y + 18, 34, 0, 7); g.fill();
+      const y = H/2 + 140 + i*100;
+      g.fillStyle = NARANJA; g.beginPath(); g.arc(110, y + 18, 32, 0, 7); g.fill();
       g.fillStyle = '#FFFFFF'; g.font = '800 38px Sora, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(String(i + 1), 110, y + 32);
       g.textAlign = 'left'; g.fillStyle = '#3A2318'; g.font = '600 42px Sora, system-ui, sans-serif'; g.fillText(p, 170, y + 34);
     });

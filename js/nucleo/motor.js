@@ -7,7 +7,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { gamaBaja } from './util.js?v=202612052042';
+import { gamaBaja } from './util.js?v=202612221335';
 
 export function crearMotor(lienzo){
   const renderer = new THREE.WebGLRenderer({ canvas:lienzo, antialias:!gamaBaja, alpha:false, powerPreference:'high-performance' });
@@ -48,5 +48,13 @@ export function crearMotor(lienzo){
     composer.render();
   }
 
-  return { renderer, entorno, dibujar, redimensionar, vigilarRendimiento };
+  // Compila los materiales y sube las texturas antes de enseñar la escena, para que el primer movimiento no dé tirones
+  async function preparar(escena, camara){
+    try{
+      await Promise.race([renderer.compileAsync(escena, camara), new Promise(r => setTimeout(r, 2500))]);
+      escena.traverse(o => { if(o.isMesh || o.isSprite) [].concat(o.material).forEach(m => { m.map && renderer.initTexture(m.map); }); });
+    }catch(e){ console.warn(e); }
+  }
+
+  return { renderer, entorno, preparar, dibujar, redimensionar, vigilarRendimiento };
 }

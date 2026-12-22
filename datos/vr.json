@@ -1,5 +1,5 @@
 {
-  "_ayuda": "Contenido del proyecto VR. 'juegos' alimenta las tarjetas de la pantalla del Lobby (vr/) y la versión en texto (vr/info.html). 'lobby.huecos' es cuántas tarjetas tiene la pantalla (como en las gafas: 6, en filas de 3); los huecos sin juego salen como 'Próximamente' con candado. 'icono' es un dibujo de js/lobby/pantalla.js (olla, cartas, bolas, grapadora). Para añadir un juego, añade una entrada y su captura en img/vr/. 'sala': true = el juego tiene sala 3D propia (vr/juego.html?id=<id>, código en js/juegos/<id>/ y contenido en datos/juegos/<id>.json); los demás abren su ficha.",
+  "_ayuda": "Contenido del proyecto VR. 'juegos' alimenta las tarjetas de la pantalla del Lobby (vr/) y la versión en texto (vr/info.html). 'lobby.huecos' es cuántas tarjetas tiene la pantalla (como en las gafas: 6, en filas de 3); los huecos sin juego salen como 'Próximamente' con candado. 'icono' es un dibujo de js/lobby/pantalla.js (olla, cartas, bolas, grapadora, hamburguesa, pizza). Para añadir un juego, añade una entrada y su captura en img/vr/. 'recetas' en un juego = al tocarlo, la pantalla pasa a «Elige tu receta» con esas tarjetas (mismos campos que un juego). 'sala': true = el juego tiene sala 3D propia (vr/juego.html?id=<id>, código en js/juegos/<id>/ y contenido en datos/juegos/<id>.json); los demás abren su ficha.",
   "resumen": [
     {
       "titulo": "Paciente sentado",
@@ -7,7 +7,11 @@
     },
     {
       "titulo": "Manos y voz sin internet",
-      "texto": "Sin mandos: seguimiento de manos para agarrar, verter o tocar, voz offline (Vosk) y tutorial guiado con manos transparentes."
+      "texto": "Sin mandos: las gafas siguen las manos para agarrar, verter o tocar. La voz se reconoce dentro de las gafas con Vosk, sin internet."
+    },
+    {
+      "titulo": "Un vídeo para empezar",
+      "texto": "Quien no ha jugado nunca ve antes un vídeo corto con unas manos haciendo cada gesto. Ya lo tienen la Pasta, la Memoria, el Bingo y ¿Qué necesito?"
     },
     {
       "titulo": "Sin castigos y adaptado",
@@ -19,23 +23,57 @@
       "id": "cocina",
       "nombre": "Receta de Cocina",
       "lema": "Cocina paso a paso",
-      "imagen": "../img/vr/cocina.jpg?v=202612052042",
-      "texto": "El paciente sigue una receta real con vídeos en bucle y tutorial guiado paso a paso: coger el paquete, verter la pasta en la olla y remover.",
+      "imagen": "../img/vr/cocina.jpg?v=202612221335",
+      "texto": "Tres recetas. En la Pasta se sigue una receta paso a paso; en la Hamburguesería y la Pizzería llega un cliente, dice lo que quiere y hay que prepararlo y entregarlo.",
       "trabaja": [
         "Secuenciación y planificación",
-        "Movimientos funcionales de la vida diaria",
-        "Memoria de procedimiento"
+        "Memoria de trabajo: recordar un pedido",
+        "Movimientos funcionales de la vida diaria"
       ],
-      "niveles": "Fácil y Difícil",
+      "niveles": "según la receta",
       "color": "#E8643C",
       "icono": "olla",
-      "sala": true
+      "recetas": [
+        {
+          "id": "cocina",
+          "nombre": "Pasta",
+          "lema": "Macarrones con tomate",
+          "icono": "olla",
+          "color": "#E8643C",
+          "sala": true,
+          "imagen": "../img/vr/cocina/05-cuchara.jpg?v=202612221335",
+          "texto": "Echar la pasta y el tomate, coger la cuchara y remover, siguiendo la pantalla o de memoria.",
+          "niveles": "Fácil y Difícil"
+        },
+        {
+          "id": "hamburgueseria",
+          "nombre": "Hamburguesería",
+          "lema": "A la plancha y al gusto",
+          "icono": "hamburguesa",
+          "color": "#E8A13A",
+          "sala": true,
+          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221335",
+          "texto": "Asar la carne, montar la hamburguesa como la ha pedido el cliente y entregarla.",
+          "niveles": "Con ayuda y Sin ayuda"
+        },
+        {
+          "id": "pizzeria",
+          "nombre": "Pizzería",
+          "lema": "Masa, ingredientes y horno",
+          "icono": "pizza",
+          "color": "#4E9E5F",
+          "sala": true,
+          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221335",
+          "texto": "Repartir sobre la masa los ingredientes pedidos, hornear la pizza y entregarla.",
+          "niveles": "Fácil, Normal y Difícil"
+        }
+      ]
     },
     {
       "id": "memoria",
       "nombre": "Memoria de cartas",
       "lema": "Encuentra las parejas",
-      "imagen": "../img/vr/memoria.jpg?v=202612052042",
+      "imagen": "../img/vr/memoria.jpg?v=202612221335",
       "texto": "Un tablero inclinado de cartas boca abajo. Se dan la vuelta tocándolas y mide los errores reales de memoria frente a la exploración inevitable.",
       "trabaja": [
         "Memoria visual a corto plazo",
@@ -51,7 +89,7 @@
       "id": "bingo",
       "nombre": "Bingo",
       "lema": "Recuerda tu cartón y coge tus bolas",
-      "imagen": "../img/vr/bingo.jpg?v=202612052042",
+      "imagen": "../img/vr/bingo.jpg?v=202612221335",
       "texto": "El paciente memoriza su cartón, decide qué bola recoger o tirar a la papelera de descarte, y registra cuántas veces y segundos mira el cartón.",
       "trabaja": [
         "Memoria de trabajo",
@@ -67,7 +105,7 @@
       "id": "quenecesito",
       "nombre": "¿Qué necesito?",
       "lema": "Nombra el objeto y úsalo",
-      "imagen": "../img/vr/quenecesito.jpg?v=202612052042",
+      "imagen": "../img/vr/quenecesito.jpg?v=202612221335",
       "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la bandeja sobre la mesa y ejecuta su uso.",
       "trabaja": [
         "Evocación léxica y acceso al nombre",
@@ -85,27 +123,42 @@
     "medidas": [
       "Duración, nivel y motivo de fin",
       "Aciertos, omisiones, falsas alarmas y tiempo de reacción",
-      "Cocina: errores de secuencia y perseveraciones · Bingo: tiempo mirando el cartón",
-      "Memoria: errores reales de memoria frente a exploración · ¿Qué necesito?: evocación y ayudas"
+      "Pasta: errores de secuencia y perseveraciones · Hamburguesería y Pizzería: fallos de ingredientes, de cocción o de horno",
+      "Memoria: errores reales de memoria frente a exploración · Bingo: tiempo mirando el cartón · ¿Qué necesito?: evocación y ayudas"
     ],
     "privacidad": "Nunca se guarda el nombre del paciente, solo un código (P-000..P-999) activo en la sesión actual; al abrir empieza en SinPaciente y los niveles asignados por el terapeuta se guardan offline por código."
   },
   "tecnologia": [
     "Pico 4 Ultra",
+    "Meta Quest 3",
     "Unity 6",
     "URP",
-    "OpenXR + PICO SDK",
+    "OpenXR",
     "XR Interaction Toolkit 3.4",
     "XR Hands",
-    "Vosk (voz offline)",
-    "Tutorial guiado con manos"
+    "Vosk (voz sin internet)",
+    "Blender 5.3 (clientes)"
   ],
-  "estado": "Cuatro juegos completos con selector de paciente (P-000..P-999), asignación offline de niveles por terapeuta, tutorial contextual con manos activable por voz y exportación a CSV para Excel.",
+  "estado": "Cuatro juegos, uno de ellos con tres recetas, en un solo proyecto del que salen dos aplicaciones: una para Pico 4 Ultra y otra para Meta Quest 3. Las versiones actuales están compiladas y pendientes de probar en las gafas. Faltan los vídeos de tutorial de la Hamburguesería y la Pizzería.",
   "lobby": {
     "huecos": 6,
     "bloqueado": {
       "nombre": "Próximamente",
       "lema": "Nuevo juego"
     }
-  }
+  },
+  "panel": {
+    "texto": "Un programa en el ordenador del centro para el día a día: ver cómo va cada paciente, asignarle los niveles y pasar las sesiones de las gafas al PC. Los datos no salen de ese ordenador.",
+    "puntos": [
+      "Evolución por juego, con cada sesión y sus medidas explicadas",
+      "Niveles y vídeo de tutorial de cada paciente, por código",
+      "Instalar la app y descargar las sesiones de las gafas",
+      "Informe del paciente y tablas para Excel"
+    ]
+  },
+  "creditos": [
+    "Voz sin internet: Vosk, de Alpha Cephei (licencia Apache 2.0).",
+    "Voces de los clientes en el juego: ElevenLabs.",
+    "Primeros clientes de prueba, solo en las imágenes de «antes»: Quaternius (CC0)."
+  ]
 }

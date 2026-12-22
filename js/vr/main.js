@@ -2,7 +2,7 @@
    vr/main.js · Pinta la página del proyecto VR a partir de datos/vr.json
    Para cambiar textos o añadir un juego basta con editar el JSON.
    ========================================================= */
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612052042';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612221335';
 
 const $ = id => document.getElementById(id);
 
@@ -26,12 +26,21 @@ function pintar(d){
         <div class="trabaja"><b>Qué trabaja</b><ul>${j.trabaja.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
         <span class="niveles">Niveles: ${esc(j.niveles)}</span>
       </div>
+      ${j.recetas ? `<div class="recetas">${j.recetas.map(r => `
+        <div class="receta" style="--c:${esc(r.color)}">
+          <img src="${esc(r.imagen)}" alt="Captura de ${esc(r.nombre)}" loading="lazy" width="1200" height="675">
+          <h4>${esc(r.nombre)}</h4><p>${esc(r.texto)}</p>
+          <span class="niveles">${esc(r.niveles)}</span>${r.sala ? `<a href="juego.html?id=${esc(r.id)}">Ver su sala en 3D</a>` : ''}
+        </div>`).join('')}</div>` : ''}
     </article>`).join('');
 
   $('informeTexto').textContent = d.informe.texto;
   $('privacidad').textContent = d.informe.privacidad;
   $('medidas').innerHTML = d.informe.medidas.map(m => `<li>${esc(m)}</li>`).join('');
+  $('panelTexto').textContent = d.panel.texto;
+  $('panelPuntos').innerHTML = d.panel.puntos.map(p => `<li>${esc(p)}</li>`).join('');
   $('estado').textContent = d.estado;
+  $('creditos').innerHTML = d.creditos.map(c => `<li>${esc(c)}</li>`).join('');
 }
 
 cargarJSON('../datos/vr.json').then(pintar).catch(err => {

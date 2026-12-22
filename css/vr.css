@@ -25,7 +25,7 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(1.5rem,4.5vw,3.5rem)}
 .bloque h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.03em;margin:0 0 1.2rem;line-height:1.1}
 .intro{color:var(--dim);margin:-.4rem 0 1.6rem;max-width:60ch}
 .rejilla{display:grid;gap:1.1rem}
-.rejilla.tres{grid-template-columns:repeat(3,1fr)}
+.rejilla.tres{grid-template-columns:repeat(auto-fit,minmax(235px,1fr))}
 .tarjeta{border:1px solid var(--edge);background:var(--panel);border-radius:18px;padding:1.5rem 1.6rem}
 .tarjeta .num{display:inline-block;font-size:.78rem;font-weight:600;color:var(--bio);margin-bottom:.6rem}
 .tarjeta h3{margin:0 0 .45rem;font-size:1.15rem;letter-spacing:-.01em}
@@ -46,6 +46,15 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(1.5rem,4.5vw,3.5rem)}
 .trabaja li::before,.lista li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--bio)}
 .niveles{display:inline-block;font-size:.78rem;color:var(--dim);border:1px solid var(--edge);border-radius:99px;padding:.25rem .75rem}
 
+/* Recetas de un juego: tres fichas debajo de su tarjeta */
+.recetas{grid-column:1/-1;order:3;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.receta{border:1px solid var(--edge);border-top:3px solid var(--c);border-radius:16px;padding:.8rem .8rem 1rem;background:rgba(255,255,255,.03)}
+.juego .receta img{order:0;border-radius:10px;aspect-ratio:16/9;object-fit:cover}
+.receta h4{margin:.8rem 0 .3rem;font-size:1.05rem}
+.receta p{font-size:.88rem;margin:0 0 .7rem}
+.receta a{display:inline-block;margin-left:.5rem;font-size:.82rem;color:var(--bio)}
+.creditos{list-style:none;margin:1.4rem 0 0;padding:0;font-size:.82rem;color:var(--dim)}
+
 /* Informe y estado */
 .informe{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start}
 .informe p{color:#E5D8C8;margin:0 0 1rem;max-width:52ch}
@@ -55,9 +64,10 @@ main{max-width:1180px;margin:0 auto;padding:0 clamp(1.5rem,4.5vw,3.5rem)}
 
 .pie{max-width:1180px;margin:0 auto;padding:2rem clamp(1.5rem,4.5vw,3.5rem) 3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--edge)}
 
+@media (min-width:861px) and (max-width:1090px){ .rejilla.tres{grid-template-columns:1fr 1fr} }   /* cuatro fichas: 2 y 2, no 3 y 1 */
 @media (max-width:860px){
   .cabecera,.juego,.informe{grid-template-columns:1fr}
   .juego:nth-child(even) img{order:0}
-  .rejilla.tres{grid-template-columns:1fr}
+  .rejilla.tres,.recetas{grid-template-columns:1fr}
 }
 @media (max-width:480px){ body.pagina .pill{display:none} }

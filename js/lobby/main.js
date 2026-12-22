@@ -3,17 +3,20 @@
    Dos modos:
    - "pantalla": vista sentada frente a la pantalla "Elige un juego"
    - "libre":    primera persona por la habitación (WASD/flechas + ratón)
+   La Receta de Cocina tiene varias recetas: al tocarla, la pantalla pasa a
+   "Elige tu receta" y cada receta lleva a su sala.
    R vuelve siempre a la pantalla. El indicador de la esquina muestra
    el modo, los controles y un plano con la posición.
    ========================================================= */
 import * as THREE from 'three';
-import { crearMotor } from '../nucleo/motor.js?v=202612052042';
-import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612052042';
-import { cargarJSON, esc } from '../nucleo/datos.js?v=202612052042';
-import { crearSala, LIMITES, MESA } from './sala.js?v=202612052042';
-import { crearPantalla } from './pantalla.js?v=202612052042';
-import { crearJugador } from '../nucleo/jugador.js?v=202612052042';
-import { crearPlano } from '../nucleo/plano.js?v=202612052042';
+import { crearMotor } from '../nucleo/motor.js?v=202612221335';
+import { gsap, D, reduceMotion } from '../nucleo/util.js?v=202612221335';
+import { cargarJSON, esc } from '../nucleo/datos.js?v=202612221335';
+import { crearSala, LIMITES, MESA } from './sala.js?v=202612221335';
+import { crearPantalla } from './pantalla.js?v=202612221335';
+import { crearJugador } from '../nucleo/jugador.js?v=202612221335';
+import { crearPlano } from '../nucleo/plano.js?v=202612221335';
+import { SALAS } from '../juegos/index.js?v=202612221335';
 
 const $ = id => document.getElementById(id);
 const lienzo = $('scene');
@@ -113,7 +116,42 @@ function tarjetaBajo(nx, ny){
   return hit && hit.distance < 3.5 ? pantalla.tarjetaEn(hit.uv) : -1;   // en modo libre hay que acercarse
 }
 let resaltada = -1;
-function resaltar(i){ if(i !== resaltada){ resaltada = i; pantalla.pintar(i); } }
+function resaltar(i){
+  if(i === resaltada || pantalla.cambiando) return;
+  resaltada = i; pantalla.pintar(i);
+  const j = pantalla.tarjetas[i]?.juego; if(j && j.sala) precargar(j.id);
+}
+// La sala de la tarjeta señalada se va descargando: al tocarla, entra antes
+const precargadas = new Set();
+function precargar(id){
+  if(precargadas.has(id) || !SALAS[id]) return;
+  precargadas.add(id); SALAS[id]().catch(() => {}); fetch(`../datos/juegos/${id}.json`).catch(() => {});
+}
+
+/* ---------- Juegos ⇄ recetas ---------- */
+let enRecetas = null;                   // el juego cuyas recetas se están viendo
+function verRecetas(j, id){
+  enRecetas = j; resaltada = -1;
+  pantalla.verRecetas(j, D(0.5)); cambiarBotones(id || j.recetas[0].id);
+}
+function verJuegos(){
+  if(!enRecetas) return;
+  const id = enRecetas.id; enRecetas = null; resaltada = -1;
+  pantalla.verJuegos(D(0.5)); cambiarBotones(id);
+}
+// Los botones del teclado son los de la página que se ve, con el foco en su tarjeta cuando termina el cambio
+function cambiarBotones(id){
+  $('tarjetasTeclado').innerHTML = ''; montarBotonesTarjeta(); pintarIndicador();
+  $('salirTexto').textContent = enRecetas ? 'Volver a los juegos' : 'Quitarse las gafas';
+  gsap.delayedCall(D(0.52), () => { if(modo === 'pantalla' && !cuerpo.dataset.saliendo) botonesTarjeta[pantalla.tarjetas.findIndex(t => t.juego && t.juego.id === id)]?.focus({ preventScroll:true }); });
+}
+function tocarTarjeta(i){
+  if(pantalla.cambiando) return;
+  const t = pantalla.tarjetas[i]; if(!t) return;
+  if(t.volver) verJuegos();
+  else if(t.juego.recetas) verRecetas(t.juego);
+  else abrirFicha(t.juego);
+}
 
 lienzo.addEventListener('pointermove', e => {
   if(modo === 'libre'){
@@ -132,11 +170,11 @@ lienzo.addEventListener('click', e => {
   const movido = pulsado ? Math.hypot(e.clientX - pulsado.x, e.clientY - pulsado.y) : 0;
   if(modo === 'pantalla'){
     const i = tarjetaBajo(e.clientX/innerWidth*2 - 1, -(e.clientY/innerHeight)*2 + 1);
-    if(i >= 0) abrirFicha(pantalla.tarjetas[i].juego);
+    if(i >= 0) tocarTarjeta(i);
   } else if(modo === 'libre'){
     if(!capturado() && puedeCapturar && movido < 6){ pedirRaton(); return; }       // volver a capturar el ratón
     const i = capturado() ? tarjetaBajo(0, 0) : tarjetaBajo(e.clientX/innerWidth*2 - 1, -(e.clientY/innerHeight)*2 + 1);
-    if(i >= 0 && movido < 6){ tocar(); abrirFicha(pantalla.tarjetas[i].juego); }
+    if(i >= 0 && movido < 6){ tocar(); tocarTarjeta(i); }
   }
 });
 function tocar(){ const m = $('mano'); m.classList.remove('toca'); void m.offsetWidth; m.classList.add('toca'); }
@@ -172,7 +210,10 @@ function irASala(j){
   const ir = () => { location.href = `juego.html?id=${encodeURIComponent(j.id)}`; };
   if(reduceMotion){ ir(); return; }
   setTimeout(ir, 1500);
-  gsap.to('.fundido-negro', { autoAlpha:1, duration:0.5, onComplete:ir });
+  // Nos acercamos a la pantalla mientras se funde: se entra en el juego, no se cambia de página
+  if(modo === 'pantalla'){ const p = camera.position.clone().lerp(centroPantalla, 0.45); gsap.to(camera.position, { x:p.x, y:p.y, z:p.z, duration:0.6, ease:'power2.in' }); }
+  gsap.to('.lobby-ui > *', { autoAlpha:0, duration:0.25 });
+  gsap.to('.fundido-negro', { autoAlpha:1, duration:0.45, delay:0.12, ease:'power1.in', onComplete:ir });
 }
 
 /* ---------- Teclado y botones ---------- */
@@ -181,7 +222,7 @@ addEventListener('keydown', e => {
   const enFicha = ficha.classList.contains('open');
   if(e.code === 'Escape' && enFicha){ cerrarFicha(); return; }
   // Esc: quitarse las gafas y volver a la portada (con el ratón capturado, el primer Esc solo lo suelta: lo hace el navegador)
-  if(e.code === 'Escape' && !enFicha){ quitarseGafas(); return; }
+  if(e.code === 'Escape' && !enFicha){ enRecetas ? verJuegos() : quitarseGafas(); return; }
   if(enFicha) return;                                                    // con la ficha abierta, el teclado es para ella
   if(e.code === 'KeyR'){ volverPantalla(); return; }
   if(modo === 'pantalla'){
@@ -191,6 +232,7 @@ addEventListener('keydown', e => {
     if(mov !== undefined){
       e.preventDefault();
       const disponibles = botonesTarjeta.filter(Boolean);
+      if(enRecetas && Math.abs(mov) === 3){ (mov > 0 ? disponibles[disponibles.length - 1] : disponibles[0]).focus(); return; }     // abajo está «Juegos»
       const actual = botonesTarjeta.indexOf(document.activeElement);
       if(actual < 0){ disponibles[0] && disponibles[0].focus(); return; }   // la primera vez, a la primera tarjeta
       let i = actual + mov;
@@ -201,7 +243,7 @@ addEventListener('keydown', e => {
     e.preventDefault();
     const i = tarjetaBajo(0, 0);
     tocar();
-    if(i >= 0) abrirFicha(pantalla.tarjetas[i].juego);
+    if(i >= 0) tocarTarjeta(i);
   }
 });
 
@@ -210,13 +252,13 @@ let botonesTarjeta = [];
 function montarBotonesTarjeta(){
   const nav = $('tarjetasTeclado');
   botonesTarjeta = pantalla.tarjetas.map((t, i) => {
-    if(!t.juego) return null;
+    if(!t.juego && !t.volver) return null;
     const b = document.createElement('button');
     b.className = 'solo-lector';
-    b.textContent = `${t.juego.nombre}: ${t.juego.lema}`;
+    b.textContent = t.volver ? `Volver a ${t.volver}` : `${t.juego.nombre}: ${t.juego.lema}`;
     b.addEventListener('focus', () => { if(modo === 'pantalla') resaltar(i); });
     b.addEventListener('blur', () => { if(modo === 'pantalla') resaltar(-1); });
-    b.addEventListener('click', () => { if(modo === 'pantalla') abrirFicha(t.juego); });
+    b.addEventListener('click', () => { if(modo === 'pantalla') tocarTarjeta(i); });
     nav.appendChild(b);
     return b;
   });
@@ -229,8 +271,8 @@ function pintarIndicador(){
   const libre = modo === 'libre';
   $('indModo').textContent = libre ? 'Modo libre' : modo === 'viaje' ? '…' : 'Modo pantalla';
   $('indAyuda').innerHTML = libre
-    ? `<li><kbd>W A S D</kbd> o <kbd>↑↓</kbd> moverte</li><li><kbd>Ratón</kbd>, <kbd>←→</kbd> o <kbd>Q E</kbd> mirar</li><li><kbd>Clic</kbd> o <kbd>Enter</kbd> tocar la pantalla</li><li><kbd>R</kbd> volver a la pantalla</li><li><kbd>Esc</kbd> ${capturado() ? 'soltar el ratón' : 'quitarse las gafas'}</li>`
-    : `<li><kbd>Clic</kbd> en un juego, o <kbd>←↑↓→</kbd> y <kbd>Enter</kbd></li><li><kbd>L</kbd> moverte libremente</li><li><kbd>Esc</kbd> quitarse las gafas</li>`;
+    ? `<li><kbd>W A S D</kbd> o <kbd>↑↓</kbd> moverte</li><li><kbd>Ratón</kbd>, <kbd>←→</kbd> o <kbd>Q E</kbd> mirar</li><li><kbd>Clic</kbd> o <kbd>Enter</kbd> tocar la pantalla</li><li><kbd>R</kbd> volver a la pantalla</li><li><kbd>Esc</kbd> ${capturado() ? 'soltar el ratón' : enRecetas ? 'volver a los juegos' : 'quitarse las gafas'}</li>`
+    : `<li><kbd>Clic</kbd> en ${enRecetas ? 'una receta' : 'un juego'}, o <kbd>←↑↓→</kbd> y <kbd>Enter</kbd></li><li><kbd>L</kbd> moverte libremente</li><li><kbd>Esc</kbd> ${enRecetas ? 'volver a los juegos' : 'quitarse las gafas'}</li>`;
 }
 // Plano: la habitación desde arriba, con la pantalla en verde
 const pintarPlano = crearPlano($('plano'), LIMITES, obstaculos, (g, X, Z, k) => {
@@ -281,14 +323,14 @@ function quitarseGafas(e){
     .fromTo($('visor'), { autoAlpha:1, '--r':'80vmax' }, { '--r':'0vmax', duration:0.9, ease:'power2.in' }, 0.1)
     .to({}, { duration:0.15 });
 }
-$('salir').addEventListener('click', quitarseGafas);
+$('salir').addEventListener('click', e => { if(enRecetas){ e.preventDefault(); verJuegos(); } else quitarseGafas(e); });
 
 /* ---------- Arranque ---------- */
+let desde = '';                         // de qué juego volvemos
 // Seleccionada de inicio la primera tarjeta (Enter ya la abre), cuando la interfaz ya se ve
 function seleccionarInicio(){
   if(document.activeElement !== document.body || modo !== 'pantalla') return;
   // Si volvemos de la sala de un juego, queda seleccionada su tarjeta
-  let desde = ''; try{ desde = sessionStorage.getItem('rvr-desde-juego') || ''; sessionStorage.removeItem('rvr-desde-juego'); }catch{}
   const i = pantalla.tarjetas.findIndex(t => t.juego && t.juego.id === desde);
   const boton = botonesTarjeta[i] || botonesTarjeta.find(Boolean); boton && boton.focus({ preventScroll:true });
 }
@@ -298,17 +340,24 @@ function seleccionarInicio(){
     const datos = await cargarJSON('../datos/vr.json');
     juegos = datos.juegos; opcionesLobby = datos.lobby || {};
     montarPantalla();
+    // Si volvemos de una receta, la pantalla sigue en las recetas
+    try{ desde = sessionStorage.getItem('rvr-desde-juego') || ''; sessionStorage.removeItem('rvr-desde-juego'); }catch{}
+    const con = juegos.find(j => j.recetas && j.recetas.some(r => r.id === desde));
+    if(con){ enRecetas = con; pantalla.verRecetas(con, 0); $('salirTexto').textContent = 'Volver a los juegos'; }
     montarBotonesTarjeta();
     redimensionar();
     ponerModo('pantalla');
+    await motor.preparar(scene, camera);
     motor.renderer.setAnimationLoop(bucle);
     $('loader').classList.add('done');
     // Moverse libremente necesita teclado: en pantallas táctiles sin ratón no se ofrece
     if(matchMedia('(hover: none) and (pointer: coarse)').matches) cuerpo.classList.add('tactil');
     gsap.from('.lobby-ui > *', { autoAlpha:0, y:12, duration:D(0.6), stagger:0.08, delay:D(0.2), onComplete:seleccionarInicio });
     abrirVisor();
+    gsap.to('.fundido-negro', { autoAlpha:0, duration:D(0.6), onComplete:() => document.documentElement.classList.remove('fundido') });
   }catch(err){
     console.error(err);
+    document.documentElement.classList.remove('fundido', 'cinematica');
     $('loader').innerHTML = 'No se pudo cargar el Lobby. <a href="info.html">Ver la información en texto</a>';
   }
 })();

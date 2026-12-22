@@ -43,7 +43,7 @@ Copia el patrón de `vr/info.html`: un HTML, un `js/<pagina>/main.js` que pinte 
 
 ## Un juego nuevo en el Lobby
 
-Añade una entrada a `juegos` en `datos/vr.json` y su captura en `img/vr/` (960 × 540, JPG). Sale a la vez como tarjeta en la pantalla del Lobby y en la versión en texto. `icono` es uno de los dibujos de `ICONOS` en `js/lobby/pantalla.js` (`olla`, `cartas`, `bolas`); para uno nuevo, añade allí una función que lo dibuje:
+Añade una entrada a `juegos` en `datos/vr.json` y su captura en `img/vr/` (960 × 540, JPG). Sale a la vez como tarjeta en la pantalla del Lobby y en la versión en texto. `icono` es uno de los dibujos de `ICONOS` en `js/lobby/pantalla.js` (`olla`, `cartas`, `bolas`, `grapadora`, `hamburguesa`, `pizza`); para uno nuevo, añade allí una función que lo dibuje:
 
 ```json
 {
@@ -59,17 +59,19 @@ Añade una entrada a `juegos` en `datos/vr.json` y su captura en `img/vr/` (960 
 }
 ```
 
+Si el juego tiene varias versiones (como la Cocina), añádele `recetas`: una lista con los mismos campos. Al tocarlo se elige entre ellas, y cada una puede tener su sala.
+
 ## La sala 3D de un juego
 
 Un juego puede tener su propia sala (como el Bingo): al tocar su tarjeta en el Lobby se entra en `vr/juego.html?id=<id>` en vez de abrir la ficha. Pasos:
 
-1. **La sala**: crea `js/juegos/<id>/escena.js` con una función `crear({ scene })` que devuelva:
-   - `limites` y `obstaculos` (para caminar con colisiones), `silla` (se oculta sentado), `vistaMesa()` (`{ pos, mira }`) e `inicioLibre` (`{ x, z, mira }`);
-   - `tocables`: los objetos que se tocan, cada uno con `id` (el del panel), `nombre`, `objeto`, `estilo` (`"desplegar"` o `"acercar"`), `ancla()` (dónde va su etiqueta) y `resaltar(on, gsap)`;
+1. **La sala**: crea `js/juegos/<id>/escena.js` con una función `crear({ scene })` (puede ser `async`, si carga modelos) que devuelva:
+   - `limites` y `obstaculos` (para caminar con colisiones), `silla` (se oculta sentado), `vistaMesa()` (`{ pos, mira }` y, si hace falta, `fov`) e `inicioLibre` (`{ x, z, mira }`);
+   - `tocables`: los objetos que se tocan, cada uno con `id` (el del panel), `nombre`, `objeto`, `estilo` (`"desplegar"` o `"acercar"`), `ancla()` (dónde va su etiqueta) y `resaltar(on, gsap)`. Si el objeto no debe moverse (un cliente), pon `vista()` (`{ pos, mira, fov }`) y es la cámara la que se acerca;
    - `cinematica(tl, cam)` (rellena una línea de tiempo de GSAP moviendo `cam.pos`, `cam.mira` y `cam.fov`), `finCinematica()`, `animar(t, dt, camera)` y `dibujarPlano(g, X, Z, k)`.
    Copia `js/juegos/bingo/escena.js` como punto de partida: usa las medidas de la escena de Unity.
 2. **Regístrala** en `js/juegos/index.js`.
-3. **Los textos**: `datos/juegos/<id>.json`, con un panel por objeto en `paneles`. Cada sección tiene `titulo`, `texto` (y si quieres `lista` o `tabla`) y, para la derecha, una `imagen` (capturas en `img/vr/<id>/`) o una `vista` de `js/juego/vistas.js` (`json`, `comunes`, `propias`, `pasos`, `evolucion`, `flujo`, `privacidad`), que se dibujan con los datos de `ejemplo`.
+3. **Los textos**: `datos/juegos/<id>.json`, con un panel por objeto en `paneles`. Cada sección tiene `titulo`, `texto` (y si quieres `lista` o `tabla`) y, para la derecha, una `imagen` (capturas en `img/vr/<id>/`) o una `vista` de `js/juego/vistas.js` (`json`, `comunes`, `propias`, `pasos`, `csv`, `evolucion`, `flujo`, `privacidad`, `ciclo`), que se dibujan con los datos de `ejemplo`.
 4. **Actívala** con `"sala": true` en su entrada de `datos/vr.json`.
 
 Los datos de las vistas son siempre de ejemplo: nunca de pacientes reales.

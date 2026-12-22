@@ -1,0 +1,105 @@
+{
+  "_ayuda": "El panel del cliente, compartido por la Hamburguesería y la Pizzería (sus JSON lo piden con \"cliente\": \"clientes\"). 'ejemplo.ciclo' lo dibuja la vista 'ciclo' de js/juego/vistas.js.",
+  "etiqueta": "Cómo se hizo y cómo actúa",
+  "titulo": "Los clientes: hechos en Blender",
+  "intro": "Cuatro personajes propios, dos de unos 30 años y dos de unos 65, modelados en Blender para este proyecto. El que tienes delante es uno de ellos, con las mismas animaciones que en el juego y la malla aligerada para la web.",
+  "secciones": [
+    {
+      "titulo": "Por qué hacerlos desde cero",
+      "texto": "Los primeros clientes eran modelos libres de Quaternius. Servían para probar, pero eran serios y realistas. Se cambiaron por otros más amables, con la cabeza grande y pocos rasgos, porque la cara es lo que el paciente mira y tiene que leerse bien a un metro.",
+      "imagen": "../img/vr/clientes/antes-ahora.jpg?v=202612221335",
+      "pie": "Arriba, los de Quaternius (licencia CC0). Abajo, los propios."
+    },
+    {
+      "titulo": "De la malla al personaje",
+      "texto": "Cada cliente se construye con programas de Python dentro de Blender: así un cambio se repite igual en los cuatro.",
+      "lista": [
+        "Una sola malla cerrada, sin capas de ropa: nada asoma ni se atraviesa al moverse",
+        "Un esqueleto que mueve la malla",
+        "Colores lisos, sin texturas: pesan poco en las gafas"
+      ],
+      "imagen": "../img/vr/clientes/proceso.jpg?v=202612221335",
+      "pie": "El mismo cliente en tres momentos."
+    },
+    {
+      "titulo": "Cada detalle tiene su motivo",
+      "texto": "Cada personaje tiene una ficha que dice por qué lleva cada cosa. Por ejemplo:",
+      "tabla": [
+        [
+          "Detalle",
+          "Motivo"
+        ],
+        [
+          "Gafas redondas y pelo canoso",
+          "Dicen «65 años» de un vistazo."
+        ],
+        [
+          "Jersey mostaza",
+          "Un color que no lleva ningún otro cliente."
+        ],
+        [
+          "Manos de mitón con pulgar",
+          "Gestos claros, sin dedos finos que fallen."
+        ],
+        [
+          "Cejas bien visibles",
+          "Refuerzan el enfado y la alegría."
+        ]
+      ],
+      "imagen": "../img/vr/clientes/en-unity.jpg?v=202612221335",
+      "pie": "Los cuatro, ya en Unity."
+    },
+    {
+      "titulo": "Las caras",
+      "texto": "La boca y las cejas tienen tres formas guardadas: sonrisa, ceño y boca abierta. Mezclándolas salen todas las expresiones.",
+      "imagen": "../img/vr/clientes/expresiones.jpg?v=202612221335",
+      "pie": "Neutra, contento, impaciente y hablando."
+    },
+    {
+      "titulo": "Cómo actúa en el juego",
+      "texto": "El primero sale al azar y luego se van turnando los cuatro. Entra por la izquierda, se para en el mostrador y saluda. Lo que hace después depende de lo que se le entregue.",
+      "vista": "ciclo"
+    },
+    {
+      "titulo": "Cómo habla",
+      "texto": "En el juego, la boca se abre más o menos según el volumen de la voz, y la cabeza asiente un poco. Las voces están creadas con ElevenLabs. En esta web los clientes no tienen sonido: hablan con el bocadillo.",
+      "imagen": "../img/vr/clientes/expresiones.jpg?v=202612221335",
+      "pie": "La última columna es la cara al hablar."
+    },
+    {
+      "titulo": "Comprobado antes de llegar a Unity",
+      "texto": "Un programa revisa la malla en cada animación. En las cinco (caminar, esperar, pedir, contento e impaciente) no hay bordes abiertos ni partes que se atraviesen.",
+      "imagen": "../img/vr/clientes/en-unity.jpg?v=202612221335",
+      "pie": "La captura de comprobación en Unity."
+    }
+  ],
+  "ejemplo": {
+    "ciclo": [
+      [
+        "Llega",
+        "Camina hasta el mostrador",
+        "Caminar"
+      ],
+      [
+        "Saluda y pide",
+        "Nombra cada ingrediente y sale en el bocadillo",
+        "Pedir"
+      ],
+      [
+        "Espera",
+        "Mira cómo se prepara, sin meter prisa",
+        "Esperar"
+      ],
+      [
+        "Está bien",
+        "Sonríe, da las gracias y se va; entra el siguiente",
+        "Contento"
+      ],
+      [
+        "No está bien",
+        "Frunce el ceño, lo dice y vuelve a esperar",
+        "Impaciente"
+      ]
+    ]
+  }
+}

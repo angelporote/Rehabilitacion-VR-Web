@@ -57,7 +57,7 @@ js/vr/main.js ─────> js/nucleo/datos.js        (versión en texto, sin
 
 Es lo que se ve al entrar en las gafas. Tiene dos modos (atributo `data-modo` del `<body>`):
 
-- **pantalla**: vista sentada frente al monitor "Elige un juego", con 6 tarjetas en filas de 3 como en las gafas (los huecos sin juego salen como "Próximamente" con candado). Al tocar una tarjeta se entra en la sala del juego si la tiene (`"sala": true`) o, si no, se abre su ficha (provisional).
+- **pantalla**: vista sentada frente al monitor "Elige un juego", con 6 tarjetas en filas de 3 como en las gafas (los huecos sin juego salen como "Próximamente" con candado). Un juego con `recetas` (la Cocina) no entra: la pantalla se desliza a «Elige tu receta», con una tarjeta por receta y el botón «‹ Juegos» (o `Esc`) para volver. Al tocar una tarjeta se entra en la sala del juego si la tiene (`"sala": true`) o, si no, se abre su ficha (provisional).
 - **libre**: primera persona. Se entra con el botón "Muévete libremente por la lobby" o la tecla **L**, que captura el ratón (pointer lock). W/S o ↑/↓ para avanzar y retroceder, A/D de lado, ←/→ o Q/E para girar, ratón para mirar, clic o Enter para tocar la pantalla donde apunta la mano (a menos de 3,5 m), **R** para volver a la pantalla, Esc para soltar el ratón. Si el navegador no deja capturar el ratón, se mira arrastrando.
 
 | Archivo | Qué hace |
@@ -70,9 +70,9 @@ En pantallas táctiles sin ratón no se ofrece el modo libre.
 
 ### Sala de un juego (`vr/juego.html?id=<juego>` + `js/juego/` + `js/juegos/<id>/`)
 
-La sala 3D de cada juego: **Bingo**, **Memoria**, **Cocina** y **¿Qué necesito?**, copiadas de sus escenas de Unity (mismas medidas). La habitación, la mesa y la silla son comunes (`js/juegos/comun/sala.js`, como `GameRoomBuilder` en Unity). Se entra desde su tarjeta del Lobby con un fundido a negro. Modos (`data-modo` del `<body>`):
+La sala 3D de cada juego: **Bingo**, **Memoria**, **Pasta** (`cocina`), **Hamburguesería**, **Pizzería** y **¿Qué necesito?**, copiadas de sus escenas de Unity (mismas medidas). La habitación, la mesa y la silla son comunes (`js/juegos/comun/sala.js`, como `GameRoomBuilder` en Unity). Se entra desde su tarjeta del Lobby con un fundido a negro. Modos (`data-modo` del `<body>`):
 
-- **cine**: cinemática con la mirada fija, sentado a la mesa. En el Bingo, el bombo acelera, suelta la bola 18, la cámara la sigue por la rampa hasta la bandeja y se abre a la mesa entera. En Memoria, la mirada va a una carta, se da la vuelta (un plátano), luego a otra (otro plátano) y las dos quedan en verde: pareja. En la Cocina, la receta sale doblada de la mesa, se pone en su atril, se despliega y señala sus dos «ingredientes»: el paquete de pasta y la cuchara. En ¿Qué necesito?, se pide juntar unos papeles: el paciente dice «lápiz» (escribe sobre la hoja y suena música de error porque siguen sueltos) y luego «grapadora» (grapa los papeles y la deja junto a ellos). `Enter` (o clic) la salta y `Esc` vuelve al Lobby.
+- **cine**: cinemática con la mirada fija, sentado a la mesa. En el Bingo, el bombo acelera, suelta la bola 18, la cámara la sigue por la rampa hasta la bandeja y se abre a la mesa entera. En Memoria, la mirada va a una carta, se da la vuelta (un plátano), luego a otra (otro plátano) y las dos quedan en verde: pareja. En la Cocina, la receta sale doblada de la mesa, se pone en su atril, se despliega y señala sus dos «ingredientes»: el paquete de pasta y la cuchara. En ¿Qué necesito?, se pide juntar unos papeles: el paciente dice «lápiz» (escribe sobre la hoja y suena música de error porque siguen sueltos) y luego «grapadora» (grapa los papeles y la deja junto a ellos). En la Hamburguesería y la Pizzería entra un cliente, pide con un bocadillo, se prepara su plato (plancha o horno) y lo celebra. `Enter` (o clic) la salta y `Esc` vuelve al Lobby.
 - **mesa**: sentado. Cada objeto que se toca lleva una etiqueta encima (también es su botón de teclado). `L` pasa a moverse libremente.
 - **libre**: primera persona como en el Lobby; se toca lo que hay en el centro de la vista a menos de 2,5 m. `R` vuelve a la mesa.
 - **panel**: el objeto se acerca a la cámara y se abre su panel (90 % de la pantalla): el texto baja a la izquierda por secciones y la derecha muestra la captura o el dibujo de la sección que se lee (incluyendo las vistas JSON, medidas, evolución, flujo a `Datos_Pacientes`, privacidad y tablas CSV para Excel).
@@ -86,9 +86,13 @@ La sala 3D de cada juego: **Bingo**, **Memoria**, **Cocina** y **¿Qué necesito
 | `js/juegos/comun/sala.js` | La habitación común: suelo, paredes, ventana, planta, mesa, silla y letrero con el nombre del juego. |
 | `js/juegos/memoria/escena.js` | La sala de Memoria: tablero inclinado con marcador, 12 cartas (nivel Normal) con las texturas de Unity y dos plátanos; la cinemática de la pareja. Plátano izquierdo = cómo se juega, derecho = datos. |
 | `js/juegos/cocina/escena.js` | La sala de Cocina: placa, olla hirviendo, paquete de pasta y cuchara de madera en las cotas de Unity, y la receta en su atril; la cinemática de la receta. Paquete = cómo se juega, cuchara = datos. |
+| `js/juegos/comun/restaurante.js` | Lo que comparten Hamburguesería y Pizzería: cocina con ventana al comedor, comanda y bocadillo, bandejas, humo, y la llegada y el agradecimiento del cliente. |
+| `js/juegos/comun/cliente.js` | Carga uno de los cuatro clientes (al azar, sin repetir el último) y mueve su cuerpo, su boca y su gesto. |
+| `js/juegos/hamburgueseria/escena.js`, `js/juegos/pizzeria/escena.js` | Cada restaurante y su cinemática. Plato = cómo se juega, ingredientes = datos, cliente = Blender y cómo actúa. |
+| `modelos/clientes/*.glb` | Los clientes. Se generan con `herramientas/exportar_clientes.py` desde los `.blend`, que no se modifican. |
 | `js/juegos/bingo/escena.js` | La sala del Bingo: habitación, mesa, máquina con bombo que gira, rampa, bandeja, descarte, cesta, cartón, monitor y la bola; su cinemática y sus objetos que se tocan. |
 | `js/juegos/quenecesito/escena.js` | La sala de ¿Qué necesito?: vitrina con sello, lápiz y grapadora, panel lateral de consigna y papeles sueltos; la cinemática del lápiz (error) y la grapadora. Papeles = cómo se juega, grapadora = datos y CSV. |
-| `datos/juegos/<id>.json` | Los textos de los dos paneles y los datos de ejemplo de cada juego. |
+| `datos/juegos/<id>.json` | Los textos de los paneles y los datos de ejemplo de cada juego. Un panel puede ser el nombre de otro JSON (`"cliente": "clientes"`) para compartirlo. |
 
 ### Versión en texto (`vr/info.html`)
 
@@ -102,6 +106,13 @@ Dos dibujos SVG en `img/cursor/`, translúcidos como las manos de Unity y difumi
 
 - **Ponerse** (`entrar` en `js/portada/main.js`): las gafas se levantan de la mesita, se giran para enseñar las lentes, se acercan a la cara y la vista se cierra en dos círculos (el `.visor` de `css/base.css`, con su radio en `--r`). Deja la marca `rvr-cinematica` en `sessionStorage` y el Lobby empieza con las lentes cerradas y las abre.
 - **Quitarse** (`quitarseGafas` en `js/lobby/main.js` y en `js/portada/main.js`): el Lobby cierra las lentes y deja la marca `rvr-quitar`; la portada empieza con las gafas pegadas a la cara, abre las lentes y las gafas vuelven a la mesita.
+
+## Transiciones entre páginas
+
+- Se sale fundiendo a negro y se entra desde negro (`.fundido-negro`, clase `fundido` en `<html>`). Si la página tarda más de un segundo, aparece un aviso (`data-texto`).
+- `motor.preparar()` compila los materiales y sube las texturas **antes** de abrir el fundido, para que la animación no empiece a tirones.
+- Cada página pide sus módulos a la vez (`modulepreload`) y va bajando los de la siguiente (`prefetch`). El Lobby adelanta además la sala de la tarjeta resaltada.
+- Con un panel abierto la sala deja de dibujarse: no se ve y el texto baja más suave.
 
 ## Teclado
 

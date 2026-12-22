@@ -69,3 +69,4 @@ html,body.lobby{height:100%;overflow:hidden}
 
 /* Llegada desde la cinemática: el visor empieza cerrado y se abre al cargar */
 .cinematica .visor{opacity:1;visibility:visible}
+.fundido .loader{display:none}          /* en negro ya está el aviso del fundido: que no se vea otro debajo */

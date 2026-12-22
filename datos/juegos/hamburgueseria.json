@@ -1,0 +1,254 @@
+{
+  "_ayuda": "Contenido de la sala de la Hamburguesería (vr/juego.html?id=hamburgueseria). Un panel por objeto que se toca. El del cliente es el mismo en la Pizzería: está en clientes.json. Los números son inventados.",
+  "id": "hamburgueseria",
+  "nombre": "Hamburguesería",
+  "lema": "A la plancha y al gusto",
+  "color": "#E07A3A",
+  "cinematica": "Llega un cliente",
+  "paneles": {
+    "plato": {
+      "etiqueta": "Cómo se juega",
+      "titulo": "Cómo se juega en la Hamburguesería",
+      "intro": "Llega un cliente, dice qué hamburguesa quiere y el paciente la prepara con sus manos: asa la carne, monta los ingredientes y la entrega. Son tres pedidos por partida.",
+      "secciones": [
+        {
+          "titulo": "1. Con ayuda o sin ayuda",
+          "texto": "Se elige al empezar. Cambia lo que hay que recordar, no lo que hay que hacer.",
+          "tabla": [
+            [
+              "Modo",
+              "Qué pasa con el pedido"
+            ],
+            [
+              "Con ayuda",
+              "La comanda se queda a la vista, con lo que falta y lo que ya está."
+            ],
+            [
+              "Sin ayuda",
+              "Hay que escuchar y recordar. El botón «Repetir» lo dice otra vez y cuenta como pista."
+            ]
+          ],
+          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221335",
+          "pie": "Los dos modos de la Hamburguesería."
+        },
+        {
+          "titulo": "2. El cliente pide",
+          "texto": "Lo dice en voz alta y el bocadillo enseña cada ingrediente cuando lo nombra. Puede pedir una o dos carnes, queso, tomate, lechuga, kétchup y mostaza.",
+          "imagen": "../img/vr/hamburgueseria/04-comanda.jpg?v=202612221335",
+          "pie": "La comanda del primer pedido."
+        },
+        {
+          "titulo": "3. La carne, a la plancha",
+          "texto": "Se coge la carne y se pone en la plancha. Se hace en unos 6 segundos, sin darle la vuelta. Si se deja unos 10 segundos más, se quema.",
+          "imagen": "../img/vr/hamburgueseria/02-plancha.jpg?v=202612221335",
+          "pie": "La carne humea mientras se hace."
+        },
+        {
+          "titulo": "4. Se monta en el plato",
+          "texto": "Los ingredientes se cogen con la pinza de los dedos y se sueltan encima del pan. Al final va el pan de arriba.",
+          "imagen": "../img/vr/hamburgueseria/03-montaje.jpg?v=202612221335",
+          "pie": "La hamburguesa, lista para entregar."
+        },
+        {
+          "titulo": "5. Entregar",
+          "texto": "El botón verde «Entregar» se la da al cliente. Si está bien, lo celebra y da las gracias. Si no, dice que no es lo que pidió y se empieza de nuevo. Con ayuda, además, se nombra el primer fallo: «Falta queso», «Poco hecha»…",
+          "imagen": "../img/vr/hamburgueseria/05-repetir.jpg?v=202612221335",
+          "pie": "Sin ayuda, la comanda se vacía y queda el botón «Repetir»."
+        },
+        {
+          "titulo": "Qué trabaja",
+          "lista": [
+            "Memoria de trabajo: guardar el pedido mientras se cocina",
+            "Planificar: la carne se está haciendo mientras se prepara lo demás",
+            "Pinza y alcance con las dos manos",
+            "Escuchar y comprender una petición"
+          ],
+          "imagen": "../img/vr/recetas.jpg?v=202612221335",
+          "pie": "La Hamburguesería está en el menú de recetas, junto a la Pasta y la Pizzería."
+        }
+      ]
+    },
+    "ingredientes": {
+      "etiqueta": "Qué datos se guardan",
+      "titulo": "Qué se guarda de cada partida",
+      "intro": "Cada pedido deja su registro: cuánto se tardó en empezar, cuánto en entregarlo y qué falló. Los números de esta página son un ejemplo inventado.",
+      "secciones": [
+        {
+          "titulo": "Un archivo por partida",
+          "texto": "Al terminar los tres pedidos, las gafas guardan un JSON con el nivel, la duración y una frase de resumen. «Con ayuda» se guarda como Fácil y «Sin ayuda», como Difícil. Si el paciente sale a medias, se guarda como abandonada.",
+          "vista": "json"
+        },
+        {
+          "titulo": "Las medidas comunes",
+          "texto": "Las mismas en todos los juegos. Aquí un acierto es un pedido bien entregado y un error, una entrega que el cliente devuelve.",
+          "vista": "comunes"
+        },
+        {
+          "titulo": "Las medidas propias de la Hamburguesería",
+          "texto": "Separan por qué se falló: no es lo mismo olvidar el queso (memoria) que quemar la carne (atención).",
+          "vista": "propias"
+        },
+        {
+          "titulo": "Un registro por pedido",
+          "texto": "De cada pedido: la latencia (hasta la primera acción), la duración, los errores y las pistas. Así se ve si el tercero cuesta más que el primero.",
+          "vista": "pasos"
+        },
+        {
+          "titulo": "En CSV para Excel",
+          "texto": "Al importar al PC se rehacen sesiones.csv (una fila por partida) y medidas.csv (una fila por medida), con separador «;» y coma decimal.",
+          "vista": "csv"
+        },
+        {
+          "titulo": "Cómo se evalúa",
+          "texto": "Al guardar se calculan la precisión y los aciertos por minuto. Las tendencias se miran dentro de la misma receta y del mismo nivel, con al menos 3 sesiones. Se mide, no se castiga.",
+          "vista": "evolucion"
+        },
+        {
+          "titulo": "Dónde quedan",
+          "texto": "Del PC del centro no sale nada. Las sesiones se importan desde las gafas y se ven en el panel del terapeuta, en el informe del paciente o en Excel.",
+          "vista": "flujo"
+        },
+        {
+          "titulo": "Privacidad",
+          "texto": "Solo se guarda un código de paciente (de P-000 a P-999), nunca el nombre. Al abrir la app empieza en SinPaciente.",
+          "vista": "privacidad"
+        }
+      ],
+      "ejemplo": {
+        "formatVersion": 2,
+        "patient": "P-000",
+        "game": "Cocina",
+        "level": "Fácil",
+        "levelIndex": 0,
+        "durationSeconds": 158,
+        "completed": true,
+        "endReason": "completada",
+        "summary": "Hamburguesa: 3/3 pedidos, 1 errores, 0 pistas",
+        "comunes": [
+          [
+            "aciertos",
+            3,
+            "",
+            "Pedidos entregados bien"
+          ],
+          [
+            "errores",
+            1,
+            "",
+            "Entregas que el cliente devuelve"
+          ],
+          [
+            "omisiones",
+            -1,
+            "",
+            "No se aplica en la cocina"
+          ],
+          [
+            "pistas",
+            0,
+            "",
+            "Veces que pidió repetir el pedido"
+          ],
+          [
+            "tiempo_reaccion_medio",
+            7.63,
+            "s",
+            "De que llega el pedido a la primera acción"
+          ]
+        ],
+        "derivadas": [
+          [
+            "precision",
+            75,
+            "%",
+            "aciertos / (aciertos + errores)"
+          ],
+          [
+            "aciertos_por_minuto",
+            1.14,
+            "/min",
+            "aciertos / minutos de juego"
+          ]
+        ],
+        "propias": [
+          [
+            "pedidos_completados",
+            3,
+            "",
+            "Pedidos entregados bien, de los tres"
+          ],
+          [
+            "errores_ingredientes",
+            1,
+            "",
+            "Entregas con un ingrediente de más o de menos"
+          ],
+          [
+            "errores_entrega",
+            1,
+            "",
+            "Todas las entregas rechazadas"
+          ],
+          [
+            "descartes_basura",
+            0,
+            "",
+            "Veces que lo tiró para empezar de nuevo"
+          ],
+          [
+            "tiempo_ejecucion_total",
+            141.5,
+            "s",
+            "Suma de los tres pedidos"
+          ],
+          [
+            "tiempo_ejecucion_medio",
+            47.2,
+            "s",
+            "Media por pedido"
+          ],
+          [
+            "errores_coccion",
+            0,
+            "",
+            "Entregas con la carne cruda o quemada"
+          ]
+        ],
+        "pasos": [
+          [
+            "Pedido_1",
+            8.6,
+            52.4,
+            1
+          ],
+          [
+            "Pedido_2",
+            7.9,
+            47.9,
+            0
+          ],
+          [
+            "Pedido_3",
+            6.4,
+            41.2,
+            0
+          ]
+        ],
+        "pasosTitulo": "Un registro por pedido",
+        "pasosLeyenda": [
+          "Hasta la primera acción (s)",
+          "Hasta entregarlo bien (s)"
+        ],
+        "pasosDuracionTotal": true,
+        "evolucion": [
+          50,
+          60,
+          60,
+          75,
+          75
+        ]
+      }
+    },
+    "cliente": "clientes"
+  }
+}

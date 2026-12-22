@@ -72,3 +72,6 @@ kbd{display:inline-block;min-width:1.5em;padding:.05rem .4rem;border:1px solid v
 /* Fundido a negro entre el Lobby y la sala de un juego */
 .fundido-negro{position:fixed;inset:0;background:#000;z-index:30;pointer-events:none;opacity:0;visibility:hidden}
 .fundido .fundido-negro{opacity:1;visibility:visible}
+/* Si la página tarda, se dice; si no, solo se ve el fundido */
+.fundido .fundido-negro::after{content:attr(data-texto);position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:.95rem;opacity:0;animation:aparece .5s ease 1s forwards}
+@keyframes aparece{to{opacity:1}}

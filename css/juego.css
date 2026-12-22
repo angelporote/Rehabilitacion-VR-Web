@@ -29,7 +29,7 @@
   transition:border-color .2s, box-shadow .2s;cursor:var(--cursor-dedo)}
 .etiqueta b{display:block;font-size:.88rem}
 .etiqueta span{display:block;font-size:.76rem;color:var(--dim)}
-.etiqueta::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
+.etiqueta::after{content:"";position:absolute;left:calc(50% + var(--flecha,0px));bottom:-7px;width:12px;height:12px;margin-left:-6px;background:inherit;border:inherit;border-top:0;border-left:0;transform:rotate(45deg)}
 .etiqueta.on,.etiqueta:focus-visible{border-color:var(--bio);box-shadow:0 0 0 1px var(--bio),0 10px 30px -10px rgba(95,242,210,.7);outline:none}
 [data-modo="mesa"] .etiqueta{display:block}
 
@@ -106,6 +106,8 @@
 .paso-f svg{width:34px;height:34px;flex:none;color:var(--bio)}
 .paso-f b{display:block;font-size:.9rem}
 .paso-f span{display:block;font-size:.76rem;color:var(--dim)}
+.paso-f .num-f{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--warm);color:#1D140D;font-weight:700;font-size:.85rem}
+.paso-f code{margin-left:auto;font-size:.72rem;color:#F2C77E}
 .flecha-f{text-align:center;color:var(--warm);font-size:1rem;line-height:1}
 .privado{text-align:center}
 .privado .codigo{display:inline-block;font-family:ui-monospace,monospace;font-size:clamp(2.2rem,6vw,4rem);font-weight:700;color:var(--bio);background:#140E0A;border:1px solid var(--edge);border-radius:18px;padding:.6rem 1.6rem;margin-bottom:1.2rem}
@@ -121,6 +123,8 @@
   .panel-cuerpo{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}
   .panel-visual{order:-1}
   .panel-texto{padding:1.4rem 1.5rem 24vh 1.5rem}
+  .etiqueta{padding:.45rem .7rem}
+  .etiqueta span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* no caben: se dice al abrir */
   .cine-titulo{font-size:.8rem}
   .juego .indicador{display:none}
   .panel .fam{display:none}

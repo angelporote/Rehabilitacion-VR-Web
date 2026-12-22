@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/base.css?v=202612052042">
-<link rel="stylesheet" href="css/portada.css?v=202612052042">
+<link rel="stylesheet" href="css/base.css?v=202612221335">
+<link rel="stylesheet" href="css/portada.css?v=202612221335">
 
 <!-- Librerías: GSAP (animaciones) como script clásico; Three.js como módulo -->
 <!-- Si volvemos del Lobby (quitándonos las gafas), empezamos con la vista cerrada en las lentes -->
@@ -31,7 +31,21 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="js/portada/main.js?v=202612052042"></script>
+<!-- Todo se pide a la vez, en lugar de ir descubriendo cada archivo dentro del anterior -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
+<link rel="modulepreload" href="js/nucleo/motor.js?v=202612221335">
+<link rel="modulepreload" href="js/nucleo/util.js?v=202612221335">
+<link rel="modulepreload" href="js/nucleo/datos.js?v=202612221335">
+<link rel="modulepreload" href="js/portada/escena.js?v=202612221335">
+<link rel="modulepreload" href="js/portada/escaparate.js?v=202612221335">
+<!-- Y el Lobby se va bajando mientras se mira la portada -->
+<link rel="prefetch" href="js/lobby/main.js?v=202612221335">
+<link rel="prefetch" href="js/lobby/sala.js?v=202612221335">
+<link rel="prefetch" href="js/lobby/pantalla.js?v=202612221335">
+<link rel="prefetch" href="js/nucleo/jugador.js?v=202612221335">
+<link rel="prefetch" href="js/nucleo/plano.js?v=202612221335">
+<link rel="prefetch" href="css/lobby.css?v=202612221335">
+<script type="module" src="js/portada/main.js?v=202612221335"></script>
 </head>
 <body class="portada">
 
