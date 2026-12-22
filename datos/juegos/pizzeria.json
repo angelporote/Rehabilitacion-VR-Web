@@ -36,31 +36,31 @@
               "4 o 5, y la comanda se oculta"
             ]
           ],
-          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221342",
           "pie": "Fácil, Normal o Difícil."
         },
         {
           "titulo": "2. El cliente pide",
           "texto": "Nombra los ingredientes uno a uno y salen en el bocadillo. En Fácil y Normal quedan apuntados en la comanda. En Difícil hay que recordarlos, y «Repetir» los dice otra vez.",
-          "imagen": "../img/vr/pizzeria/04-comanda.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/04-comanda.jpg?v=202612221342",
           "pie": "La comanda: pepperoni y champiñón."
         },
         {
           "titulo": "3. Los ingredientes, sobre la masa",
           "texto": "Se cogen de sus bandejas y se sueltan encima. En todos los niveles están queso, pepperoni, champiñón y aceitunas. En Normal se suman pimiento y jamón, y en Difícil, maíz y albahaca.",
-          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221342",
           "pie": "La masa y las cuatro bandejas de Fácil."
         },
         {
           "titulo": "4. Al horno",
           "texto": "El botón naranja «Hornear» mete la pizza en el horno de ladrillo y a los pocos segundos sale dorada.",
-          "imagen": "../img/vr/pizzeria/02-horno.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/02-horno.jpg?v=202612221342",
           "pie": "La pizza, dentro del horno."
         },
         {
           "titulo": "5. Entregar",
           "texto": "Con «Entregar» llega al cliente. Si falta o sobra algo, o si no se ha horneado, la devuelve y se empieza otra: «Falta hornear», «Sobra maíz»…",
-          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/03-horneada.jpg?v=202612221342",
           "pie": "«Horneada»: ya se puede entregar."
         },
         {
@@ -71,7 +71,7 @@
             "Orden de los pasos: primero montar, luego hornear",
             "Pinza y alcance"
           ],
-          "imagen": "../img/vr/recetas.jpg?v=202612221335",
+          "imagen": "../img/vr/recetas.jpg?v=202612221342",
           "pie": "La Pizzería está en el menú de recetas, junto a la Pasta y la Hamburguesería."
         }
       ]

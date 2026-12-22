@@ -6,8 +6,8 @@
    Medidas en metros, las de Unity con el eje Z cambiado de signo (U()).
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612221335';
-import { U, MESA_Y, lit, texMadera, texTexto } from './sala.js?v=202612221335';
+import { mesh, canvasTex, basicGlow, gamaBaja } from '../../nucleo/util.js?v=202612221342';
+import { U, MESA_Y, lit, texMadera, texTexto } from './sala.js?v=202612221342';
 
 export const LIMITES = { x0:-1.55, x1:1.55, z0:-3.8, z1:2.15, alto:2.6 };
 const PASO_Z = -0.75;                                              // la pared con la ventana

@@ -23,7 +23,7 @@
       "id": "cocina",
       "nombre": "Receta de Cocina",
       "lema": "Cocina paso a paso",
-      "imagen": "../img/vr/cocina.jpg?v=202612221335",
+      "imagen": "../img/vr/cocina.jpg?v=202612221342",
       "texto": "Tres recetas. En la Pasta se sigue una receta paso a paso; en la Hamburguesería y la Pizzería llega un cliente, dice lo que quiere y hay que prepararlo y entregarlo.",
       "trabaja": [
         "Secuenciación y planificación",
@@ -41,7 +41,7 @@
           "icono": "olla",
           "color": "#E8643C",
           "sala": true,
-          "imagen": "../img/vr/cocina/05-cuchara.jpg?v=202612221335",
+          "imagen": "../img/vr/cocina/05-cuchara.jpg?v=202612221342",
           "texto": "Echar la pasta y el tomate, coger la cuchara y remover, siguiendo la pantalla o de memoria.",
           "niveles": "Fácil y Difícil"
         },
@@ -52,7 +52,7 @@
           "icono": "hamburguesa",
           "color": "#E8A13A",
           "sala": true,
-          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221342",
           "texto": "Asar la carne, montar la hamburguesa como la ha pedido el cliente y entregarla.",
           "niveles": "Con ayuda y Sin ayuda"
         },
@@ -63,7 +63,7 @@
           "icono": "pizza",
           "color": "#4E9E5F",
           "sala": true,
-          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221335",
+          "imagen": "../img/vr/pizzeria/01-nivel.jpg?v=202612221342",
           "texto": "Repartir sobre la masa los ingredientes pedidos, hornear la pizza y entregarla.",
           "niveles": "Fácil, Normal y Difícil"
         }
@@ -73,7 +73,7 @@
       "id": "memoria",
       "nombre": "Memoria de cartas",
       "lema": "Encuentra las parejas",
-      "imagen": "../img/vr/memoria.jpg?v=202612221335",
+      "imagen": "../img/vr/memoria.jpg?v=202612221342",
       "texto": "Un tablero inclinado de cartas boca abajo. Se dan la vuelta tocándolas y mide los errores reales de memoria frente a la exploración inevitable.",
       "trabaja": [
         "Memoria visual a corto plazo",
@@ -89,7 +89,7 @@
       "id": "bingo",
       "nombre": "Bingo",
       "lema": "Recuerda tu cartón y coge tus bolas",
-      "imagen": "../img/vr/bingo.jpg?v=202612221335",
+      "imagen": "../img/vr/bingo.jpg?v=202612221342",
       "texto": "El paciente memoriza su cartón, decide qué bola recoger o tirar a la papelera de descarte, y registra cuántas veces y segundos mira el cartón.",
       "trabaja": [
         "Memoria de trabajo",
@@ -105,7 +105,7 @@
       "id": "quenecesito",
       "nombre": "¿Qué necesito?",
       "lema": "Nombra el objeto y úsalo",
-      "imagen": "../img/vr/quenecesito.jpg?v=202612221335",
+      "imagen": "../img/vr/quenecesito.jpg?v=202612221342",
       "texto": "Ante una tarea real (juntar unos papeles), el paciente pide por voz o botón el objeto adecuado de la bandeja sobre la mesa y ejecuta su uso.",
       "trabaja": [
         "Evocación léxica y acceso al nombre",

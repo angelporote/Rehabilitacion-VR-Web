@@ -8,10 +8,10 @@
    - el cliente: cómo se hizo en Blender y cómo se comporta
    ========================================================= */
 import * as THREE from 'three';
-import { mesh, basicGlow } from '../../nucleo/util.js?v=202612221335';
-import { MESA_Y, U, lit, texTexto } from '../comun/sala.js?v=202612221335';
-import { crearRestaurante, crearPedido, crearHumo, sombra, bandeja, crearPlatoLoza, salto, llegaYPide, daLasGracias, ponerCliente, tocableCliente, vistaMesa, texLadrillo, LIMITES, DIBUJO, CUADRO } from '../comun/restaurante.js?v=202612221335';
-import { cargarCliente } from '../comun/cliente.js?v=202612221335';
+import { mesh, basicGlow } from '../../nucleo/util.js?v=202612221342';
+import { MESA_Y, U, lit, texTexto } from '../comun/sala.js?v=202612221342';
+import { crearRestaurante, crearPedido, crearHumo, sombra, bandeja, crearPlatoLoza, salto, llegaYPide, daLasGracias, ponerCliente, tocableCliente, vistaMesa, texLadrillo, LIMITES, DIBUJO, CUADRO } from '../comun/restaurante.js?v=202612221342';
+import { cargarCliente } from '../comun/cliente.js?v=202612221342';
 
 const PLATO = U(0, MESA_Y + 0.004, 0.62), MASA = U(0, MESA_Y, 0.35);       // donde se entrega y donde se prepara
 const HORNO = U(-0.42, MESA_Y, 0.45), BANDEJAS = U(0.37, MESA_Y, 0.36);

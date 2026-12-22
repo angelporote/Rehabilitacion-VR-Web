@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/base.css?v=202612221335">
-<link rel="stylesheet" href="../css/lobby.css?v=202612221335">
+<link rel="stylesheet" href="../css/base.css?v=202612221342">
+<link rel="stylesheet" href="../css/lobby.css?v=202612221342">
 <!-- Si venimos de la portada o de la sala de un juego, empezamos en negro: la página se abre cuando ya está lista -->
 <script>try{ if(sessionStorage.getItem('rvr-cinematica')) document.documentElement.classList.add('cinematica'); else if(sessionStorage.getItem('rvr-desde-juego') !== null) document.documentElement.classList.add('fundido'); }catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -30,20 +30,20 @@
 </script>
 <!-- Todo se pide a la vez, en lugar de ir descubriendo cada archivo dentro del anterior -->
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
-<link rel="modulepreload" href="../js/nucleo/motor.js?v=202612221335">
-<link rel="modulepreload" href="../js/nucleo/util.js?v=202612221335">
-<link rel="modulepreload" href="../js/nucleo/datos.js?v=202612221335">
-<link rel="modulepreload" href="../js/nucleo/jugador.js?v=202612221335">
-<link rel="modulepreload" href="../js/nucleo/plano.js?v=202612221335">
-<link rel="modulepreload" href="../js/lobby/sala.js?v=202612221335">
-<link rel="modulepreload" href="../js/lobby/pantalla.js?v=202612221335">
-<link rel="modulepreload" href="../js/juegos/index.js?v=202612221335">
+<link rel="modulepreload" href="../js/nucleo/motor.js?v=202612221342">
+<link rel="modulepreload" href="../js/nucleo/util.js?v=202612221342">
+<link rel="modulepreload" href="../js/nucleo/datos.js?v=202612221342">
+<link rel="modulepreload" href="../js/nucleo/jugador.js?v=202612221342">
+<link rel="modulepreload" href="../js/nucleo/plano.js?v=202612221342">
+<link rel="modulepreload" href="../js/lobby/sala.js?v=202612221342">
+<link rel="modulepreload" href="../js/lobby/pantalla.js?v=202612221342">
+<link rel="modulepreload" href="../js/juegos/index.js?v=202612221342">
 <!-- Lo común a todas las salas se va bajando mientras se elige juego -->
-<link rel="prefetch" href="../js/juego/main.js?v=202612221335">
-<link rel="prefetch" href="../js/juego/panel.js?v=202612221335">
-<link rel="prefetch" href="../js/juego/vistas.js?v=202612221335">
-<link rel="prefetch" href="../css/juego.css?v=202612221335">
-<script type="module" src="../js/lobby/main.js?v=202612221335"></script>
+<link rel="prefetch" href="../js/juego/main.js?v=202612221342">
+<link rel="prefetch" href="../js/juego/panel.js?v=202612221342">
+<link rel="prefetch" href="../js/juego/vistas.js?v=202612221342">
+<link rel="prefetch" href="../css/juego.css?v=202612221342">
+<script type="module" src="../js/lobby/main.js?v=202612221342"></script>
 </head>
 <body class="lobby" data-modo="pantalla">
 

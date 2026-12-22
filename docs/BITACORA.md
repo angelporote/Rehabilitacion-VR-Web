@@ -4,6 +4,13 @@ Diario del trabajo en la web: qué se hizo, qué se decidió (y por qué) y qué
 
 ---
 
+## 22/12/2026 · La web se renueva sola al publicar
+
+**Hecho**
+- Recién publicada la versión con recetas, «Receta de Cocina» abría la ficha antigua: el navegador tenía guardada la página anterior (hasta 10 minutos) y la mezclaba con los textos nuevos. Ahora `version.py` escribe `datos/version.json` y la web, si no coincide con su versión, se renueva sola antes de pintar nada (`js/nucleo/datos.js`).
+
+---
+
 ## 22/12/2026 · Recetas, Hamburguesería y Pizzería con sus clientes, y transiciones
 
 **Hecho**

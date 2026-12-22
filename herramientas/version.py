@@ -9,6 +9,9 @@ Este script añade ?v=<versión> a:
   - todos los import de JavaScript entre archivos propios (js/**)
 Los JSON de datos/ no lo necesitan: se piden siempre con revalidación (js/nucleo/datos.js).
 
+También escribe datos/version.json: si alguien tiene guardada la página anterior,
+la web lo nota y se renueva sola (js/nucleo/datos.js).
+
 Uso, antes de cada commit:   python3 herramientas/version.py
 """
 import re, time, pathlib
@@ -32,4 +35,5 @@ for f in RAIZ.glob('datos/**/*.json'):
     t = f.read_text(encoding='utf-8')
     n = poner(t, r'("(?!https?:)[^"]*img/[^"]+\.(?:jpg|png))(\?v=\w+)?(")')
     if n != t: f.write_text(n, encoding='utf-8'); cambios += 1
+(RAIZ / 'datos/version.json').write_text('{ "version": "' + V + '" }\n', encoding='utf-8')
 print(f'Versión {V}: {cambios} archivos actualizados')

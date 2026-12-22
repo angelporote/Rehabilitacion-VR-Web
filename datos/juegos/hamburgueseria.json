@@ -28,31 +28,31 @@
               "Hay que escuchar y recordar. El botón «Repetir» lo dice otra vez y cuenta como pista."
             ]
           ],
-          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/01-modo.jpg?v=202612221342",
           "pie": "Los dos modos de la Hamburguesería."
         },
         {
           "titulo": "2. El cliente pide",
           "texto": "Lo dice en voz alta y el bocadillo enseña cada ingrediente cuando lo nombra. Puede pedir una o dos carnes, queso, tomate, lechuga, kétchup y mostaza.",
-          "imagen": "../img/vr/hamburgueseria/04-comanda.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/04-comanda.jpg?v=202612221342",
           "pie": "La comanda del primer pedido."
         },
         {
           "titulo": "3. La carne, a la plancha",
           "texto": "Se coge la carne y se pone en la plancha. Se hace en unos 6 segundos, sin darle la vuelta. Si se deja unos 10 segundos más, se quema.",
-          "imagen": "../img/vr/hamburgueseria/02-plancha.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/02-plancha.jpg?v=202612221342",
           "pie": "La carne humea mientras se hace."
         },
         {
           "titulo": "4. Se monta en el plato",
           "texto": "Los ingredientes se cogen con la pinza de los dedos y se sueltan encima del pan. Al final va el pan de arriba.",
-          "imagen": "../img/vr/hamburgueseria/03-montaje.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/03-montaje.jpg?v=202612221342",
           "pie": "La hamburguesa, lista para entregar."
         },
         {
           "titulo": "5. Entregar",
           "texto": "El botón verde «Entregar» se la da al cliente. Si está bien, lo celebra y da las gracias. Si no, dice que no es lo que pidió y se empieza de nuevo. Con ayuda, además, se nombra el primer fallo: «Falta queso», «Poco hecha»…",
-          "imagen": "../img/vr/hamburgueseria/05-repetir.jpg?v=202612221335",
+          "imagen": "../img/vr/hamburgueseria/05-repetir.jpg?v=202612221342",
           "pie": "Sin ayuda, la comanda se vacía y queda el botón «Repetir»."
         },
         {
@@ -63,7 +63,7 @@
             "Pinza y alcance con las dos manos",
             "Escuchar y comprender una petición"
           ],
-          "imagen": "../img/vr/recetas.jpg?v=202612221335",
+          "imagen": "../img/vr/recetas.jpg?v=202612221342",
           "pie": "La Hamburguesería está en el menú de recetas, junto a la Pasta y la Pizzería."
         }
       ]
